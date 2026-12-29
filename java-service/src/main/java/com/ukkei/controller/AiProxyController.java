@@ -1,0 +1,44 @@
+package com.ukkei.controller;
+
+import com.ukkei.common.ApiResponse;
+import com.ukkei.security.AuthUser;
+import com.ukkei.service.AiService;
+import lombok.RequiredArgsConstructor;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
+
+import java.util.Map;
+
+@RestController
+@RequestMapping("/api/ai")
+@RequiredArgsConstructor
+public class AiProxyController {
+
+    private final AiService aiService;
+
+    @PostMapping("/scam-check")
+    public ApiResponse<Map<String, Object>> scamCheck(
+            @RequestParam(value = "file", required = false) MultipartFile file,
+            @RequestParam(value = "text", required = false) String text,
+            @RequestParam(value = "familyId", required = false) Long familyId) {
+        return ApiResponse.ok(aiService.scamCheck(file, text, familyId, currentUser()));
+    }
+
+    @PostMapping("/letter-explain")
+    public ApiResponse<Map<String, Object>> letterExplain(
+            @RequestParam(value = "file", required = false) MultipartFile file,
+            @RequestParam(value = "familyId", required = false) Long familyId) {
+        return ApiResponse.ok(aiService.letterExplain(file, familyId, currentUser()));
+    }
+
+    /** 老人页游客模式：拿不到就当匿名 */
+    private AuthUser currentUser() {
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        if (auth != null && auth.getPrincipal() instanceof AuthUser u) {
+            return u;
+        }
+        return null;
+    }
+}

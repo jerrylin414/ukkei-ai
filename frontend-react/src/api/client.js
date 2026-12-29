@@ -1,0 +1,65 @@
+import axios from 'axios'
+
+const TOKEN_KEY = 'ukkei_token'
+
+export const getToken = () => localStorage.getItem(TOKEN_KEY)
+export const setToken = (t) => localStorage.setItem(TOKEN_KEY, t)
+export const clearToken = () => localStorage.removeItem(TOKEN_KEY)
+
+const http = axios.create({
+  baseURL: '/api',
+  // AI 判断较慢，读超时给到 70s（Java 侧 60s）
+  timeout: 70000,
+})
+
+http.interceptors.request.use((config) => {
+  const t = getToken()
+  if (t) config.headers.Authorization = `Bearer ${t}`
+  return config
+})
+
+http.interceptors.response.use(
+  (res) => {
+    const body = res.data
+    if (body && typeof body.code === 'number' && body.code !== 0) {
+      return Promise.reject(new Error(body.message || '請求出錯'))
+    }
+    return body ? body.data : null
+  },
+  (err) => {
+    if (err.response?.status === 401) {
+      clearToken()
+      if (!location.pathname.startsWith('/login')) {
+        location.href = '/login'
+      }
+    }
+    const msg = err.response?.data?.message || err.message || '網絡出錯'
+    return Promise.reject(new Error(msg))
+  },
+)
+
+export const api = {
+  register: (d) => http.post('/auth/register', d),
+  login: (d) => http.post('/auth/login', d),
+  me: () => http.get('/auth/me'),
+
+  families: () => http.get('/families/mine'),
+  createFamily: (d) => http.post('/families', d),
+  addMember: (id, d) => http.post(`/families/${id}/members`, d),
+
+  reminders: (familyId) => http.get('/reminders', { params: { familyId } }),
+  createReminder: (d) => http.post('/reminders', d),
+  updateReminder: (id, status) => http.patch(`/reminders/${id}`, { status }),
+  deleteReminder: (id) => http.delete(`/reminders/${id}`),
+
+  alerts: (familyId) => http.get('/alerts', { params: { familyId } }),
+  readAlert: (id) => http.patch(`/alerts/${id}/read`),
+
+  scamCheck: (form) =>
+    http.post('/ai/scam-check', form, { headers: { 'Content-Type': 'multipart/form-data' } }),
+  letterExplain: (form) =>
+    http.post('/ai/letter-explain', form, { headers: { 'Content-Type': 'multipart/form-data' } }),
+  health: () => http.get('/health'),
+}
+
+export default http

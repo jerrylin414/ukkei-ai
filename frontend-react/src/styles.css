@@ -1,0 +1,289 @@
+:root {
+  --bg: #ffffff;
+  --fg: #111111;
+  --muted: #5a5a5a;
+  --line: #d0d0d0;
+  --high: #b71c1c;
+  --medium: #e65100;
+  --low: #1b5e20;
+  --unknown: #37474f;
+  font-size: 18px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: system-ui, -apple-system, "Noto Sans TC", "PingFang HK", "Microsoft JhengHei",
+    sans-serif;
+  line-height: 1.6;
+}
+
+main {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 24px 20px 64px;
+}
+
+h1 {
+  font-size: 2rem;
+  line-height: 1.3;
+  margin: 0 0 8px;
+}
+
+h2 {
+  font-size: 1.4rem;
+  margin: 32px 0 12px;
+}
+
+h3 {
+  font-size: 1.2rem;
+  margin: 24px 0 8px;
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+.error {
+  color: var(--high);
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+/* 老人页：大字、高对比、按钮大 */
+.parent h1 {
+  font-size: 2.2rem;
+}
+
+.big-field {
+  display: block;
+  margin-bottom: 24px;
+}
+
+.big-field > span {
+  display: block;
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+input,
+textarea,
+select {
+  font-size: 1.1rem;
+  padding: 12px;
+  border: 2px solid var(--line);
+  border-radius: 8px;
+  width: 100%;
+  font-family: inherit;
+}
+
+.parent input[type='file'] {
+  padding: 16px;
+  border-style: dashed;
+}
+
+.btn {
+  font-size: 1.2rem;
+  padding: 14px 22px;
+  min-height: 52px;
+  border-radius: 10px;
+  border: 2px solid var(--fg);
+  background: var(--fg);
+  color: #fff;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.btn.huge {
+  width: 100%;
+  font-size: 1.5rem;
+  padding: 20px;
+  min-height: 68px;
+  margin-top: 8px;
+}
+
+.btn.small {
+  font-size: 1rem;
+  padding: 8px 14px;
+  min-height: auto;
+}
+
+.btn.ghost {
+  background: transparent;
+  color: var(--fg);
+}
+
+.link {
+  background: none;
+  border: none;
+  color: #0d47a1;
+  text-decoration: underline;
+  font-size: 1rem;
+  cursor: pointer;
+  padding: 12px 0;
+}
+
+/* 结果卡：颜色 + 文字双标识 */
+.result {
+  border: 4px solid var(--unknown);
+  border-radius: 12px;
+  padding: 20px;
+  margin-top: 24px;
+}
+
+.result-level {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 1.8rem;
+  font-weight: 800;
+}
+
+.result-level .dot {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.result-summary {
+  font-size: 1.75rem;
+  font-weight: 700;
+  margin: 16px 0;
+}
+
+.result-high {
+  border-color: var(--high);
+  color: var(--high);
+  background: #fff5f5;
+}
+
+.result-medium {
+  border-color: var(--medium);
+  color: var(--medium);
+  background: #fff8f0;
+}
+
+.result-low {
+  border-color: var(--low);
+  color: var(--low);
+  background: #f3fbf4;
+}
+
+.result-unknown {
+  border-color: var(--unknown);
+  color: var(--unknown);
+  background: #f6f8f9;
+}
+
+.result ul {
+  color: var(--fg);
+  font-size: 1.15rem;
+  padding-left: 24px;
+  margin: 8px 0;
+}
+
+.result h3 {
+  color: var(--fg);
+}
+
+.extracted {
+  margin-top: 20px;
+  font-size: 1.05rem;
+}
+
+.parent-foot {
+  margin-top: 48px;
+  font-size: 1rem;
+}
+
+/* 子女端 */
+.child-head .row {
+  align-items: center;
+}
+
+.row {
+  display: flex;
+  gap: 12px;
+  align-items: flex-end;
+}
+
+.row.wrap {
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.badge {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+.chip {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 1rem;
+}
+
+.reminders,
+.alerts {
+  list-style: none;
+  padding: 0;
+  margin: 16px 0;
+}
+
+.reminders li,
+.alerts li {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+  padding: 12px 0;
+}
+
+.reminder-main,
+.alerts li > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.reminder-actions {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.alerts li.read {
+  opacity: 0.55;
+}
+
+.login form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 420px;
+}
+
+.login label > span {
+  display: block;
+  font-size: 0.95rem;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
