@@ -157,3 +157,58 @@ body{font-family:Inter,"Noto Sans TC","Noto Sans SC",-apple-system,"Segoe UI",sa
 .bottom-nav{background:rgba(255,255,255,.9)!important;border:1px solid var(--blue-100);box-shadow:0 12px 36px rgba(12,142,235,.18)}
 .bottom-nav button{color:var(--gray-600)!important}
 .bottom-nav button.active{color:var(--blue-500)!important;background:var(--blue-50)}
+
+/* === 繁星漂浮 + 文字浮动 + hover 活力 === */
+:root{--star-rgb:54,169,250;--star2-rgb:124,197,253}
+.life-shell::before{background-image:radial-gradient(circle,rgba(var(--star-rgb),.65) 1.3px,transparent 1.8px),radial-gradient(circle,rgba(var(--star2-rgb),.45) 1px,transparent 1.5px),radial-gradient(circle,rgba(var(--star-rgb),.3) 2px,transparent 2.6px);background-size:170px 150px,240px 210px,340px 300px;animation:starDriftBg 42s linear infinite,twinkle 3.6s ease-in-out infinite alternate}
+@keyframes twinkle{from{opacity:.55}to{opacity:1}}
+.life-shell::after{content:"";position:fixed;top:6%;left:-12%;width:90px;height:2px;border-radius:2px;background:linear-gradient(90deg,rgba(var(--star-rgb),.9),rgba(var(--star2-rgb),.5),transparent);transform:rotate(-22deg);pointer-events:none;z-index:0;opacity:0;animation:shoot 11s linear infinite}
+@keyframes shoot{0%,72%{transform:translate(0,0) rotate(-22deg);opacity:0}76%{opacity:1}88%,100%{transform:translate(115vw,42vh) rotate(-22deg);opacity:0}}
+.hero h1{animation:floatY 5.5s ease-in-out infinite}
+.hero h1 em{background-size:220% 220%}
+.eyebrow{animation:floatY 4.5s ease-in-out infinite}
+.hero-copy{animation:fadeUp 1s ease both .15s}
+@keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.brand-mark,.avatar,.person-avatar{animation:floatY 4s ease-in-out infinite,gradientShift 4s ease infinite}
+.brand:hover .brand-mark{transform:rotate(-6deg) scale(1.08)}
+.brand-mark{transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
+.life-nav nav button{position:relative;transition:all .25s ease}
+.life-nav nav button::after{content:"";position:absolute;left:50%;bottom:4px;width:0;height:2px;border-radius:2px;background:rgba(var(--star-rgb),.9);transform:translateX(-50%);transition:width .3s ease}
+.life-nav nav button:hover{transform:translateY(-1px)}
+.life-nav nav button:hover::after,.life-nav nav button.active::after{width:55%}
+.btn,.nav-cta,.send-btn,.follow-btn,.circle-card button{position:relative;overflow:hidden;transition:transform .25s cubic-bezier(.34,1.56,.64,1),box-shadow .25s ease}
+.btn::before,.nav-cta::before,.follow-btn::before{content:"";position:absolute;top:0;left:-80%;width:55%;height:100%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);transition:left .55s ease}
+.btn:hover::before,.nav-cta:hover::before,.follow-btn:hover::before{left:125%}
+.btn:hover,.nav-cta:hover,.follow-btn:hover,.circle-card button:hover{transform:translateY(-2px) scale(1.03)}
+.btn:active,.nav-cta:active,.send-btn:active{transform:scale(.96)}
+.send-btn:hover{transform:rotate(-8deg) scale(1.12)}
+.chat-card,.side-panel,.view-card{transition:transform .35s ease,box-shadow .35s ease}
+.chat-card:hover,.side-panel:hover{transform:translateY(-3px)}
+.moment,.person-card,.circle-card,.project-card,.feature-strip article{transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s ease,border-color .35s ease}
+.moment:hover{transform:translateY(-5px) rotate(-.4deg)}
+.person-card:hover,.project-card:hover{transform:translateY(-6px)}
+.circle-card:hover{transform:translateY(-4px) rotate(.5deg)}
+.feature-strip article:hover{transform:translateY(-6px)}
+.feature-strip article span{display:inline-block;transition:transform .4s cubic-bezier(.34,1.56,.64,1)}
+.feature-strip article:hover span{transform:translateY(-4px) rotate(-8deg) scale(1.25)}
+.moment-art,.person-cover{transition:transform .6s ease,filter .6s ease}
+.moment:hover .moment-art,.person-card:hover .person-cover{transform:scale(1.06);filter:saturate(1.25)}
+.moment,.person-card{overflow:hidden}
+.chips span,.skill-cloud span,.filter-row button,.prompt-row button{transition:all .25s cubic-bezier(.34,1.56,.64,1)}
+.chips span:hover,.skill-cloud span:hover{transform:translateY(-3px) scale(1.07)}
+.prompt-row button:hover{transform:translateY(-3px) rotate(-1deg)}
+.filter-row button:hover{transform:translateY(-2px)}
+.bubble{transition:transform .25s ease}
+.bubble:hover{transform:translateY(-2px) scale(1.015)}
+.hero-stats div{transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+.hero-stats div:hover{transform:translateY(-4px) scale(1.04)}
+.hero-stats strong{display:inline-block;animation:floatY 4.2s ease-in-out infinite}
+.section-title,.panel-head h2{display:inline-block;transition:transform .3s ease}
+.section-title:hover,.panel-head h2:hover{transform:translateX(4px)}
+.profile-links a,.ghost-btn{transition:all .25s ease}
+.profile-links a:hover,.ghost-btn:hover{transform:translateY(-2px)}
+.bottom-nav button{transition:all .25s cubic-bezier(.34,1.56,.64,1)}
+.bottom-nav button:hover{transform:translateY(-3px)}
+.bottom-nav button.active{transform:translateY(-2px) scale(1.05)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
