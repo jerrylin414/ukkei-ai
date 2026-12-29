@@ -21,3 +21,18 @@ async def letter_explain(file: UploadFile | None = File(default=None)):
         "action_required": True,
         "risk_level": "medium",
     }
+
+from app.deps import get_settings
+from app.schemas import LifeChatRequest, RecallRequest
+from app.services.life_memory import life_chat, recall
+from fastapi import Depends
+
+
+@router.post("/life/chat", summary="生活聊天 + 记忆提取")
+def life_chat_endpoint(req: LifeChatRequest, settings=Depends(get_settings)):
+    return life_chat(settings, req.message, req.history)
+
+
+@router.post("/life/recall", summary="从生活记录里回忆检索")
+def life_recall_endpoint(req: RecallRequest):
+    return recall(req.question, req.memories)

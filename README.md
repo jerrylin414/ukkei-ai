@@ -1,10 +1,15 @@
-# Ukkei AI
+# Ukkei 日常
 
-AI family assistant for parents — scam screenshot checks, plain-language letter explanations, reminders, and alerts to their children.
+AI 生活记录 + 朋友小圈子：用聊天的方式记录生活，AI 帮你整理成回忆，只分享给最亲近的几个人。
 
-「Ukkei」係廣東話「屋企」嘅拼音。賣俾年輕人，用嘅係爸媽。
+「聊着聊着，生活就被记下来了。」
 
-ai-agent, rag, fastapi, llm, multimodal, hong-kong, eldercare, scam-detection
+- 聊天即记录：随手说一句，AI 提取人物、地点、心情、标签，生成时间线卡片
+- 个人记忆检索：问「上次去西贡是什么时候」，从自己的记录里找答案
+- 亲密小圈子：情侣、死党、家人各一个圈子，默认私密，逐条选择分享
+- 月度回忆册：自动生成周记、月记，年底可做实体相册（规划中）
+
+原「屋企人 AI 管家」的防骗/信件模块保留在代码中（`/parent`、`/api/ai/scam-check`），作为安全能力复用；产品主线已切换为年轻人生活记录。
 
 ## 目錄
 

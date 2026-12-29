@@ -1,0 +1,88 @@
+package com.ukkei.service;
+
+import com.baomidou.mybatisplus.core.toolkit.Wrappers;
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.ukkei.common.BizException;
+import com.ukkei.domain.Moment;
+import com.ukkei.dto.MomentDtos.CreateMomentRequest;
+import com.ukkei.dto.MomentDtos.MomentDto;
+import com.ukkei.mapper.MomentMapper;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.time.Instant;
+import java.util.List;
+
+@Service
+@RequiredArgsConstructor
+public class MomentService {
+
+    private final MomentMapper momentMapper;
+    private final FamilyService familyService;
+    private final ObjectMapper objectMapper;
+
+    @Transactional
+    public MomentDto create(Long userId, CreateMomentRequest req) {
+        if (req.circleId() != null) {
+            familyService.assertAccess(req.circleId(), userId);
+        }
+        Moment m = new Moment();
+        m.setUserId(userId);
+        m.setCircleId(req.circleId());
+        m.setTitle(req.title().trim());
+        m.setContent(req.content().trim());
+        m.setSummary(req.summary());
+        m.setMood(req.mood() == null ? "平静" : req.mood());
+        m.setPlace(req.place());
+        m.setPeopleJson(json(req.people()));
+        m.setTagsJson(json(req.tags()));
+        m.setVisibility(req.circleId() != null && "CIRCLE".equals(req.visibility()) ? "CIRCLE" : "PRIVATE");
+        m.setOccurredAt(Instant.now());
+        momentMapper.insert(m);
+        return toDto(m);
+    }
+
+    @Transactional(readOnly = true)
+    public List<MomentDto> mine(Long userId) {
+        return momentMapper.selectList(Wrappers.<Moment>lambdaQuery()
+                        .eq(Moment::getUserId, userId).orderByDesc(Moment::getOccurredAt).last("LIMIT 100"))
+                .stream().map(this::toDto).toList();
+    }
+
+    @Transactional(readOnly = true)
+    public List<MomentDto> circle(Long userId, Long circleId) {
+        familyService.assertAccess(circleId, userId);
+        return momentMapper.selectList(Wrappers.<Moment>lambdaQuery()
+                        .eq(Moment::getCircleId, circleId).eq(Moment::getVisibility, "CIRCLE")
+                        .orderByDesc(Moment::getOccurredAt).last("LIMIT 100"))
+                .stream().map(this::toDto).toList();
+    }
+
+    @Transactional
+    public void delete(Long userId, Long id) {
+        Moment m = momentMapper.selectById(id);
+        if (m == null) {
+            throw BizException.notFound("记录不存在");
+        }
+        if (!m.getUserId().equals(userId)) {
+            throw BizException.forbidden("只能删除自己的记录");
+        }
+        momentMapper.deleteById(id);
+    }
+
+    private String json(List<String> v) {
+        try {
+            return objectMapper.writeValueAsString(v == null ? List.of() : v);
+        } catch (JsonProcessingException e) {
+            return "[]";
+        }
+    }
+
+    private MomentDto toDto(Moment m) {
+        return new MomentDto(m.getId(), m.getUserId(), m.getCircleId(), m.getTitle(), m.getContent(),
+                m.getSummary(), m.getMood(), m.getPlace(), m.getPeopleJson(), m.getTagsJson(),
+                m.getVisibility(), m.getOccurredAt(), m.getCreatedAt());
+    }
+}

@@ -12,6 +12,7 @@ import org.springframework.util.MultiValueMap;
 import org.springframework.web.client.RestClient;
 import org.springframework.web.client.RestClientResponseException;
 
+import java.util.List;
 import java.util.Map;
 
 @Slf4j
@@ -51,6 +52,23 @@ public class AiServiceClient {
                     });
         } catch (RestClientResponseException e) {
             log.warn("python scam-check {} {}", e.getStatusCode(), e.getResponseBodyAsString());
+            throw new IllegalStateException("AI 服務返回錯誤: " + e.getStatusCode());
+        }
+    }
+
+    /** 生活聊天：转发 Python /internal/life/chat */
+    public Map<String, Object> lifeChat(String message) {
+        try {
+            return client.post()
+                    .uri("/internal/life/chat")
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .headers(h -> h.set("X-Request-Id", String.valueOf(MDC.get("traceId"))))
+                    .body(Map.of("message", message, "history", List.of()))
+                    .retrieve()
+                    .body(new ParameterizedTypeReference<Map<String, Object>>() {
+                    });
+        } catch (RestClientResponseException e) {
+            log.warn("python life-chat {} {}", e.getStatusCode(), e.getResponseBodyAsString());
             throw new IllegalStateException("AI 服務返回錯誤: " + e.getStatusCode());
         }
     }

@@ -58,3 +58,20 @@ CREATE TABLE IF NOT EXISTS memberships (
     status     VARCHAR(20) NOT NULL,
     expires_at TIMESTAMP WITH TIME ZONE
 );
+CREATE TABLE IF NOT EXISTS moments (
+    id          BIGINT AUTO_INCREMENT PRIMARY KEY,
+    user_id     BIGINT NOT NULL,
+    circle_id   BIGINT,
+    title       VARCHAR(200) NOT NULL,
+    content     TEXT NOT NULL,
+    summary     VARCHAR(500),
+    mood        VARCHAR(50),
+    place       VARCHAR(100),
+    people_json TEXT,
+    tags_json   TEXT,
+    visibility  VARCHAR(20) NOT NULL,
+    occurred_at TIMESTAMP WITH TIME ZONE NOT NULL,
+    created_at  TIMESTAMP WITH TIME ZONE NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_moment_user ON moments (user_id, occurred_at);
+CREATE INDEX IF NOT EXISTS idx_moment_circle ON moments (circle_id, visibility, occurred_at);

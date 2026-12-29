@@ -21,7 +21,7 @@ export default function Login() {
           ? await api.login({ email, password })
           : await api.register({ email, password, displayName })
       setToken(data.token)
-      nav('/child')
+      nav('/')
     } catch (err) {
       setError(err.message)
     } finally {
