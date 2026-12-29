@@ -236,3 +236,31 @@ body{font-family:Inter,"Noto Sans TC","Noto Sans SC",-apple-system,"Segoe UI",sa
 .life-shell>.grain{position:absolute;inset:0;z-index:0}
 .life-shell>.bottom-nav{position:fixed;z-index:60}
 .life-shell>.life-nav{position:sticky;top:0}
+
+/* === 开场：内容从两边缓缓生成 === */
+@keyframes inLeft{from{opacity:0;transform:translateX(-70px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+@keyframes inRight{from{opacity:0;transform:translateX(70px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+@keyframes inTop{from{opacity:0;transform:translateY(-34px)}to{opacity:1;transform:none}}
+@keyframes inBottom{from{opacity:0;transform:translateY(44px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+.life-nav{animation:inTop .9s cubic-bezier(.22,1,.36,1) backwards}
+.hero .eyebrow{animation:inLeft 1s cubic-bezier(.22,1,.36,1) .15s backwards,floatY 4.5s ease-in-out 1.2s infinite}
+.hero h1{animation:inLeft 1.15s cubic-bezier(.22,1,.36,1) .3s backwards,floatY 5.5s ease-in-out 1.5s infinite}
+.hero-copy{animation:inLeft 1.15s cubic-bezier(.22,1,.36,1) .5s backwards}
+.hero-stats div{animation:inBottom 1s cubic-bezier(.22,1,.36,1) backwards}
+.hero-stats div:nth-child(1){animation-delay:.7s}.hero-stats div:nth-child(2){animation-delay:.85s}.hero-stats div:nth-child(3){animation-delay:1s}
+.chat-card{animation:inRight 1.25s cubic-bezier(.22,1,.36,1) .45s backwards}
+.prompt-row button{animation:inBottom .9s cubic-bezier(.22,1,.36,1) backwards}
+.prompt-row button:nth-child(1){animation-delay:.9s}.prompt-row button:nth-child(2){animation-delay:1s}.prompt-row button:nth-child(3){animation-delay:1.1s}.prompt-row button:nth-child(4){animation-delay:1.2s}
+.side-panel,.view-card{animation:inLeft 1.1s cubic-bezier(.22,1,.36,1) .8s backwards}
+.moment,.person-card,.circle-card,.project-card{animation:inBottom 1s cubic-bezier(.22,1,.36,1) backwards}
+.moment:nth-child(odd),.person-card:nth-child(odd),.circle-card:nth-child(odd){animation-name:inLeft}
+.moment:nth-child(even),.person-card:nth-child(even),.circle-card:nth-child(even){animation-name:inRight}
+.moment:nth-child(2),.person-card:nth-child(2),.circle-card:nth-child(2){animation-delay:.12s}
+.moment:nth-child(3),.person-card:nth-child(3),.circle-card:nth-child(3){animation-delay:.24s}
+.moment:nth-child(4),.person-card:nth-child(4),.circle-card:nth-child(4){animation-delay:.36s}
+.feature-strip article{animation:inBottom 1.1s cubic-bezier(.22,1,.36,1) backwards}
+.feature-strip article:nth-child(1){animation-delay:1.05s}.feature-strip article:nth-child(2){animation-delay:1.2s}.feature-strip article:nth-child(3){animation-delay:1.35s}.feature-strip article:nth-child(4){animation-delay:1.5s}
+.life-footer{animation:inBottom 1s ease 1.6s backwards}
+.bottom-nav{animation:inBottom .9s cubic-bezier(.22,1,.36,1) .6s backwards}
+.profile-head,.edit-card,.login{animation:inBottom 1.1s cubic-bezier(.22,1,.36,1) .2s backwards}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
