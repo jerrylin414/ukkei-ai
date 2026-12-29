@@ -206,7 +206,7 @@
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 
 /* === 手机端精修：四卡 2x2 + 底部导航 === */
-:root{--feat-bg:rgba(255,255,255,.92);--feat-border:#e0effe;--feat-icon-bg:#f0f7ff;--feat-title:#1e293b;--feat-text:#64748b}
+:root{--feat-bg:rgba(255,255,255,.92);--feat-border:#f3e2cf;--feat-icon-bg:#fff1e4;--feat-title:#3a2c22;--feat-text:#8a7460}
 .feature-strip article{background:var(--feat-bg)!important;border:1px solid var(--feat-border);color:var(--feat-title)}
 .feature-strip article h3{color:var(--feat-title)}
 .feature-strip article p{color:var(--feat-text)}
