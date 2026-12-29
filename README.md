@@ -6,100 +6,62 @@ AI family assistant for parents — scam screenshot checks, plain-language lette
 
 ai-agent, rag, fastapi, llm, multimodal, hong-kong, eldercare, scam-detection
 
-## 而家做到咩 (v0.1)
+## 目錄
 
-- 上傳可疑截圖 / 貼訊息文字 → AI 判斷風險等級（high / medium / low / unknown）
-- 回傳大白話解釋 + 應該點做，網頁大字顯示
-- 模型輸出用 Pydantic 校驗，格式唔啱自動重試，判斷唔到就回 unknown，唔會亂講「絕對安全」
-- 圖片只喺記憶體處理，唔落盤、唔儲存
-- 無 API key 時自動 mock mode，本地開發唔使燒 token
-
-## 點行
-
-需要 Python 3.11+，同一個 LongCat API key 放喺環境變量 `LONG_CAT_KEY_20261228`。
-
-Windows (PowerShell):
-
-```powershell
-cd backend
-python -m venv .venv
-.venv\Scripts\activate
-pip install -r requirements.txt
-$env:LONG_CAT_KEY_20261228 = "your-key"   # 已經 set 咗就跳過
-uvicorn app.main:app --reload --port 8000
+```text
+springboot/   Java 業務層（Spring Boot 8080，MyBatis-Plus）
+python/       AI 大腦（FastAPI 8000）
+react/        前端（React + Vite 5173）
+README.md
 ```
 
-Linux / macOS:
+## 架構（三層，v0.2）
 
-```bash
-cd backend
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-export LONG_CAT_KEY_20261228="your-key"   # 已經 set 咗就跳過
-uvicorn app.main:app --reload --port 8000
+```
+React (5173)          老人大字頁 + 子女端
+      │ /api/** 只認 Java
+      ▼
+Java Spring Boot (8080)   登錄/JWT、家庭關係、會員、支付、提醒、通知、權限、審計、限流
+      │ 內部 REST
+      ▼
+Python FastAPI (8000)     防騙判斷、信件解釋、prompt、RAG、Agent、結構化校驗、eval
+      │
+      ▼
+LLM API（LongCat，OpenAI 兼容）+ 向量庫（後期）
 ```
 
-開 http://127.0.0.1:8000 就用到。API 文件喺 http://127.0.0.1:8000/docs 。
+反向調用（後期）：Python Agent 通過 MCP 或內部 API 調 Java 工具接口，Java 負責鑒權與冪等。
+殼階段 Java 先提供 REST 版工具接口（`/internal/tools/**`），MCP 封裝後置。
 
-想唔用真模型試下：set `UKKEI_MOCK=1` 再開 server。
+職責邊界：
 
-## API
+- Java 不做 prompt、RAG、模型調用；不引入 Spring AI。
+- Python 不做登錄、家庭關係、會員、支付；不直面公網（本地開發除外）。
+- React 不保存業務規則，只做展示與表單校驗；權限判斷全在 Java。
 
-```bash
-# 文字版
-curl -X POST http://127.0.0.1:8000/api/scam-check \
-  -F "text=【銀行通知】請點擊連結輸入密碼解凍戶口"
+技術棧：Java 17 target / Spring Boot 3.3.5 / MyBatis-Plus 3.5.9 / jjwt 0.12.6 / BCrypt / H2（dev）、MySQL（prod 預留）；FastAPI + uvicorn，不引入 LangChain；React 18 + Vite 5 + axios + react-router-dom。
 
-# 截圖版
-curl -X POST http://127.0.0.1:8000/api/scam-check \
-  -F "file=@screenshot.jpg"
-```
+殼階段明確不做：真實支付、Kafka / K8s / 微服務拆分、RAG 入庫、Agent 多輪對話與 MCP 正式封裝、推送通道。
 
-回傳：
-
-```json
-{
-  "risk_level": "high",
-  "summary": "呢個係冒充銀行嘅釣魚訊息，唔好點連結",
-  "reasons": ["要求輸入密碼", "連結唔係銀行官方域名"],
-  "recommended_actions": ["唔好回覆", "打銀行官方電話確認"],
-  "should_alert_child": true,
-  "extracted_text": "..."
-}
-```
-
-## Test / Eval
-
-```bash
-cd backend
-pip install -r requirements-dev.txt
-cd ..
-python -m pytest tests/ -v     # unit test（mock mode）
-python eval/run_eval.py        # 要先開 server；跑 10 個案例計命中率（mock mode 只驗證流程，真命中率要用真 key 跑）
-```
-
-## 三層殼（v0.2）
-
-React 前端 (5173) → Java 業務層 (8080) → Python AI (8000)
-
-規格見 `docs/architecture.md`，接口契約見 `docs/api-contract.md`。
-
-### 啟動順序（一定要按這個順序）
+## 啟動（順序唔可以變）
 
 1. Python（先起，Java 的 `/api/health` 要探它）
 
 ```powershell
-cd backend
+cd python
+python -m venv .venv
 .venv\Scripts\activate
+pip install -r requirements.txt
 $env:UKKEI_MOCK = "1"          # 冇 key 就用 mock
 uvicorn app.main:app --reload --port 8000
 ```
 
+Linux / macOS 把 `.venv\Scripts\activate` 換成 `source .venv/bin/activate`。
+
 2. Java
 
 ```powershell
-cd java-service
+cd springboot
 $env:JAVA_HOME = "C:\Program Files\Java\jdk-21"
 mvn spring-boot:run
 ```
@@ -109,16 +71,16 @@ mvn spring-boot:run
 3. React
 
 ```powershell
-cd frontend-react
+cd react
 npm install
 npm run dev
 ```
 
 開 http://localhost:5173 ，默認去老人頁 `/parent`；子女端 `/child`，登入 `/login`。
 
-### 環境變量
+## 環境變量
 
-只用環境變量，不寫死。清單見 `.env.example`：
+只用環境變量，不寫死。各服務清單見 `python/.env.example`、`springboot/.env.example`。
 
 | 變量 | 用在哪 | 說明 |
 |---|---|---|
@@ -129,41 +91,123 @@ npm run dev
 | `UKKEI_INTERNAL_KEY` | Java | `/internal/**` 共享密鑰 |
 | `UKKEI_DB_*` | Java | prod profile 才用 |
 
-### 端口
+## 接口契約
 
-| 服務 | 端口 |
-|---|---|
-| React（Vite） | 5173 |
-| Java（Spring Boot） | 8080 |
-| Python（uvicorn） | 8000 |
+統一約定：
 
-### 常見坑
+- 前端接口前綴 `/api`，全部經 Java；除登錄、註冊、`/api/ai/scam-check` 遊客模式外，都要 `Authorization: Bearer <JWT>`。
+- 統一響應包 `{ "code": 0, "message": "ok", "data": {}, "traceId": "a1b2c3d4" }`，`code` 非 0 為業務錯誤。錯誤碼：40000 參數、40100 未登錄、40300 無權限、40400 不存在、40900 衝突、50100 未實現、50300 下游不可用、50000 未知。
+- 每個請求生成或透傳 `X-Request-Id`；Java 調 Python 時帶上，日誌全鏈路可查。
+- 時間一律 ISO 8601 帶時區（`Asia/Hong_Kong`）。
+- `/internal/**` 需要 `X-Internal-Key`（`UKKEI_INTERNAL_KEY`，殼階段共享密鑰）。
 
-- **Python 一定要在 `backend/` 目錄啟動**，`app.main` 才 import 得到。
-- **不要雙擊 `frontend/index.html`**，那是舊的原生大字頁；新界面走 `npm run dev`。
+Java 對前端：
+
+| 方法 | 路徑 | 說明 |
+|---|---|---|
+| POST | `/api/auth/register` | `{email,password,displayName}` → `{token,user}` |
+| POST | `/api/auth/login` | `{email,password}` → `{token,user}` |
+| GET | `/api/auth/me` | → `{id,email,displayName,role}` |
+| POST | `/api/families` | `{name}` → `{id,name,members}` |
+| GET | `/api/families/mine` | → `[{id,name,members}]` |
+| POST | `/api/families/{id}/members` | `{displayName,relation,role}` → member |
+| POST | `/api/reminders` | `{familyId,memberId,title,remindAt,repeatRule}` |
+| GET | `/api/reminders?familyId=` | → `[reminder]` |
+| PATCH | `/api/reminders/{id}` | `{status}`：DONE / SNOOZED / CANCELLED |
+| DELETE | `/api/reminders/{id}` | 刪除提醒 |
+| GET | `/api/alerts?familyId=` | → `[{id,type,summary,riskLevel,createdAt,read}]` |
+| PATCH | `/api/alerts/{id}/read` | 標記已讀 |
+| POST | `/api/ai/scam-check` | multipart：`file?` + `text?` + `familyId?`；結果原樣放 `data`；高風險且 `should_alert_child=true` 時落 alert |
+| POST | `/api/ai/letter-explain` | multipart：`file`；殼階段返回 501 |
+| GET | `/api/health` | → `{status, aiService: up\|down\|mock}` |
+
+Python 內部接口：
+
+| 方法 | 路徑 | 返回 |
+|---|---|---|
+| GET | `/health` | `{status, mock_mode, model}` |
+| POST | `/api/scam-check` | multipart `file/text` → `ScamCheckResult` |
+| POST | `/internal/letter-explain` | multipart `file` → `{mock, summary, key_points, deadline, action_required, risk_level}` |
+
+Java 工具接口（供 Python Agent 後期調用，需 `X-Internal-Key`）：
+
+| 方法 | 路徑 | 說明 |
+|---|---|---|
+| POST | `/internal/tools/create-reminder` | `{familyId,memberId,title,remindAt,idempotencyKey}` |
+| POST | `/internal/tools/notify-child` | `{familyId,summary,riskLevel,idempotencyKey}` |
+
+冪等鍵去重；校驗 `familyId` 歸屬；殼階段 `idempotencyKey` 落內存，上 MySQL 後換唯一索引。
+
+## 持久層
+
+- MyBatis-Plus 3.5.9，實體 `@TableName` / `@TableId(AUTO)`，`createdAt` 由 `MetaObjectHandler` 自動填。
+- Mapper 全部 `extends BaseMapper<T>`，包 `com.ukkei.mapper`，由 `MyBatisPlusConfig` 的 `@MapperScan` 掃描。
+- 建表走 `springboot/src/main/resources/db/schema.sql`，`spring.sql.init.mode=always`；H2 內存庫重啟即清空，這是殼階段預期行為。
+
+## Test / Eval
+
+Java：
+
+```powershell
+cd springboot
+mvn test
+```
+
+Python（在倉庫根跑，`UKKEI_MOCK=1`）：
+
+```powershell
+python\.venv\Scripts\python.exe -m pytest python/tests -q
+python\eval\run_eval.py        # 要先開 server；mock mode 只驗證流程
+```
+
+React：
+
+```powershell
+cd react
+npm run build
+```
+
+## 常見坑
+
+- **Python 一定要在 `python/` 目錄啟動**，`app.main` 才 import 得到。
+- **不要雙擊 `python/frontend/index.html`**，那是舊的原生大字頁；新界面走 `npm run dev`。
 - 前端 `/api` 由 Vite 代理到 `localhost:8080`，前端代碼裡不應出現 `localhost:8000`。
 - Java 首次啟動要下載依賴，慢是正常的；`JAVA_HOME` 要指向 JDK 17+（本機是 21）。
-- H2 是內存庫，重啟數據就沒了，這是殼階段的預期行為。
 - 高風險要觸發告警，文字裡要有 mock 關鍵字（例如「密碼」「驗證碼」「轉帳」）。
 
 ## 結構
 
 ```text
-backend/app/
+springboot/src/main/java/com/ukkei/
+  common/        統一響應、異常、traceId
+  config/        Security、內部密鑰、RestClient、MyBatis-Plus
+  security/      JWT
+  domain/        實體 + 枚舉
+  mapper/        MyBatis-Plus BaseMapper
+  dto/           請求/響應 DTO
+  service/       業務邏輯
+  client/        調 Python
+  controller/    REST 入口
+springboot/src/main/resources/
+  application.yml
+  db/schema.sql
+
+python/app/
   main.py            FastAPI 入口 + 中間件 + 全局異常處理
   config.py          環境變量
-  deps.py            Depends 依賴注入（settings / checker）
+  deps.py            Depends 依賴注入
   schemas.py         Pydantic DTO
   prompts.py         system prompt
-  routers/
-    health.py        /health
-    scam.py          /api/scam-check
-  services/
-    llm_client.py    封裝 LLM 調用（換模型改呢度）
-    scam_checker.py  解析 + 校驗 + 重試
-frontend/index.html  大字版網頁（原生 HTML）
-eval/                測試案例 + 命中率 script
-tests/               pytest
+  routers/           health / scam / internal
+  services/          llm_client、scam_checker
+python/frontend/index.html  大字版網頁（原生 HTML）
+python/eval/                測試案例 + 命中率 script
+python/tests/               pytest
+
+react/src/
+  api/client.js
+  pages/         ParentHome / ChildHome / Login
+  components/    ResultCard / ReminderList
 ```
 
 ## Roadmap

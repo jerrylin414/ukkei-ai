@@ -224,5 +224,10 @@ __marimo__/
 
 # 前端
 node_modules/
-frontend-react/dist/
+react/dist/
+
+# Java
+springboot/target/
+.idea/
+*.iml
 
