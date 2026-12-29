@@ -32,7 +32,9 @@ export default function LifeHome() {
   const endRef = useRef(null)
   const loggedIn = Boolean(getToken())
 
-  useEffect(() => { endRef.current?.scrollIntoView({ behavior: 'smooth' }) }, [messages])
+  // 只滚聊天框内部，不拽整个页面；首屏不滚
+  useEffect(() => { if (messages.length <= 1) return; const box = endRef.current?.parentElement; box?.scrollTo({ top: box.scrollHeight, behavior: 'smooth' }) }, [messages])
+  useEffect(() => { window.scrollTo(0, 0) }, [])
   useEffect(() => {
     if (!loggedIn) return
     api.moments().then((rows) => {
@@ -314,7 +316,7 @@ function MessagesView() {
   const [typing, setTyping] = useState(false)
   const endRef = useRef(null)
   const active = chats.find((c) => c.id === activeId)
-  useEffect(() => { endRef.current?.scrollIntoView({ behavior: 'smooth' }) }, [active?.msgs, typing])
+  useEffect(() => { const box = endRef.current?.parentElement; box?.scrollTo({ top: box.scrollHeight, behavior: 'smooth' }) }, [active?.msgs, typing])
 
   function open(id) {
     setActiveId(id)
