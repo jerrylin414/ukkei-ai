@@ -155,8 +155,8 @@ export default function LifeHome() {
         <article><span>04</span><h3>月度回忆册</h3><p>每月自动生成一本小册子，年底可以印成实体相册。</p></article>
       </section>}
       <nav className="bottom-nav">
-        {[['today','今天'],['discover','发现'],['profile','主页'],['messages','消息'],['circles','小圈子']].map(([k,label]) => (
-          <button key={k} className={tab===k?'active':''} onClick={() => setTab(k)}><span className="bn-dot" />{label}</button>
+        {[['today','今天','☀️'],['discover','发现','🧭'],['profile','主页','🏠'],['messages','消息','💬'],['circles','小圈子','👥']].map(([k,label,icon]) => (
+          <button key={k} className={tab===k?'active':''} onClick={() => setTab(k)}><span className="bn-icon">{icon}</span>{label}</button>
         ))}
       </nav>
       <footer className="life-footer">Ukkei 日常 · Java 业务层 + Python AI 大脑 + React 前端</footer>
