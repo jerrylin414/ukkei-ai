@@ -170,3 +170,9 @@
 :where(.life-shell) input:hover,:where(.life-shell) textarea:hover{transform:translateY(-2px)}
 :where(.life-shell) input,:where(.life-shell) textarea{transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease}
 .life-footer:hover{animation:hoverFloat 1.2s ease-in-out infinite alternate}
+
+/* fix: 星点层不得冲掉背景光晕/底栏的定位 */
+.life-shell>.aurora{position:absolute;z-index:0}
+.life-shell>.grain{position:absolute;inset:0;z-index:0}
+.life-shell>.bottom-nav{position:fixed;z-index:60}
+.life-shell>.life-nav{position:sticky;top:0}
