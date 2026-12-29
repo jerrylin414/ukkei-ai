@@ -152,3 +152,10 @@
 .bottom-nav button:hover{transform:translateY(-3px)}
 .bottom-nav button.active{transform:translateY(-2px) scale(1.05)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* === 繁星加密：五层星点 + 亮星辉光 === */
+.life-shell::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background-image:radial-gradient(circle,rgba(var(--star-rgb),.95) 1.6px,transparent 2.2px),radial-gradient(circle,rgba(var(--star2-rgb),.8) 1.3px,transparent 1.9px),radial-gradient(circle,rgba(var(--star-rgb),.6) 2.4px,transparent 3.2px),radial-gradient(circle,rgba(var(--star2-rgb),.55) 1px,transparent 1.5px),radial-gradient(circle,rgba(var(--star-rgb),.45) 3px,transparent 4px);background-size:110px 95px,150px 130px,210px 185px,80px 70px,300px 260px;background-position:0 0,45px 30px,90px 60px,20px 55px,140px 100px;animation:starDense 38s linear infinite,twinkle 3s ease-in-out infinite alternate}
+@keyframes starDense{from{background-position:0 0,45px 30px,90px 60px,20px 55px,140px 100px}to{background-position:660px 0,745px 30px,930px 60px,500px 55px,1340px 100px}}
+.life-shell>*{position:relative;z-index:1}
+.life-shell>.life-nav{z-index:50}
+.aurora{z-index:0}
