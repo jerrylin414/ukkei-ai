@@ -75,3 +75,28 @@ CREATE TABLE IF NOT EXISTS moments (
 );
 CREATE INDEX IF NOT EXISTS idx_moment_user ON moments (user_id, occurred_at);
 CREATE INDEX IF NOT EXISTS idx_moment_circle ON moments (circle_id, visibility, occurred_at);
+
+CREATE TABLE IF NOT EXISTS profiles (
+    id            BIGINT AUTO_INCREMENT PRIMARY KEY,
+    user_id       BIGINT NOT NULL UNIQUE,
+    headline      VARCHAR(200),
+    bio           VARCHAR(1000),
+    city          VARCHAR(100),
+    skills_json   TEXT,
+    interests_json TEXT,
+    projects_json TEXT,
+    github_url    VARCHAR(500),
+    website_url   VARCHAR(500),
+    cover_hue     INT NOT NULL DEFAULT 18,
+    open_to_work  BOOLEAN NOT NULL DEFAULT FALSE,
+    updated_at    TIMESTAMP WITH TIME ZONE
+);
+CREATE TABLE IF NOT EXISTS follows (
+    id          BIGINT AUTO_INCREMENT PRIMARY KEY,
+    follower_id BIGINT NOT NULL,
+    followee_id BIGINT NOT NULL,
+    created_at  TIMESTAMP WITH TIME ZONE NOT NULL,
+    UNIQUE (follower_id, followee_id)
+);
+CREATE INDEX IF NOT EXISTS idx_follow_follower ON follows (follower_id);
+CREATE INDEX IF NOT EXISTS idx_follow_followee ON follows (followee_id);

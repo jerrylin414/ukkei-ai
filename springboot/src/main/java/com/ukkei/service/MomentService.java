@@ -38,7 +38,7 @@ public class MomentService {
         m.setPlace(req.place());
         m.setPeopleJson(json(req.people()));
         m.setTagsJson(json(req.tags()));
-        m.setVisibility(req.circleId() != null && "CIRCLE".equals(req.visibility()) ? "CIRCLE" : "PRIVATE");
+        m.setVisibility("PUBLIC".equals(req.visibility()) ? "PUBLIC" : req.circleId() != null && "CIRCLE".equals(req.visibility()) ? "CIRCLE" : "PRIVATE");
         m.setOccurredAt(Instant.now());
         momentMapper.insert(m);
         return toDto(m);

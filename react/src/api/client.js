@@ -65,6 +65,12 @@ export const api = {
   createMoment: (d) => http.post('/moments', d),
   circleMoments: (id) => http.get(`/moments/circle/${id}`),
   deleteMoment: (id) => http.delete(`/moments/${id}`),
+  myProfile: () => http.get('/profiles/me'),
+  updateProfile: (d) => http.put('/profiles/me', d),
+  profile: (id) => http.get(`/profiles/${id}`),
+  discover: () => http.get('/profiles/discover/list'),
+  follow: (id) => http.post(`/profiles/${id}/follow`),
+  unfollow: (id) => http.delete(`/profiles/${id}/follow`),
 }
 
 export default http
