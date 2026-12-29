@@ -159,3 +159,14 @@
 .life-shell>*{position:relative;z-index:1}
 .life-shell>.life-nav{z-index:50}
 .aurora{z-index:0}
+
+/* === hover 到哪浮到哪 === */
+@keyframes hoverFloat{from{transform:translateY(0)}to{transform:translateY(-4px)}}
+:where(.life-shell) :where(h1,h2,h3,p,small,strong,span,a,button,label,li,.bubble,.moment,.person-card,.circle-card,.project-card,.feature-strip article,.hero-stats div,.chat-card,.side-panel,.view-card,.edit-card,.login,.prompt-row button,.chips span,.skill-cloud span){transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+:where(.life-shell) :where(h2,h3,p,small,strong,label,li){display:block}
+:where(.life-shell) :where(span,a){display:inline-block}
+:where(.life-shell) :where(h1,h2,h3,p,small,strong,span,a,button,label,li):hover{animation:hoverFloat .85s ease-in-out infinite alternate}
+:where(.life-shell) :where(.bubble,.moment,.person-card,.circle-card,.project-card,.feature-strip article,.hero-stats div,.chat-card,.side-panel,.view-card):hover{animation:hoverFloat 1.1s ease-in-out infinite alternate}
+:where(.life-shell) input:hover,:where(.life-shell) textarea:hover{transform:translateY(-2px)}
+:where(.life-shell) input,:where(.life-shell) textarea{transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease}
+.life-footer:hover{animation:hoverFloat 1.2s ease-in-out infinite alternate}
