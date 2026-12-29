@@ -233,7 +233,7 @@
 }
 
 /* === 配色重做：四卡四色柔和渐变 === */
-:root{--t1:#e8f4ff;--t2:#e6fbf3;--t3:#f1eaff;--t4:#fff0e6;--g1:linear-gradient(135deg,#36a9fa,#0c8eeb);--g2:linear-gradient(135deg,#2dd4bf,#0d9488);--g3:linear-gradient(135deg,#a78bfa,#7c3aed);--g4:linear-gradient(135deg,#fbbf24,#f97316)}
+:root{--t1:#ffe9d6;--t2:#e9f5e3;--t3:#ffe4ec;--t4:#fff3cf;--g1:linear-gradient(135deg,#ff9a5c,#f2603c);--g2:linear-gradient(135deg,#8fce6e,#4d9b47);--g3:linear-gradient(135deg,#ff8fab,#e14b7a);--g4:linear-gradient(135deg,#ffc94d,#f59e0b)}
 .feature-strip article:nth-child(1){background:linear-gradient(160deg,var(--t1),#ffffff 75%)!important}
 .feature-strip article:nth-child(2){background:linear-gradient(160deg,var(--t2),#ffffff 75%)!important}
 .feature-strip article:nth-child(3){background:linear-gradient(160deg,var(--t3),#ffffff 75%)!important}
@@ -243,7 +243,7 @@
 .feature-strip article:nth-child(2) span{background:var(--g2)}
 .feature-strip article:nth-child(3) span{background:var(--g3)}
 .feature-strip article:nth-child(4) span{background:var(--g4)}
-.bottom-nav button.active{background:linear-gradient(135deg,#e0effe,#f0f7ff);color:#0070c9!important;box-shadow:inset 0 0 0 1px #b9dffe}
-.hero-stats div:nth-child(1){background:linear-gradient(160deg,#e8f4ff,#fff)}
-.hero-stats div:nth-child(2){background:linear-gradient(160deg,#e6fbf3,#fff)}
-.hero-stats div:nth-child(3){background:linear-gradient(160deg,#f1eaff,#fff)}
+.bottom-nav button.active{background:linear-gradient(135deg,#ffe9d6,#fff7ec);color:#c2410c!important;box-shadow:inset 0 0 0 1px #ffd9b8}
+.hero-stats div:nth-child(1){background:linear-gradient(160deg,#ffe9d6,#fff)}
+.hero-stats div:nth-child(2){background:linear-gradient(160deg,#e9f5e3,#fff)}
+.hero-stats div:nth-child(3){background:linear-gradient(160deg,#ffe4ec,#fff)}
