@@ -113,3 +113,10 @@ CREATE TABLE IF NOT EXISTS email_codes (
     created_at  TIMESTAMP WITH TIME ZONE NOT NULL
 );
 CREATE INDEX IF NOT EXISTS idx_email_code ON email_codes (email, created_at);
+
+CREATE TABLE IF NOT EXISTS idempotency_keys (
+    id         BIGINT AUTO_INCREMENT PRIMARY KEY,
+    key_value  VARCHAR(190) NOT NULL UNIQUE,
+    result_id  BIGINT,
+    created_at TIMESTAMP WITH TIME ZONE NOT NULL
+);
