@@ -90,6 +90,16 @@ export const api = {
   unblock: (id) => http.delete(`/users/${id}/block`),
   report: (id, d) => http.post(`/users/${id}/report`, d),
 
+  worldPosts: (params) => http.get('/world/posts', { params }),
+  createWorldPost: (d) => http.post('/world/posts', d),
+  deleteWorldPost: (id) => http.delete(`/world/posts/${id}`),
+  likeWorldPost: (id) => http.post(`/world/posts/${id}/like`),
+  unlikeWorldPost: (id) => http.delete(`/world/posts/${id}/like`),
+  worldComments: (id) => http.get(`/world/posts/${id}/comments`),
+  addWorldComment: (id, d) => http.post(`/world/posts/${id}/comments`, d),
+  worldTopics: () => http.get('/world/topics'),
+  reportWorldPost: (id, d) => http.post(`/world/posts/${id}/report`, d),
+
   notifications: () => http.get('/notifications'),
   readAllNotifications: () => http.patch('/notifications/read-all'),
 }

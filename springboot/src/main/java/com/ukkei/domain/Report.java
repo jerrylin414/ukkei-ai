@@ -20,6 +20,8 @@ public class Report {
     private Long id;
     private Long reporterId;
     private Long targetUserId;
+    private String targetType = "USER";
+    private Long targetId;
     private String reason;
     @TableField(fill = FieldFill.INSERT)
     private Instant createdAt;
