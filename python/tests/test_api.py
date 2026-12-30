@@ -1,6 +1,6 @@
 import os
 
-os.environ["UKKEI_MOCK"] = "1"  # test 用 mock，唔燒 token
+os.environ["UKKEI_MOCK"] = "1"  # 测试使用 mock，不消耗 token
 
 from fastapi.testclient import TestClient
 
@@ -16,7 +16,7 @@ def test_health():
 
 
 def test_scam_check_text():
-    resp = client.post("/api/scam-check", data={"text": "請點擊連結輸入密碼"})
+    resp = client.post("/api/scam-check", data={"text": "请点击链接输入密码"})
     assert resp.status_code == 200
     assert resp.json()["risk_level"] == "high"
 
@@ -35,7 +35,7 @@ def test_scam_check_bad_image_type():
 
 
 def test_scam_check_image_upload():
-    # 一張最細嘅 1x1 PNG
+    # 一张最小的 1x1 PNG
     png = bytes.fromhex(
         "89504e470d0a1a0a0000000d49484452000000010000000108060000001f15c489"
         "0000000d49444154789c6360000002000100ffff03000006000557bfabd40000000049454e44ae426082"

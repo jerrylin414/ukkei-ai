@@ -14,7 +14,7 @@ class ScamChecker:
         self.llm = llm
 
     def check(self, text: str, image_b64: str | None = None, mime: str | None = None) -> ScamCheckResult:
-        # 最多試兩次：第二次提模型只輸出合法 JSON
+        # 最多尝试两次，第二次提醒模型只输出合法 JSON
         note = ""
         for _ in range(2):
             raw = self.llm.check_scam(text, image_b64, mime, extra_note=note)
@@ -22,14 +22,14 @@ class ScamChecker:
                 return ScamCheckResult.model_validate(self._parse_json(raw))
             except (json.JSONDecodeError, ValidationError) as e:
                 logger.warning("[checker] bad model output: %s", e)
-                note = "上次輸出唔係合法 JSON。今次只輸出 JSON，唔好加任何其他文字。"
+                note = "上次输出不是合法 JSON。这次只输出 JSON，不要添加任何其他文字。"
 
-        # 兩次都唔掂就回 unknown，唔好俾 500 用戶睇
+        # 两次都失败则返回 unknown，不要向用户返回 500
         return ScamCheckResult(
             risk_level="unknown",
-            summary="暫時判斷唔到，唔好點任何連結住",
-            reasons=["系統未能完成判斷"],
-            recommended_actions=["打官方電話確認", "話俾屋企人知"],
+            summary="暂时无法判断，请勿点击任何链接",
+            reasons=["系统未能完成判断"],
+            recommended_actions=["拨打官方电话确认", "告知家人"],
             should_alert_child=True,
         )
 
