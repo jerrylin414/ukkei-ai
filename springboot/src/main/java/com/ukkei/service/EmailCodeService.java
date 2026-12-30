@@ -40,7 +40,6 @@ public class EmailCodeService {
     private final CodeMailer mailer;
     private final SecureRandom random = new SecureRandom();
 
-    @Transactional
     public void sendCode(String rawEmail) {
         String email = normalize(rawEmail);
         checkRateLimit(email);

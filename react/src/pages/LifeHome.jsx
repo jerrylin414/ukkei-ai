@@ -87,7 +87,7 @@ export default function LifeHome() {
             <button key={k} className={tab === k ? 'active' : ''} onClick={() => setTab(k)}>{label}</button>
           ))}
         </nav>
-        <Link className="nav-cta" to="/login">{loggedIn ? '我的账号' : '登录 / 注册'}</Link>
+        <Link className="nav-cta" to={loggedIn ? '/me/edit' : '/login'}>{loggedIn ? '我的账号' : '登录 / 注册'}</Link>
       </header>
 
       {social ? (
