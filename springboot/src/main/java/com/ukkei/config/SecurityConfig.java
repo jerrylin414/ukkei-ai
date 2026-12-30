@@ -42,7 +42,8 @@ public class SecurityConfig {
             .headers(h -> h.frameOptions(f -> f.sameOrigin()))
             .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .authorizeHttpRequests(auth -> auth
-                .requestMatchers(HttpMethod.POST, "/api/auth/register", "/api/auth/login").permitAll()
+                .requestMatchers(HttpMethod.POST, "/api/auth/register", "/api/auth/login",
+                        "/api/auth/email/send", "/api/auth/email/login").permitAll()
                 // 老人页游客模式：不登录也能验诈骗，登录后才落 alert
                 .requestMatchers(HttpMethod.POST, "/api/ai/scam-check").permitAll()
                 .requestMatchers(HttpMethod.GET, "/api/profiles/**").permitAll()

@@ -19,6 +19,13 @@ public final class AuthDtos {
     public record LoginRequest(@Email @NotBlank String email, @NotBlank String password) {
     }
 
+    public record SendCodeRequest(@Email @NotBlank String email) {
+    }
+
+    public record CodeLoginRequest(@Email @NotBlank String email,
+                                   @NotBlank @Size(min = 6, max = 6) String code) {
+    }
+
     public record UserDto(Long id, String email, String displayName, Role role) {
     }
 
