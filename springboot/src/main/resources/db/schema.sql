@@ -2,7 +2,9 @@
 CREATE TABLE IF NOT EXISTS users (
     id            BIGINT AUTO_INCREMENT PRIMARY KEY,
     email         VARCHAR(190) NOT NULL UNIQUE,
-    password_hash VARCHAR(100) NOT NULL,
+    phone         VARCHAR(20) UNIQUE,
+    username      VARCHAR(50) UNIQUE,
+    password_hash VARCHAR(100),
     display_name  VARCHAR(100) NOT NULL,
     role          VARCHAR(20)  NOT NULL,
     created_at    TIMESTAMP WITH TIME ZONE NOT NULL
@@ -100,3 +102,14 @@ CREATE TABLE IF NOT EXISTS follows (
 );
 CREATE INDEX IF NOT EXISTS idx_follow_follower ON follows (follower_id);
 CREATE INDEX IF NOT EXISTS idx_follow_followee ON follows (followee_id);
+
+CREATE TABLE IF NOT EXISTS email_codes (
+    id          BIGINT AUTO_INCREMENT PRIMARY KEY,
+    email       VARCHAR(190) NOT NULL,
+    code_hash   VARCHAR(100) NOT NULL,
+    attempts    INT NOT NULL DEFAULT 0,
+    expires_at  TIMESTAMP WITH TIME ZONE NOT NULL,
+    consumed_at TIMESTAMP WITH TIME ZONE,
+    created_at  TIMESTAMP WITH TIME ZONE NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_email_code ON email_codes (email, created_at);

@@ -41,6 +41,8 @@ http.interceptors.response.use(
 export const api = {
   register: (d) => http.post('/auth/register', d),
   login: (d) => http.post('/auth/login', d),
+  sendEmailCode: (d) => http.post('/auth/email/send', d),
+  loginWithCode: (d) => http.post('/auth/email/login', d),
   me: () => http.get('/auth/me'),
 
   families: () => http.get('/families/mine'),
