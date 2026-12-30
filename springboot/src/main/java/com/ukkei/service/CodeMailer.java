@@ -5,6 +5,7 @@ import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.mail.SimpleMailMessage;
 import org.springframework.mail.javamail.JavaMailSender;
+import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Component;
 
 /**
@@ -27,6 +28,8 @@ public class CodeMailer {
         this.password = password;
     }
 
+    // 异步发送：SMTP 握手慢，不能让用户在接口上等
+    @Async
     public void sendCode(String email, String code) {
         if (password == null || password.isBlank()) {
             log.info("[dev] 验证码 {} -> {}", code, email);
@@ -37,7 +40,12 @@ public class CodeMailer {
         mail.setTo(email);
         mail.setSubject("Ukkei 日常登录验证码");
         mail.setText("你的验证码是 " + code + "，5 分钟内有效。\n如果不是你本人操作，请忽略这封邮件。");
-        mailSender.getObject().send(mail);
+        try {
+            mailSender.getObject().send(mail);
+        } catch (Exception e) {
+            log.error("验证码邮件发送失败 -> {}: {}", email, e.getMessage());
+            return;
+        }
         log.info("验证码邮件已发送 -> {}", email);
     }
 }
