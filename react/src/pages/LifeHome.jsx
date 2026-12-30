@@ -85,7 +85,7 @@ export default function LifeHome() {
   }
 
   return (
-    <div className="life-shell">
+    <div className={tab === 'world' ? 'life-shell world-mode' : 'life-shell'}>
       <div className="aurora a1" /><div className="aurora a2" /><div className="grain" />
       <header className="life-nav">
         <a className="brand" href="/"><span className="brand-mark">日</span><span>Ukkei 日常<small>聊着聊着，生活就被记下来了</small></span></a>
