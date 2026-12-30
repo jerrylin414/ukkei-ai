@@ -471,3 +471,18 @@ body{font-family:Inter,"Noto Sans TC","Noto Sans SC",-apple-system,"Segoe UI",sa
 
 /* 世界模式：背景繁星变小方块 */
 .life-shell.world-mode::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='110' height='95'%3E%3Crect width='3' height='3' fill='%2336a9fa' fill-opacity='0.95'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='130'%3E%3Crect width='2' height='2' fill='%2336a9fa' fill-opacity='0.8'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='210' height='185'%3E%3Crect width='3.5' height='3.5' fill='%2336a9fa' fill-opacity='0.6'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='70'%3E%3Crect width='2' height='2' fill='%2336a9fa' fill-opacity='0.55'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='260'%3E%3Crect width='4' height='4' fill='%2336a9fa' fill-opacity='0.45'/%3E%3C/svg%3E");background-repeat:repeat;background-position:0 0,45px 30px,90px 60px,20px 55px,140px 100px;animation:starDense 38s linear infinite,twinkle 3s ease-in-out infinite alternate}
+
+/* === 字体排版优化：按钮不竖排 === */
+button{white-space:nowrap;letter-spacing:.02em}
+.person-actions .follow-btn,.person-actions .ghost-btn{flex:1;min-width:0;padding:10px 6px;font-size:14px;line-height:1.2;text-align:center}
+.person-body{padding:0 16px 16px}
+.person-body h3{letter-spacing:.01em}
+.person-body p{word-break:break-word;text-wrap:pretty}
+.person-meta{flex-wrap:wrap;gap:8px 14px}
+.person-meta span{white-space:nowrap}
+@media(max-width:820px){
+ .person-actions{gap:7px}
+ .person-actions .follow-btn,.person-actions .ghost-btn{padding:9px 4px;font-size:13px}
+ .person-body{padding:0 13px 14px}
+ .person-body p{font-size:13px;line-height:1.6}
+}
