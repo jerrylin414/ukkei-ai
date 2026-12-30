@@ -4,6 +4,7 @@ import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import lombok.extern.slf4j.Slf4j;
 import org.slf4j.MDC;
 import org.springframework.core.Ordered;
 import org.springframework.core.annotation.Order;
@@ -16,6 +17,7 @@ import java.util.UUID;
 /**
  * 每个请求一个 traceId，透传 X-Request-Id。
  */
+@Slf4j
 @Component
 @Order(Ordered.HIGHEST_PRECEDENCE)
 public class TraceIdFilter extends OncePerRequestFilter {
@@ -32,9 +34,13 @@ public class TraceIdFilter extends OncePerRequestFilter {
         }
         MDC.put(MDC_KEY, traceId);
         response.setHeader(HEADER, traceId);
+        long start = System.currentTimeMillis();
         try {
             chain.doFilter(request, response);
         } finally {
+            // 访问日志：不记 body，避免敏感信息进日志
+            log.info("{} {} -> {} {}ms", request.getMethod(), request.getRequestURI(),
+                    response.getStatus(), System.currentTimeMillis() - start);
             MDC.remove(MDC_KEY);
         }
     }

@@ -102,7 +102,7 @@ public class WorldService {
                 .eq(WorldPost::getUserId, userId)
                 .ge(WorldPost::getCreatedAt, Instant.now().minus(1, ChronoUnit.MINUTES)));
         if (recent != null && recent >= 3) {
-            throw BizException.badRequest("发帖太频繁，1 分钟最多 3 帖，歇一歇再发");
+            throw BizException.tooManyRequests("发帖太频繁，1 分钟最多 3 帖，歇一歇再发");
         }
 
         WorldPost post = new WorldPost();

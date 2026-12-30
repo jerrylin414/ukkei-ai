@@ -79,13 +79,13 @@ public class EmailCodeService {
         Instant now = Instant.now();
         EmailCode last = latestCode(email);
         if (last != null && last.getCreatedAt().isAfter(now.minusSeconds(60))) {
-            throw BizException.badRequest("发送太频繁，请 1 分钟后再试");
+            throw BizException.tooManyRequests("发送太频繁，请 1 分钟后再试");
         }
         Long today = codeMapper.selectCount(Wrappers.<EmailCode>lambdaQuery()
                 .eq(EmailCode::getEmail, email)
                 .ge(EmailCode::getCreatedAt, now.truncatedTo(ChronoUnit.DAYS)));
         if (today != null && today >= MAX_PER_DAY) {
-            throw BizException.badRequest("今天发送次数已达上限，请明天再试");
+            throw BizException.tooManyRequests("今天发送次数已达上限，请明天再试");
         }
     }
 

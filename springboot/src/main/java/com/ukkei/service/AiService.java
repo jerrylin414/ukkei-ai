@@ -57,11 +57,11 @@ public class AiService {
             result = aiClient.scamCheck(bytes, filename, contentType, hasText ? text.trim() : "");
         } catch (Exception e) {
             log.warn("AI 服務調用失敗: {}", e.getMessage());
-            throw new BizException(50300, "AI 服務暫時不可用，請稍後再試");
+            throw BizException.aiUnavailable("AI 服務暫時不可用，請稍後再試");
         }
 
         if (result == null) {
-            throw new BizException(50300, "AI 服務無回應");
+            throw BizException.aiUnavailable("AI 服務無回應");
         }
 
         boolean high = "high".equalsIgnoreCase(String.valueOf(result.get("risk_level")));

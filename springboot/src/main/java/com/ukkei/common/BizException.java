@@ -12,23 +12,35 @@ public class BizException extends RuntimeException {
         this.code = code;
     }
 
+    public BizException(ErrorCode errorCode, String message) {
+        this(errorCode.getCode(), message);
+    }
+
     public static BizException badRequest(String message) {
-        return new BizException(40000, message);
+        return new BizException(ErrorCode.BAD_REQUEST, message);
     }
 
     public static BizException unauthorized(String message) {
-        return new BizException(40100, message);
+        return new BizException(ErrorCode.UNAUTHORIZED, message);
     }
 
     public static BizException forbidden(String message) {
-        return new BizException(40300, message);
+        return new BizException(ErrorCode.FORBIDDEN, message);
     }
 
     public static BizException notFound(String message) {
-        return new BizException(40400, message);
+        return new BizException(ErrorCode.NOT_FOUND, message);
+    }
+
+    public static BizException tooManyRequests(String message) {
+        return new BizException(ErrorCode.TOO_MANY_REQUESTS, message);
+    }
+
+    public static BizException aiUnavailable(String message) {
+        return new BizException(ErrorCode.AI_UNAVAILABLE, message);
     }
 
     public static BizException conflict(String message) {
-        return new BizException(40900, message);
+        return new BizException(ErrorCode.CONFLICT, message);
     }
 }

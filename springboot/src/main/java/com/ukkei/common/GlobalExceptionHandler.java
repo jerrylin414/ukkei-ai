@@ -14,14 +14,7 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(BizException.class)
     public ResponseEntity<ApiResponse<Void>> onBiz(BizException e) {
-        HttpStatus status = switch (e.getCode() / 100) {
-            case 401 -> HttpStatus.UNAUTHORIZED;
-            case 403 -> HttpStatus.FORBIDDEN;
-            case 404 -> HttpStatus.NOT_FOUND;
-            case 409 -> HttpStatus.CONFLICT;
-            case 501 -> HttpStatus.NOT_IMPLEMENTED;
-            default -> HttpStatus.BAD_REQUEST;
-        };
+        HttpStatus status = ErrorCode.httpStatusOf(e.getCode());
         return ResponseEntity.status(status).body(ApiResponse.fail(e.getCode(), e.getMessage()));
     }
 
@@ -31,18 +24,24 @@ public class GlobalExceptionHandler {
                 .findFirst()
                 .map(f -> f.getField() + " " + f.getDefaultMessage())
                 .orElse("参数不正确");
-        return ResponseEntity.badRequest().body(ApiResponse.fail(40000, msg));
+        return ResponseEntity.badRequest().body(ApiResponse.fail(ErrorCode.BAD_REQUEST.getCode(), msg));
     }
 
     @ExceptionHandler(MaxUploadSizeExceededException.class)
     public ResponseEntity<ApiResponse<Void>> onTooLarge(MaxUploadSizeExceededException e) {
-        return ResponseEntity.badRequest().body(ApiResponse.fail(40000, "檔案太大，上限 10MB"));
+        return ResponseEntity.badRequest().body(ApiResponse.fail(ErrorCode.BAD_REQUEST.getCode(), "文件太大，上限 10MB"));
+    }
+
+    @ExceptionHandler(org.springframework.http.converter.HttpMessageNotReadableException.class)
+    public ResponseEntity<ApiResponse<Void>> onUnreadable(Exception e) {
+        return ResponseEntity.badRequest()
+                .body(ApiResponse.fail(ErrorCode.BAD_REQUEST.getCode(), "请求格式不正确"));
     }
 
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ApiResponse<Void>> onOther(Exception e) {
         log.error("unhandled error", e);
         return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-                .body(ApiResponse.fail(50000, "伺服器發生錯誤，請稍後再試"));
+                .body(ApiResponse.fail(ErrorCode.INTERNAL_ERROR.getCode(), "服务器发生错误，请稍后再试"));
     }
 }

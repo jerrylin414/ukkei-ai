@@ -23,7 +23,7 @@ README.md
 ## 架構（三層，v0.2）
 
 ```
-React (5173)          老人大字頁 + 子女端
+React (5173)          生活记录 + 小圈子 + 世界广场
       │ /api/** 只認 Java
       ▼
 Java Spring Boot (8080)   登錄/JWT、家庭關係、會員、支付、提醒、通知、權限、審計、限流
@@ -44,7 +44,7 @@ LLM API（LongCat，OpenAI 兼容）+ 向量庫（後期）
 - Python 不做登錄、家庭關係、會員、支付；不直面公網（本地開發除外）。
 - React 不保存業務規則，只做展示與表單校驗；權限判斷全在 Java。
 
-技術棧：Java 17 target / Spring Boot 3.3.5 / MyBatis-Plus 3.5.9 / jjwt 0.12.6 / BCrypt / H2（dev）、MySQL（uat/prd）；FastAPI + uvicorn，不引入 LangChain；React 18 + Vite 5 + axios + react-router-dom。
+技術棧：Java 17 target / Spring Boot 3.3.5 / MyBatis-Plus 3.5.9 / jjwt 0.12.6 / BCrypt / MySQL（dev/uat/prd，库名统一 ukkei）；FastAPI + uvicorn，不引入 LangChain；React 18 + Vite 5 + axios + react-router-dom。
 
 殼階段明確不做：真實支付、Kafka / K8s / 微服務拆分、RAG 入庫、Agent 多輪對話與 MCP 正式封裝、推送通道。
 
@@ -228,3 +228,14 @@ react/src/
 ## 注意
 
 Demo 階段請用假截圖測試。真實信件涉及個人資料，正式版會加脫敏同用戶同意流程先上線。
+
+
+## 工程规范
+
+- 分层：Controller 只收参数，Service 写业务，Mapper 只管数据库；DTO 与实体分离
+- 错误码：`ErrorCode` 枚举统一管理，前三位对齐 HTTP 状态（429 限流、503 AI 不可用）
+- 全局异常：`GlobalExceptionHandler` 统一返回，参数校验失败返回具体字段
+- 日志：每请求 traceId + 访问日志（方法/路径/状态/耗时），不记录请求体
+- 事务：写操作加 `@Transactional`；幂等靠数据库唯一索引
+- 前端：所有接口错误走全局 toast，不静默失败；演示数据必须标注
+- 配置：`application.yml` 选 profile，dev/uat/prd 分文件，密钥只走环境变量

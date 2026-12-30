@@ -30,7 +30,7 @@ public class LifeService {
         try {
             ai = aiClient.lifeChat(message.trim(), history);
         } catch (Exception e) {
-            throw new BizException(50300, "AI 暫時不可用，請稍後再試");
+            throw BizException.aiUnavailable("AI 暫時不可用，請稍後再試");
         }
         saveChat(userId, "user", message.trim());
         saveChat(userId, "assistant", str(ai.get("reply"), ""));
@@ -93,7 +93,7 @@ public class LifeService {
         try {
             return aiClient.lifeRecall(question.trim(), memories);
         } catch (Exception e) {
-            throw new BizException(50300, "AI 暫時不可用，請稍後再試");
+            throw BizException.aiUnavailable("AI 暫時不可用，請稍後再試");
         }
     }
 
