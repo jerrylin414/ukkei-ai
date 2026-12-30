@@ -56,7 +56,7 @@ public class InternalToolsController {
         if (familyMapper.selectById(req.familyId()) == null) {
             throw BizException.notFound("家庭不存在");
         }
-        if (idempotency.checkAndMark(req.idempotencyKey(), null) != null) {
+        if (idempotency.checkAndMark(req.idempotencyKey()) != null) {
             Map<String, Object> dup = new LinkedHashMap<>();
             dup.put("duplicated", true);
             return ApiResponse.ok(dup);
@@ -82,7 +82,7 @@ public class InternalToolsController {
         if (familyMapper.selectById(req.familyId()) == null) {
             throw BizException.notFound("家庭不存在");
         }
-        if (idempotency.checkAndMark(req.idempotencyKey(), null) != null) {
+        if (idempotency.checkAndMark(req.idempotencyKey()) != null) {
             Map<String, Object> dup = new LinkedHashMap<>();
             dup.put("duplicated", true);
             return ApiResponse.ok(dup);

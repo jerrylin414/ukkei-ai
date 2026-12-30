@@ -1,29 +1,36 @@
 package com.ukkei.service;
 
+import com.ukkei.domain.IdempotencyKey;
+import com.ukkei.mapper.IdempotencyKeyMapper;
+import lombok.RequiredArgsConstructor;
+import org.springframework.dao.DuplicateKeyException;
 import org.springframework.stereotype.Component;
 
-import java.util.Map;
-import java.util.concurrent.ConcurrentHashMap;
+import java.time.Instant;
 
 /**
- * 壳阶段的幂等：内存记录 idempotencyKey。
- * 上 MySQL 后换唯一索引。
+ * 幂等记录落数据库，靠 key_value 唯一索引拦重复。
+ * 重启不丢，多实例部署也一致。
  */
 @Component
+@RequiredArgsConstructor
 public class IdempotencyStore {
 
-    private final Map<String, Long> seen = new ConcurrentHashMap<>();
+    private final IdempotencyKeyMapper mapper;
 
-    /** 第一次返回 null，之后返回首次的结果 id */
-    public Long checkAndMark(String key, Long resultId) {
+    /** 第一次返回 null 并记下 key；重复返回 -1，调用方据此跳过执行 */
+    public Long checkAndMark(String key) {
         if (key == null || key.isBlank()) {
             return null;
         }
-        Long existing = seen.putIfAbsent(key, resultId == null ? -1L : resultId);
-        return existing;
-    }
-
-    public void clear() {
-        seen.clear();
+        IdempotencyKey row = new IdempotencyKey();
+        row.setKeyValue(key);
+        row.setCreatedAt(Instant.now());
+        try {
+            mapper.insert(row);
+            return null;
+        } catch (DuplicateKeyException e) {
+            return -1L;
+        }
     }
 }
