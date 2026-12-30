@@ -44,7 +44,7 @@ LLM API（LongCat，OpenAI 兼容）+ 向量庫（後期）
 - Python 不做登錄、家庭關係、會員、支付；不直面公網（本地開發除外）。
 - React 不保存業務規則，只做展示與表單校驗；權限判斷全在 Java。
 
-技術棧：Java 17 target / Spring Boot 3.3.5 / MyBatis-Plus 3.5.9 / jjwt 0.12.6 / BCrypt / H2（dev）、MySQL（prod 預留）；FastAPI + uvicorn，不引入 LangChain；React 18 + Vite 5 + axios + react-router-dom。
+技術棧：Java 17 target / Spring Boot 3.3.5 / MyBatis-Plus 3.5.9 / jjwt 0.12.6 / BCrypt / H2（dev）、MySQL（uat/prd）；FastAPI + uvicorn，不引入 LangChain；React 18 + Vite 5 + axios + react-router-dom。
 
 殼階段明確不做：真實支付、Kafka / K8s / 微服務拆分、RAG 入庫、Agent 多輪對話與 MCP 正式封裝、推送通道。
 
@@ -94,7 +94,8 @@ npm run dev
 | `UKKEI_AI_BASE_URL` | Java | 默認 `http://localhost:8000` |
 | `UKKEI_JWT_SECRET` | Java | 至少 32 bytes，禁止提交 |
 | `UKKEI_INTERNAL_KEY` | Java | `/internal/**` 共享密鑰 |
-| `UKKEI_DB_*` | Java | prod profile 才用 |
+| `UKKEI_DB_*` | Java | uat/prd profile 用 |
+| `SPRING_PROFILES_ACTIVE` | Java | dev（默认）/ uat / prd |
 
 ## 接口契約
 
