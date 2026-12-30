@@ -124,6 +124,7 @@ export default function LifeHome() {
             <div><strong>{Object.keys(moodCount).length}</strong><span>种心情</span></div>
             <div><strong>{loggedIn ? circles.length : '—'}</strong><span>个小圈子</span></div>
           </div>
+          {!loggedIn && <p className="panel-note">上方为演示数据，登录后显示你自己的真实数字。</p>}
           <div className="prompt-row">
             {PROMPTS.map((p) => <button key={p} onClick={() => setInput(p.replace('？', '，'))}>{p}</button>)}
           </div>
@@ -922,7 +923,7 @@ function WorldPostCard({ post, index, loggedIn, onChat, onRemove }) {
       <div className="world-post-head">
         <Avatar person={{ name: post.authorName, hue: post.authorHue ?? 18 }} size={48} />
         <div className="world-author">
-          <strong>{post.authorName}{post.mine && <em className="mine-tag">我的</em>}</strong>
+          <strong>{post.authorName}{post.mine && <em className="mine-tag">我的</em>}{post.demo && <em className="mine-tag">演示</em>}</strong>
           <small>{[post.authorHeadline, post.city, post.createdAt ? fmtTime(post.createdAt) : '演示'].filter(Boolean).join(' · ')}</small>
         </div>
         <div className="chips">
