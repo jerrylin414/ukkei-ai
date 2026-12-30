@@ -2,20 +2,21 @@ import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { api, setToken } from '../api/client.js'
 
-// 蓝白版吉祥物：小星球，CSS 浮动 + 眨眼
+// 奶油粉版吉祥物：小兔子，耳朵摆动 + 蹦跳
 function Mascot() {
   return (
-    <div className="mascot" aria-hidden="true">
-      <svg viewBox="0 0 120 100">
-        <ellipse className="mascot-ring" cx="60" cy="58" rx="52" ry="15" />
-        <circle className="mascot-body" cx="60" cy="50" r="34" />
-        <circle className="mascot-spot" cx="46" cy="38" r="7" />
-        <circle className="mascot-spot" cx="74" cy="62" r="5" />
-        <circle className="mascot-eye" cx="50" cy="50" r="3.4" />
-        <circle className="mascot-eye" cx="70" cy="50" r="3.4" />
-        <path className="mascot-mouth" d="M54 60 Q60 65 66 60" />
-        <circle className="mascot-cheek" cx="42" cy="59" r="4.5" />
-        <circle className="mascot-cheek" cx="78" cy="59" r="4.5" />
+    <div className="mascot bunny" aria-hidden="true">
+      <svg viewBox="0 0 120 110">
+        <ellipse className="bunny-ear ear-l" cx="42" cy="26" rx="11" ry="26" />
+        <ellipse className="bunny-ear ear-r" cx="78" cy="26" rx="11" ry="26" />
+        <ellipse className="bunny-ear-in" cx="42" cy="28" rx="5" ry="17" />
+        <ellipse className="bunny-ear-in" cx="78" cy="28" rx="5" ry="17" />
+        <circle className="bunny-face" cx="60" cy="72" r="34" />
+        <circle className="mascot-eye" cx="49" cy="70" r="3.4" />
+        <circle className="mascot-eye" cx="71" cy="70" r="3.4" />
+        <path className="mascot-mouth" d="M55 80 Q60 85 65 80" />
+        <circle className="mascot-cheek" cx="41" cy="79" r="5" />
+        <circle className="mascot-cheek" cx="79" cy="79" r="5" />
       </svg>
     </div>
   )

@@ -243,79 +243,57 @@
 .feature-strip article:nth-child(2) span{background:var(--g2)}
 .feature-strip article:nth-child(3) span{background:var(--g3)}
 .feature-strip article:nth-child(4) span{background:var(--g4)}
-<<<<<<< HEAD
 .bottom-nav button.active{background:linear-gradient(135deg,#ffe9d6,#fff7ec);color:#c2410c!important;box-shadow:inset 0 0 0 1px #ffd9b8}
 .hero-stats div:nth-child(1){background:linear-gradient(160deg,#ffe9d6,#fff)}
 .hero-stats div:nth-child(2){background:linear-gradient(160deg,#e9f5e3,#fff)}
 .hero-stats div:nth-child(3){background:linear-gradient(160deg,#ffe4ec,#fff)}
-=======
-.bottom-nav button.active{background:linear-gradient(135deg,#e0effe,#f0f7ff);color:#0070c9!important;box-shadow:inset 0 0 0 1px #b9dffe}
-.hero-stats div:nth-child(1){background:linear-gradient(160deg,#e8f4ff,#fff)}
-.hero-stats div:nth-child(2){background:linear-gradient(160deg,#e6fbf3,#fff)}
-.hero-stats div:nth-child(3){background:linear-gradient(160deg,#f1eaff,#fff)}
+/* === 登录页：蓝白星球版 === */
+.login-shell{display:grid;place-items:center;min-height:100vh;padding:24px 16px}
+.login-card{position:relative;z-index:1;width:100%;max-width:420px;padding:34px 32px 26px;border-radius:32px;background:rgba(255,255,255,.9);border:1px solid #e0effe;box-shadow:0 24px 64px rgba(12,142,235,.16);backdrop-filter:blur(18px);animation:inBottom 1s cubic-bezier(.22,1,.36,1) backwards;text-align:center}
+.login-card h1{margin:6px 0 4px;font-size:30px;letter-spacing:-.5px}
+.login-sub{color:#64748b;font-size:14px;margin:0 0 20px}
+.mascot{width:128px;margin:0 auto;animation:floatY 3.6s ease-in-out infinite}
+.mascot svg{width:100%;overflow:visible}
+.mascot-body{fill:url(#none);fill:#7cc5fd}
+.mascot-ring{fill:none;stroke:#fbbf24;stroke-width:5;stroke-linecap:round;transform-origin:60px 58px;animation:ringTilt 3.6s ease-in-out infinite}
+@keyframes ringTilt{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(5deg)}}
+.mascot-spot{fill:#b9dffe}
+.mascot-eye{fill:#1e293b;transform-origin:center;animation:blinkEye 4.2s infinite}
+@keyframes blinkEye{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.12)}}
+.mascot-mouth{fill:none;stroke:#1e293b;stroke-width:2.6;stroke-linecap:round}
+.mascot-cheek{fill:#fda4af;opacity:.75}
+.login-tabs{display:flex;background:#f0f7ff;border:1px solid #e0effe;border-radius:999px;padding:4px;margin-bottom:18px}
+.login-tabs button{flex:1;border:0;background:none;padding:9px;border-radius:999px;font-weight:700;color:#64748b;cursor:pointer;transition:all .25s}
+.login-tabs button.active{background:linear-gradient(135deg,#36a9fa,#0c8eeb);color:#fff;box-shadow:0 6px 16px rgba(12,142,235,.3)}
+.login-card form{text-align:left}
+.login-card label{display:block;margin:14px 0}
+.login-card label span{display:block;margin-bottom:7px;font-weight:700;font-size:14px}
+.login-card input{width:100%;padding:13px 15px;border:1px solid #dbeafe;border-radius:16px;font-size:15px;background:#fbfdff;transition:border-color .25s,box-shadow .25s}
+.login-card input:focus{outline:none;border-color:#7cc5fd;box-shadow:0 0 0 4px rgba(124,197,253,.22)}
+.code-row{display:flex;gap:10px}
+.code-row input{flex:1;letter-spacing:.35em;font-weight:700;text-align:center}
+.code-btn{border:1px solid #b9dffe;background:#f0f7ff;color:#0070c9;font-weight:700;border-radius:16px;padding:0 16px;cursor:pointer;white-space:nowrap;transition:all .25s}
+.code-btn:hover:not(:disabled){background:#e0effe;transform:translateY(-1px)}
+.code-btn:disabled{opacity:.55;cursor:default}
+.login-submit{margin-top:8px}
+.login-notice{color:#047857;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:12px;padding:10px 12px;font-size:13px}
+.login-foot{color:#94a3b8;font-size:13px;margin:16px 0 0}
+.login-foot a{color:#0c8eeb;font-weight:700}
 
-/* === 登录页：蓝白星球版 === */
-.login-shell{display:grid;place-items:center;min-height:100vh;padding:24px 16px}
-.login-card{position:relative;z-index:1;width:100%;max-width:420px;padding:34px 32px 26px;border-radius:32px;background:rgba(255,255,255,.9);border:1px solid #e0effe;box-shadow:0 24px 64px rgba(12,142,235,.16);backdrop-filter:blur(18px);animation:inBottom 1s cubic-bezier(.22,1,.36,1) backwards;text-align:center}
-.login-card h1{margin:6px 0 4px;font-size:30px;letter-spacing:-.5px}
-.login-sub{color:#64748b;font-size:14px;margin:0 0 20px}
-.mascot{width:128px;margin:0 auto;animation:floatY 3.6s ease-in-out infinite}
-.mascot svg{width:100%;overflow:visible}
-.mascot-body{fill:url(#none);fill:#7cc5fd}
-.mascot-ring{fill:none;stroke:#fbbf24;stroke-width:5;stroke-linecap:round;transform-origin:60px 58px;animation:ringTilt 3.6s ease-in-out infinite}
-@keyframes ringTilt{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(5deg)}}
-.mascot-spot{fill:#b9dffe}
-.mascot-eye{fill:#1e293b;transform-origin:center;animation:blinkEye 4.2s infinite}
-@keyframes blinkEye{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.12)}}
-.mascot-mouth{fill:none;stroke:#1e293b;stroke-width:2.6;stroke-linecap:round}
-.mascot-cheek{fill:#fda4af;opacity:.75}
-.login-tabs{display:flex;background:#f0f7ff;border:1px solid #e0effe;border-radius:999px;padding:4px;margin-bottom:18px}
-.login-tabs button{flex:1;border:0;background:none;padding:9px;border-radius:999px;font-weight:700;color:#64748b;cursor:pointer;transition:all .25s}
-.login-tabs button.active{background:linear-gradient(135deg,#36a9fa,#0c8eeb);color:#fff;box-shadow:0 6px 16px rgba(12,142,235,.3)}
-.login-card form{text-align:left}
-.login-card label{display:block;margin:14px 0}
-.login-card label span{display:block;margin-bottom:7px;font-weight:700;font-size:14px}
-.login-card input{width:100%;padding:13px 15px;border:1px solid #dbeafe;border-radius:16px;font-size:15px;background:#fbfdff;transition:border-color .25s,box-shadow .25s}
-.login-card input:focus{outline:none;border-color:#7cc5fd;box-shadow:0 0 0 4px rgba(124,197,253,.22)}
-.code-row{display:flex;gap:10px}
-.code-row input{flex:1;letter-spacing:.35em;font-weight:700;text-align:center}
-.code-btn{border:1px solid #b9dffe;background:#f0f7ff;color:#0070c9;font-weight:700;border-radius:16px;padding:0 16px;cursor:pointer;white-space:nowrap;transition:all .25s}
-.code-btn:hover:not(:disabled){background:#e0effe;transform:translateY(-1px)}
-.code-btn:disabled{opacity:.55;cursor:default}
-.login-submit{margin-top:8px}
-.login-notice{color:#047857;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:12px;padding:10px 12px;font-size:13px}
-.login-foot{color:#94a3b8;font-size:13px;margin:16px 0 0}
-.login-foot a{color:#0c8eeb;font-weight:700}
->>>>>>> cbc9a0f (feat: Gmail 邮箱验证码登录 + 蓝白星球登录页)
-/* === 登录页：蓝白星球版 === */
-.login-shell{display:grid;place-items:center;min-height:100vh;padding:24px 16px}
-.login-card{position:relative;z-index:1;width:100%;max-width:420px;padding:34px 32px 26px;border-radius:32px;background:rgba(255,255,255,.9);border:1px solid #e0effe;box-shadow:0 24px 64px rgba(12,142,235,.16);backdrop-filter:blur(18px);animation:inBottom 1s cubic-bezier(.22,1,.36,1) backwards;text-align:center}
-.login-card h1{margin:6px 0 4px;font-size:30px;letter-spacing:-.5px}
-.login-sub{color:#64748b;font-size:14px;margin:0 0 20px}
-.mascot{width:128px;margin:0 auto;animation:floatY 3.6s ease-in-out infinite}
-.mascot svg{width:100%;overflow:visible}
-.mascot-body{fill:url(#none);fill:#7cc5fd}
-.mascot-ring{fill:none;stroke:#fbbf24;stroke-width:5;stroke-linecap:round;transform-origin:60px 58px;animation:ringTilt 3.6s ease-in-out infinite}
-@keyframes ringTilt{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(5deg)}}
-.mascot-spot{fill:#b9dffe}
-.mascot-eye{fill:#1e293b;transform-origin:center;animation:blinkEye 4.2s infinite}
-@keyframes blinkEye{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.12)}}
-.mascot-mouth{fill:none;stroke:#1e293b;stroke-width:2.6;stroke-linecap:round}
-.mascot-cheek{fill:#fda4af;opacity:.75}
-.login-tabs{display:flex;background:#f0f7ff;border:1px solid #e0effe;border-radius:999px;padding:4px;margin-bottom:18px}
-.login-tabs button{flex:1;border:0;background:none;padding:9px;border-radius:999px;font-weight:700;color:#64748b;cursor:pointer;transition:all .25s}
-.login-tabs button.active{background:linear-gradient(135deg,#36a9fa,#0c8eeb);color:#fff;box-shadow:0 6px 16px rgba(12,142,235,.3)}
-.login-card form{text-align:left}
-.login-card label{display:block;margin:14px 0}
-.login-card label span{display:block;margin-bottom:7px;font-weight:700;font-size:14px}
-.login-card input{width:100%;padding:13px 15px;border:1px solid #dbeafe;border-radius:16px;font-size:15px;background:#fbfdff;transition:border-color .25s,box-shadow .25s}
-.login-card input:focus{outline:none;border-color:#7cc5fd;box-shadow:0 0 0 4px rgba(124,197,253,.22)}
-.code-row{display:flex;gap:10px}
-.code-row input{flex:1;letter-spacing:.35em;font-weight:700;text-align:center}
-.code-btn{border:1px solid #b9dffe;background:#f0f7ff;color:#0070c9;font-weight:700;border-radius:16px;padding:0 16px;cursor:pointer;white-space:nowrap;transition:all .25s}
-.code-btn:hover:not(:disabled){background:#e0effe;transform:translateY(-1px)}
-.code-btn:disabled{opacity:.55;cursor:default}
-.login-submit{margin-top:8px}
-.login-notice{color:#047857;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:12px;padding:10px 12px;font-size:13px}
-.login-foot{color:#94a3b8;font-size:13px;margin:16px 0 0}
-.login-foot a{color:#0c8eeb;font-weight:700}
+/* === 登录页：奶油粉兔版覆盖 === */
+.login-card{border-color:#ffd6e7;box-shadow:0 24px 64px rgba(225,75,122,.18)}
+.login-tabs{background:#fff0f6;border-color:#ffd6e7}
+.login-tabs button.active{background:linear-gradient(135deg,#ff8fab,#e14b7a);box-shadow:0 6px 16px rgba(225,75,122,.32)}
+.login-card input{border-color:#ffd6e7}
+.login-card input:focus{border-color:#ff8fab;box-shadow:0 0 0 4px rgba(255,143,171,.25)}
+.code-btn{border-color:#ffb3cd;background:#fff0f6;color:#c2255c}
+.code-btn:hover:not(:disabled){background:#ffe0ec}
+.login-foot a{color:#e14b7a}
+.bunny{animation:bunnyHop 1.8s ease-in-out infinite}
+@keyframes bunnyHop{0%,100%{transform:translateY(0)}30%{transform:translateY(-9px)}55%{transform:translateY(0)}}
+.bunny-face{fill:#fff5f8;stroke:#ffb3cd;stroke-width:2}
+.bunny-ear{fill:#fff5f8;stroke:#ffb3cd;stroke-width:2;transform-origin:50% 90%}
+.bunny-ear-in{fill:#ffb3cd}
+.ear-l{animation:earWiggle 2.4s ease-in-out infinite}
+.ear-r{animation:earWiggle 2.4s ease-in-out .35s infinite}
+@keyframes earWiggle{0%,100%{transform:rotate(0)}50%{transform:rotate(-7deg)}}
