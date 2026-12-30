@@ -279,7 +279,6 @@
 .login-foot{color:#94a3b8;font-size:13px;margin:16px 0 0}
 .login-foot a{color:#0c8eeb;font-weight:700}
 
-<<<<<<< HEAD
 /* === 登录页：奶油粉兔版覆盖 === */
 .login-card{border-color:#ffd6e7;box-shadow:0 24px 64px rgba(225,75,122,.18)}
 .login-tabs{background:#fff0f6;border-color:#ffd6e7}
@@ -297,7 +296,6 @@
 .ear-l{animation:earWiggle 2.4s ease-in-out infinite}
 .ear-r{animation:earWiggle 2.4s ease-in-out .35s infinite}
 @keyframes earWiggle{0%,100%{transform:rotate(0)}50%{transform:rotate(-7deg)}}
-=======
 /* === 主页 / 编辑页：跟首页同一套星空玻璃风 === */
 .profile-page{position:relative;z-index:1;max-width:980px;margin:0 auto;padding:26px 20px 70px}
 .profile-card{background:rgba(255,255,255,.88);border:1px solid #e0effe;border-radius:36px;box-shadow:0 28px 72px rgba(12,142,235,.15);backdrop-filter:blur(18px);animation:inBottom 1s cubic-bezier(.22,1,.36,1) backwards}
@@ -344,4 +342,3 @@
 .edit-card .check{display:flex;align-items:center;gap:10px}
 .edit-card .check input{width:auto;margin:0}
 @media(max-width:640px){.profile-stats{grid-template-columns:repeat(2,1fr)}.profile-main{padding:0 20px 28px}.edit-card{padding:26px 20px}}
->>>>>>> 8528617 (style(react): 主页与编辑页按首页星空玻璃风重做)
