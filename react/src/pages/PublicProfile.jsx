@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { api, clearToken, getToken } from '../api/client.js'
+import { api, clearToken, getToken , toast } from '../api/client.js'
 
 const DEMO_PROFILE = {
   userId: 'demo', displayName: 'LIN', headline: 'Java 后端开发 · 正在把 AI 做进真实产品',
@@ -123,7 +123,7 @@ export default function PublicProfile() {
                 <button onClick={async () => {
                   const reason = prompt('举报原因：')
                   if (!reason) return
-                  try { await api.report(p.userId, { reason }); alert('已提交举报') } catch (e) { setError(e.message) }
+                  try { await api.report(p.userId, { reason }); toast('已提交举报','ok') } catch (e) { setError(e.message) }
                 }}>举报</button>
               </div>
             )}

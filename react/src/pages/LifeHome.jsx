@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { api, getToken } from '../api/client.js'
+import { api, getToken, toast } from '../api/client.js'
 
 const DEMO = [
   { id: 'd1', title: '西贡的海风', content: '今天和女朋友去了西贡，海鲜好正，海风吹到不想走。', mood: '开心', place: '西贡', tags: ['美食', '出行'], date: '今天', hue: 18, demo: true },
@@ -122,7 +122,7 @@ export default function LifeHome() {
           <div className="hero-stats">
             <div><strong>{moments.length}</strong><span>条记录</span></div>
             <div><strong>{Object.keys(moodCount).length}</strong><span>种心情</span></div>
-            <div><strong>{loggedIn ? circles.length : 3}</strong><span>个小圈子</span></div>
+            <div><strong>{loggedIn ? circles.length : '—'}</strong><span>个小圈子</span></div>
           </div>
           <div className="prompt-row">
             {PROMPTS.map((p) => <button key={p} onClick={() => setInput(p.replace('？', '，'))}>{p}</button>)}
@@ -142,7 +142,7 @@ export default function LifeHome() {
           </div>
           {notice && <div className="notice">{notice}</div>}
           <form className="composer" onSubmit={send}>
-            <button type="button" className="icon-btn" title="照片记录即将推出">＋</button>
+            <button type="button" className="icon-btn" title="照片记录" onClick={() => toast('照片记录还在做，先用文字记录吧')}>＋</button>
             <input value={input} onChange={(e) => setInput(e.target.value)} placeholder="说说今天吧，例如：和女朋友去了西贡…" />
             <button className="send-btn" disabled={sending || !input.trim()}>发送</button>
           </form>
@@ -473,18 +473,18 @@ function Discover({ loggedIn, onChat }) {
     if (!loggedIn) { nav('/login'); return }
     try {
       const p = u.following ? await api.unfollow(u.id) : await api.follow(u.id)
-      setPeople((ps) => ps.map((x) => x.id === u.id ? { ...x, following: p.following, followers: p.followerCount } : x))
+      setPeople((ps) => ps.map((x) => x.id === u.id ? { ...x, following: p.following, followers: p.followerCount } : x)); toast(p.following ? `已关注 ${u.name}` : `已取关 ${u.name}`, 'ok')
     } catch (e) { setErr(e.message) }
   }
   async function block(u) {
     if (!confirm(`拉黑 ${u.name}？对方将不能关注你、不能给你发消息。`)) return
-    try { await api.block(u.id); setPeople((ps) => ps.filter((x) => x.id !== u.id)) }
+    try { await api.block(u.id); setPeople((ps) => ps.filter((x) => x.id !== u.id)); toast(`已拉黑 ${u.name}`, 'ok') }
     catch (e) { setErr(e.message) }
   }
   async function report(u) {
     const reason = prompt(`举报 ${u.name} 的原因：`)
     if (!reason) return
-    try { await api.report(u.id, { reason }); alert('已提交举报，我们会处理') }
+    try { await api.report(u.id, { reason }); toast('已提交举报，我们会处理','ok') }
     catch (e) { setErr(e.message) }
   }
 
@@ -499,7 +499,7 @@ function Discover({ loggedIn, onChat }) {
       <div className="people-grid">
         {list.map((u, i) => (
           <article className="person-card" key={u.id} style={{ animationDelay: `${i * 60}ms` }}>
-            <div className="person-cover" style={{ background: `linear-gradient(120deg,hsl(${u.hue} 88% 74%),hsl(${(u.hue + 70) % 360} 84% 60%))` }} />
+            {!loggedIn && <span className="demo-badge">演示</span>}<div className="person-cover" style={{ background: `linear-gradient(120deg,hsl(${u.hue} 88% 74%),hsl(${(u.hue + 70) % 360} 84% 60%))` }} />
             <div className="person-body">
               <Avatar person={u} size={62} />
               <h3>{u.name}</h3><span className="handle">{u.city}</span>
@@ -913,7 +913,7 @@ function WorldPostCard({ post, index, loggedIn, onChat, onRemove }) {
   async function report() {
     const reason = prompt('举报这条帖子的原因：')
     if (!reason) return
-    try { await api.reportWorldPost(post.id, { reason }); alert('已提交举报，我们会处理') }
+    try { await api.reportWorldPost(post.id, { reason }); toast('已提交举报，我们会处理','ok') }
     catch (e) { setErr(e.message) }
   }
 

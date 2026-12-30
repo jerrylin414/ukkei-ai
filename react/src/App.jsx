@@ -7,6 +7,21 @@ import Login from './pages/Login.jsx'
 import PublicProfile, { EditProfile } from './pages/PublicProfile.jsx'
 
 // 换肤：蓝白 / 奶油粉，存 localStorage
+function Toasts() {
+  const [items, setItems] = useState([])
+  useEffect(() => {
+    const on = (e) => {
+      const id = Date.now() + Math.random()
+      setItems((x) => [...x.slice(-2), { id, ...e.detail }])
+      setTimeout(() => setItems((x) => x.filter((i) => i.id !== id)), 3400)
+    }
+    window.addEventListener('ukkei-toast', on)
+    return () => window.removeEventListener('ukkei-toast', on)
+  }, [])
+  return <div className="toasts">{items.map((i) =>
+    <div key={i.id} className={`toast ${i.type}`}>{i.type === 'error' ? '⚠️ ' : i.type === 'ok' ? '✅ ' : ''}{i.msg}</div>)}</div>
+}
+
 function ThemeToggle() {
   const [theme, setTheme] = useState(() => localStorage.getItem('ukkei-theme') || 'blue')
   useEffect(() => {
@@ -23,6 +38,7 @@ export default function App() {
   return (
     <>
     <ThemeToggle />
+    <Toasts />
     <Routes>
       <Route path="/" element={<LifeHome />} />
       <Route path="/login" element={<Login />} />

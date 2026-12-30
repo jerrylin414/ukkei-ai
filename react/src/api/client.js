@@ -6,6 +6,10 @@ export const getToken = () => localStorage.getItem(TOKEN_KEY)
 export const setToken = (t) => localStorage.setItem(TOKEN_KEY, t)
 export const clearToken = () => localStorage.removeItem(TOKEN_KEY)
 
+// 全局提示：任何操作都要有反馈
+export const toast = (msg, type = 'info') =>
+  window.dispatchEvent(new CustomEvent('ukkei-toast', { detail: { msg, type } }))
+
 const http = axios.create({
   baseURL: '/api',
   // AI 判断较慢，读超时给到 70s（Java 侧 60s）
@@ -22,7 +26,8 @@ http.interceptors.response.use(
   (res) => {
     const body = res.data
     if (body && typeof body.code === 'number' && body.code !== 0) {
-      return Promise.reject(new Error(body.message || '請求出錯'))
+      toast(body.message || '请求出错', 'error')
+      return Promise.reject(new Error(body.message || '请求出错'))
     }
     return body ? body.data : null
   },
@@ -33,7 +38,8 @@ http.interceptors.response.use(
         location.href = '/login'
       }
     }
-    const msg = err.response?.data?.message || err.message || '網絡出錯'
+    const msg = err.response?.data?.message || (err.code === 'ERR_NETWORK' ? '连不上服务器，请检查后端有没有启动' : err.message) || '网络出错'
+    if (err.response?.status !== 401) toast(msg, 'error')
     return Promise.reject(new Error(msg))
   },
 )

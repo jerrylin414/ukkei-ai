@@ -533,3 +533,15 @@ body.theme-cream .life-shell.world-mode::before{background-image:url("data:image
 .ear-l{animation:earWiggle 2.4s ease-in-out infinite}
 .ear-r{animation:earWiggle 2.4s ease-in-out .35s infinite}
 @keyframes earWiggle{0%,100%{transform:rotate(0)}50%{transform:rotate(-7deg)}}
+
+/* 全局提示 toast */
+.toasts{position:fixed;left:50%;bottom:104px;transform:translateX(-50%);z-index:90;display:grid;gap:8px;justify-items:center;pointer-events:none;width:max-content;max-width:92vw}
+@media(min-width:821px){.toasts{bottom:28px}}
+.toast{background:rgba(30,41,59,.92);color:#fff;padding:11px 18px;border-radius:999px;font-size:14px;font-weight:600;box-shadow:0 16px 40px rgba(0,0,0,.25);animation:toastIn .35s cubic-bezier(.34,1.56,.64,1);text-align:center}
+.toast.error{background:rgba(190,24,60,.94)}
+.toast.ok{background:rgba(13,148,136,.94)}
+@keyframes toastIn{from{opacity:0;transform:translateY(14px) scale(.94)}to{opacity:1;transform:none}}
+.demo-badge{position:absolute;top:10px;right:10px;z-index:2;background:rgba(30,41,59,.72);color:#fff;font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px}
+.person-card{position:relative}
+button:disabled{opacity:.55;cursor:not-allowed}
+button:active:not(:disabled){transform:scale(.97)}
