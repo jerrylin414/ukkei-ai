@@ -91,8 +91,8 @@ export default function LifeHome() {
         <a className="brand" href="/"><span className="brand-mark">日</span><span>Ukkei 日常<small>聊着聊着，生活就被记下来了</small></span></a>
         <nav>
           {[['today', '今天'], ['timeline', '时间线'], ['circles', '小圈子'], ['recall', '回忆'], ['world', '世界'], ['discover', '发现'], ['profile', '主页'], ['messages', '消息'], ['notifications', '通知']].map(([k, label]) => (
-            <button key={k} className={tab === k ? 'active' : ''} onClick={() => setTab(k)}>
-              {label}{k === 'notifications' && notifUnread > 0 && <em className="nav-badge">{notifUnread}</em>}
+            <button key={k} className={(tab === k ? 'active ' : '') + (k === 'world' ? 'world-nav-btn' : '')} onClick={() => setTab(k)}>
+              {k === 'world' ? '🌍 ' : ''}{label}{k === 'notifications' && notifUnread > 0 && <em className="nav-badge">{notifUnread}</em>}
             </button>
           ))}
         </nav>
@@ -165,7 +165,7 @@ export default function LifeHome() {
       </section>}
       <nav className="bottom-nav">
         {[['today', '今天', '☀️'], ['world', '世界', '🌍'], ['discover', '发现', '🧭'], ['profile', '主页', '🏠'], ['messages', '消息', '💬'], ['circles', '小圈子', '👥']].map(([k, label, icon]) => (
-          <button key={k} className={tab === k ? 'active' : ''} onClick={() => setTab(k)}><span className="bn-icon">{icon}</span>{label}</button>
+          <button key={k} className={(tab === k ? 'active ' : '') + (k === 'world' ? 'world-nav-btn' : '')} onClick={() => setTab(k)}><span className="bn-icon">{icon}</span>{label}</button>
         ))}
       </nav>
       <footer className="life-footer">Ukkei 日常 · Java 业务层 + Python AI 大脑 + React 前端</footer>

@@ -449,35 +449,15 @@
 .world-post{border-color:#ffd6e7;box-shadow:0 14px 36px rgba(225,75,122,.1)}
 .world-post:hover{box-shadow:0 22px 48px rgba(225,75,122,.18)}
 .mine-tag{background:#ffe0ec;color:#c2255c}
-/* === 世界广场特效层：主打功能，花里胡哨 === */
-.world-card{position:relative;overflow:hidden;background:linear-gradient(160deg,rgba(255,255,255,.94),rgba(240,247,255,.9) 45%,rgba(241,234,255,.92));border:1px solid #c7e3fe;box-shadow:0 34px 90px rgba(12,142,235,.2),inset 0 1px 0 #fff}
-.world-card::before{content:"";position:absolute;width:520px;height:520px;border-radius:50%;right:-180px;top:-260px;background:radial-gradient(circle,rgba(124,197,253,.5),rgba(167,139,250,.28) 55%,transparent 72%);animation:orbFloat 9s ease-in-out infinite alternate;pointer-events:none}
-.world-card::after{content:"";position:absolute;width:420px;height:420px;border-radius:50%;left:-170px;bottom:-240px;background:radial-gradient(circle,rgba(253,164,175,.42),rgba(251,191,36,.22) 55%,transparent 72%);animation:orbFloat 11s ease-in-out infinite alternate-reverse;pointer-events:none}
-@keyframes orbFloat{from{transform:translate(0,0) scale(1)}to{transform:translate(-46px,38px) scale(1.14)}}
-.world-card>*{position:relative;z-index:1}
-.world-card .view-head h2{background:linear-gradient(92deg,#0b5cad,#0c8eeb 30%,#7c5cf0 62%,#e14b7a);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gradSlide 6s ease-in-out infinite alternate}
-@keyframes gradSlide{from{background-position:0% 50%}to{background-position:100% 50%}}
-.world-compose{position:relative;background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(224,239,254,.85));border:1px solid transparent;background-clip:padding-box;box-shadow:0 18px 44px rgba(12,142,235,.14)}
-.world-compose::before{content:"";position:absolute;inset:-1.5px;border-radius:27px;padding:1.5px;background:linear-gradient(120deg,#36a9fa,#7c5cf0,#e14b7a,#f59e0b,#36a9fa);background-size:300% 300%;-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:gradSlide 7s linear infinite alternate;pointer-events:none}
-.world-compose textarea{border-color:#c7e3fe;box-shadow:inset 0 2px 10px rgba(12,142,235,.06)}
-.world-post{position:relative;border:1px solid transparent;background:linear-gradient(rgba(255,255,255,.96),rgba(255,255,255,.96)) padding-box,linear-gradient(130deg,#7cc5fd,#a78bfa,#fda4af) border-box;box-shadow:0 16px 42px rgba(12,142,235,.12)}
-.world-post:nth-child(3n+2){background:linear-gradient(rgba(255,255,255,.96),rgba(255,255,255,.96)) padding-box,linear-gradient(130deg,#6ee7b7,#36a9fa,#7c5cf0) border-box}
-.world-post:nth-child(3n){background:linear-gradient(rgba(255,255,255,.96),rgba(255,255,255,.96)) padding-box,linear-gradient(130deg,#fbbf24,#fb923c,#e14b7a) border-box}
-.world-post:hover{transform:translateY(-6px) scale(1.008);box-shadow:0 30px 64px rgba(124,92,240,.22)}
-.world-post .p-avatar{box-shadow:0 10px 26px rgba(12,142,235,.35);animation:floatY 5s ease-in-out infinite}
-.world-content{font-size:16.5px}
-.world-card .chips span:nth-child(3n+1){background:linear-gradient(135deg,#e8f4ff,#dbeafe);border-color:#b9dffe;color:#005a9e}
-.world-card .chips span:nth-child(3n+2){background:linear-gradient(135deg,#f1eaff,#e9d5ff);border-color:#d8b4fe;color:#6d28d9}
-.world-card .chips span:nth-child(3n){background:linear-gradient(135deg,#fff0f6,#ffe0ec);border-color:#ffb3cd;color:#c2255c}
-.world-card .filter-row button{transition:all .25s}
-.world-card .filter-row button.active{background:linear-gradient(120deg,#36a9fa,#7c5cf0,#e14b7a);background-size:200% 100%;color:#fff;border-color:transparent;box-shadow:0 10px 26px rgba(124,92,240,.35);animation:gradSlide 5s ease-in-out infinite alternate}
-.world-card .follow-btn{background:linear-gradient(120deg,#36a9fa,#7c5cf0,#e14b7a);background-size:200% 100%;animation:gradSlide 5s ease-in-out infinite alternate}
-.world-card button:active{transform:scale(.96)}
-.world-more{background:linear-gradient(120deg,#f0f7ff,#f1eaff,#fff0f6);border:1px solid #d8b4fe;color:#6d28d9;font-weight:800;padding:13px 34px}
-@media(prefers-reduced-motion:reduce){.world-card::before,.world-card::after,.world-card .view-head h2,.world-compose::before,.world-card .filter-row button.active,.world-card .follow-btn{animation:none}}
-
-/* 世界广场奶油粉特效覆盖 */
-.world-card{background:linear-gradient(160deg,rgba(255,255,255,.95),rgba(255,240,246,.92) 48%,rgba(241,234,255,.92));border-color:#ffc2d9;box-shadow:0 34px 90px rgba(225,75,122,.2),inset 0 1px 0 #fff}
-.world-card .view-head h2{background:linear-gradient(92deg,#c2255c,#e14b7a 35%,#b565d8 68%,#ff8fab);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;animation:gradSlide 6s ease-in-out infinite alternate}
-.world-post{box-shadow:0 16px 42px rgba(225,75,122,.12)}
-.world-post:hover{box-shadow:0 30px 64px rgba(225,75,122,.24)}
+/* === 导航「世界」按钮：主打功能，单独花 === */
+.life-nav nav button.world-nav-btn{position:relative;color:#fff;font-weight:800;background:linear-gradient(120deg,#36a9fa,#7c5cf0,#e14b7a,#f59e0b);background-size:260% 100%;box-shadow:0 8px 24px rgba(124,92,240,.45),inset 0 1px 0 rgba(255,255,255,.5);animation:worldBtnFlow 5s ease-in-out infinite alternate}
+.life-nav nav button.world-nav-btn:hover{color:#fff;transform:translateY(-2px) scale(1.05)}
+.life-nav nav button.world-nav-btn.active{background:linear-gradient(120deg,#0c8eeb,#7c5cf0,#e14b7a);background-size:260% 100%;color:#fff;box-shadow:0 12px 32px rgba(225,75,122,.5),0 0 0 3px rgba(255,255,255,.65)}
+.life-nav nav button.world-nav-btn::before{content:"✦";position:absolute;top:-7px;right:6px;font-size:11px;color:#f59e0b;text-shadow:0 0 8px rgba(245,158,11,.9);animation:worldSparkle 1.8s ease-in-out infinite}
+.life-nav nav button.world-nav-btn::after{background:#fff}
+@keyframes worldBtnFlow{from{background-position:0% 50%}to{background-position:100% 50%}}
+@keyframes worldSparkle{0%,100%{opacity:.35;transform:scale(.8) rotate(0)}50%{opacity:1;transform:scale(1.25) rotate(24deg)}}
+.bottom-nav button.world-nav-btn{color:#7c3aed;font-weight:800}
+.bottom-nav button.world-nav-btn .bn-icon{filter:drop-shadow(0 4px 10px rgba(124,92,240,.55));animation:floatY 3s ease-in-out infinite}
+.bottom-nav button.world-nav-btn.active{background:linear-gradient(135deg,#e8f4ff,#f1eaff,#fff0f6);color:#c2255c}
+@media(prefers-reduced-motion:reduce){.life-nav nav button.world-nav-btn,.life-nav nav button.world-nav-btn::before,.bottom-nav button.world-nav-btn .bn-icon{animation:none}}
