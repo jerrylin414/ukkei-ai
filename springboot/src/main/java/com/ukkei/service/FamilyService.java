@@ -30,6 +30,7 @@ public class FamilyService {
     private final FamilyMapper familyMapper;
     private final FamilyMemberMapper memberMapper;
     private final MembershipMapper membershipMapper;
+    private final com.ukkei.mapper.UserMapper userMapper;
 
     @Transactional
     public FamilyDto create(Long userId, CreateFamilyRequest req) {
@@ -85,7 +86,20 @@ public class FamilyService {
         assertAccess(familyId, userId);
         FamilyMember m = new FamilyMember();
         m.setFamilyId(familyId);
-        m.setDisplayName(req.displayName().trim());
+        m.setUserId(req.userId());
+        String name = req.displayName();
+        if ((name == null || name.isBlank()) && req.userId() != null) {
+            com.ukkei.domain.User u = userMapper.selectById(req.userId());
+            if (u == null) throw BizException.notFound("用户不存在");
+            name = u.getDisplayName();
+        }
+        if (name == null || name.isBlank()) throw BizException.badRequest("成员名字不能为空");
+        if (req.userId() != null) {
+            Long dup = memberMapper.selectCount(Wrappers.<FamilyMember>lambdaQuery()
+                    .eq(FamilyMember::getFamilyId, familyId).eq(FamilyMember::getUserId, req.userId()));
+            if (dup != null && dup > 0) throw BizException.conflict("这个人已经在圈子里了");
+        }
+        m.setDisplayName(name.trim());
         m.setRelation(req.relation());
         m.setRole(req.role() == null ? Role.PARENT : req.role());
         memberMapper.insert(m);

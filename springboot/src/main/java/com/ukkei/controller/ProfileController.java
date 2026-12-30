@@ -4,6 +4,8 @@ import com.ukkei.common.ApiResponse;
 import com.ukkei.dto.ProfileDtos.ProfileDto;
 import com.ukkei.dto.ProfileDtos.UpdateProfileRequest;
 import com.ukkei.security.AuthUser;
+import com.ukkei.dto.MomentDtos.MomentDto;
+import com.ukkei.service.MomentService;
 import com.ukkei.service.ProfileService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -19,6 +21,7 @@ import java.util.List;
 public class ProfileController {
 
     private final ProfileService profileService;
+    private final MomentService momentService;
 
     @GetMapping("/me")
     public ApiResponse<ProfileDto> me() {
@@ -35,6 +38,11 @@ public class ProfileController {
     @GetMapping("/{userId}")
     public ApiResponse<ProfileDto> view(@PathVariable Long userId) {
         return ApiResponse.ok(profileService.view(currentUserId(), userId));
+    }
+
+    @GetMapping("/{userId}/moments")
+    public ApiResponse<List<MomentDto>> publicMoments(@PathVariable Long userId) {
+        return ApiResponse.ok(momentService.publicOf(currentUserId(), userId));
     }
 
     @GetMapping("/discover/list")

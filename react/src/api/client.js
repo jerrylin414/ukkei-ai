@@ -73,6 +73,25 @@ export const api = {
   discover: () => http.get('/profiles/discover/list'),
   follow: (id) => http.post(`/profiles/${id}/follow`),
   unfollow: (id) => http.delete(`/profiles/${id}/follow`),
+  publicMoments: (id) => http.get(`/profiles/${id}/moments`),
+
+  recall: (d) => http.post('/life/recall', d),
+  setVisibility: (id, d) => http.patch(`/moments/${id}/visibility`, d),
+  like: (id) => http.post(`/moments/${id}/like`),
+  unlike: (id) => http.delete(`/moments/${id}/like`),
+  comments: (id) => http.get(`/moments/${id}/comments`),
+  addComment: (id, d) => http.post(`/moments/${id}/comments`, d),
+
+  conversations: () => http.get('/conversations'),
+  sendMessage: (userId, d) => http.post(`/conversations/${userId}/messages`, d),
+  history: (id) => http.get(`/conversations/${id}/messages`),
+
+  block: (id) => http.post(`/users/${id}/block`),
+  unblock: (id) => http.delete(`/users/${id}/block`),
+  report: (id, d) => http.post(`/users/${id}/report`, d),
+
+  notifications: () => http.get('/notifications'),
+  readAllNotifications: () => http.patch('/notifications/read-all'),
 }
 
 export default http

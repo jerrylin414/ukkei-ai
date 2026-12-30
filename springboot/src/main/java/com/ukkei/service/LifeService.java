@@ -39,6 +39,27 @@ public class LifeService {
         return out;
     }
 
+    /** 问过去：权限和取数在 Java，Python 只负责理解问题找答案 */
+    public Map<String, Object> recall(Long userId, String question) {
+        List<Map<String, Object>> memories = momentService.allMine(userId).stream()
+                .map(m -> {
+                    Map<String, Object> row = new HashMap<>();
+                    row.put("id", m.getId());
+                    row.put("title", m.getTitle());
+                    row.put("content", m.getContent());
+                    row.put("summary", m.getSummary());
+                    row.put("mood", m.getMood());
+                    row.put("place", m.getPlace());
+                    row.put("occurredAt", String.valueOf(m.getOccurredAt()));
+                    return row;
+                }).toList();
+        try {
+            return aiClient.lifeRecall(question.trim(), memories);
+        } catch (Exception e) {
+            throw new BizException(50300, "AI 暫時不可用，請稍後再試");
+        }
+    }
+
     private String str(Object v, String fallback) {
         return v == null || String.valueOf(v).isBlank() ? fallback : String.valueOf(v);
     }

@@ -123,3 +123,72 @@ CREATE TABLE IF NOT EXISTS idempotency_keys (
     result_id  BIGINT,
     created_at DATETIME NOT NULL
 );
+
+CREATE TABLE IF NOT EXISTS conversations (
+    id              BIGINT AUTO_INCREMENT PRIMARY KEY,
+    user_a          BIGINT NOT NULL,
+    user_b          BIGINT NOT NULL,
+    last_message_at DATETIME,
+    created_at      DATETIME NOT NULL,
+    UNIQUE KEY uk_conversation_pair (user_a, user_b),
+    KEY idx_conv_a (user_a, last_message_at),
+    KEY idx_conv_b (user_b, last_message_at)
+);
+
+CREATE TABLE IF NOT EXISTS messages (
+    id              BIGINT AUTO_INCREMENT PRIMARY KEY,
+    conversation_id BIGINT NOT NULL,
+    sender_id       BIGINT NOT NULL,
+    content         VARCHAR(2000) NOT NULL,
+    read_at         DATETIME,
+    created_at      DATETIME NOT NULL,
+    KEY idx_msg_conv (conversation_id, created_at)
+);
+
+CREATE TABLE IF NOT EXISTS blocks (
+    id         BIGINT AUTO_INCREMENT PRIMARY KEY,
+    blocker_id BIGINT NOT NULL,
+    blocked_id BIGINT NOT NULL,
+    created_at DATETIME NOT NULL,
+    UNIQUE KEY uk_block (blocker_id, blocked_id),
+    KEY idx_block_blocked (blocked_id)
+);
+
+CREATE TABLE IF NOT EXISTS reports (
+    id             BIGINT AUTO_INCREMENT PRIMARY KEY,
+    reporter_id    BIGINT NOT NULL,
+    target_user_id BIGINT NOT NULL,
+    reason         VARCHAR(500) NOT NULL,
+    created_at     DATETIME NOT NULL,
+    KEY idx_report_target (target_user_id, created_at)
+);
+
+CREATE TABLE IF NOT EXISTS moment_likes (
+    id         BIGINT AUTO_INCREMENT PRIMARY KEY,
+    moment_id  BIGINT NOT NULL,
+    user_id    BIGINT NOT NULL,
+    created_at DATETIME NOT NULL,
+    UNIQUE KEY uk_moment_like (moment_id, user_id),
+    KEY idx_like_user (user_id)
+);
+
+CREATE TABLE IF NOT EXISTS moment_comments (
+    id         BIGINT AUTO_INCREMENT PRIMARY KEY,
+    moment_id  BIGINT NOT NULL,
+    user_id    BIGINT NOT NULL,
+    content    VARCHAR(1000) NOT NULL,
+    created_at DATETIME NOT NULL,
+    KEY idx_comment_moment (moment_id, created_at)
+);
+
+CREATE TABLE IF NOT EXISTS notifications (
+    id         BIGINT AUTO_INCREMENT PRIMARY KEY,
+    user_id    BIGINT NOT NULL,
+    type       VARCHAR(30) NOT NULL,
+    actor_id   BIGINT,
+    ref_id     BIGINT,
+    content    VARCHAR(500) NOT NULL,
+    read_at    DATETIME,
+    created_at DATETIME NOT NULL,
+    KEY idx_notif_user (user_id, read_at, created_at)
+);

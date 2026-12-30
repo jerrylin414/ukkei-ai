@@ -30,6 +30,8 @@ public class ProfileService {
     private final MomentMapper momentMapper;
     private final UserMapper userMapper;
     private final ObjectMapper objectMapper;
+    private final SafetyService safetyService;
+    private final NotificationService notificationService;
 
     @Transactional
     public Profile ensure(Long userId) {
@@ -77,13 +79,18 @@ public class ProfileService {
         return userMapper.selectList(Wrappers.<User>lambdaQuery()
                         .ne(viewerId != null, User::getId, viewerId)
                         .orderByDesc(User::getId).last("LIMIT 50"))
-                .stream().map(u -> dto(viewerId, ensure(u.getId()), u.getId())).toList();
+                .stream()
+                .filter(u -> viewerId == null || !safetyService.eitherBlocked(viewerId, u.getId()))
+                .map(u -> dto(viewerId, ensure(u.getId()), u.getId())).toList();
     }
 
     @Transactional
     public ProfileDto follow(Long followerId, Long followeeId) {
         if (followerId.equals(followeeId)) throw BizException.badRequest("不能关注自己");
         if (userMapper.selectById(followeeId) == null) throw BizException.notFound("用户不存在");
+        if (safetyService.eitherBlocked(followerId, followeeId)) {
+            throw BizException.forbidden("对方已将你拉黑，无法关注");
+        }
         Long n = followMapper.selectCount(Wrappers.<Follow>lambdaQuery()
                 .eq(Follow::getFollowerId, followerId).eq(Follow::getFolloweeId, followeeId));
         if (n == null || n == 0) {
@@ -91,6 +98,9 @@ public class ProfileService {
             f.setFollowerId(followerId);
             f.setFolloweeId(followeeId);
             followMapper.insert(f);
+            User me = userMapper.selectById(followerId);
+            notificationService.notify(followeeId, "FOLLOW", followerId, followerId,
+                    (me == null ? "有人" : me.getDisplayName()) + " 关注了你");
         }
         return view(followerId, followeeId);
     }

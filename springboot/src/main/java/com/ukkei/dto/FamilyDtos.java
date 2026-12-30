@@ -16,9 +16,10 @@ public final class FamilyDtos {
     }
 
     public record CreateMemberRequest(
-            @NotBlank @Size(max = 100) String displayName,
+            @Size(max = 100) String displayName,
             @Size(max = 50) String relation,
-            Role role) {
+            Role role,
+            Long userId) {
     }
 
     public record MemberDto(Long id, Long userId, String displayName, String relation, Role role) {

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { api, getToken } from '../api/client.js'
+import { api, clearToken, getToken } from '../api/client.js'
 
 const DEMO_PROFILE = {
   userId: 'demo', displayName: 'LIN', headline: 'Java 后端开发 · 正在把 AI 做进真实产品',
@@ -22,10 +22,12 @@ export default function PublicProfile() {
   const [p, setP] = useState(null)
   const [error, setError] = useState('')
   const [copied, setCopied] = useState(false)
+  const [publicRows, setPublicRows] = useState([])
 
   useEffect(() => {
     if (id === 'demo') { setP(DEMO_PROFILE); return }
     api.profile(id).then(setP).catch((e) => setError(e.message))
+    api.publicMoments(id).then((r) => setPublicRows(r || [])).catch(() => {})
   }, [id])
 
   if (error) return <main className="profile-page"><p className="empty">主页加载失败：{error}</p><Link to="/">回到首页</Link></main>
@@ -89,11 +91,42 @@ export default function PublicProfile() {
               ))}
             </div>
 
+            <h3 className="section-title">公开时间线</h3>
+            {publicRows.length ? (
+              <div className="moment-list">
+                {publicRows.map((m) => (
+                  <article className="moment" key={m.id}>
+                    <div className="moment-art" style={{ background: `linear-gradient(135deg,hsl(${hue} 85% 72%),hsl(${(hue + 55) % 360} 80% 58%))` }}>
+                      <span>{m.occurredAt ? new Date(m.occurredAt).toLocaleDateString('zh-HK', { month: 'numeric', day: 'numeric' }) : ''}</span>
+                      <strong>{m.mood || '平静'}</strong>
+                    </div>
+                    <div className="moment-body">
+                      <h3>{m.title}</h3><p>{m.content}</p>
+                      <div className="chips">{m.place && <span>{m.place}</span>}<span>♥ {m.likeCount || 0}</span><span>评论 {m.commentCount || 0}</span></div>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            ) : <p className="panel-note">还没有公开记录，私密记录不会出现在这里。</p>}
+
             <div className="profile-links">
               {p.githubUrl && <a href={p.githubUrl} target="_blank" rel="noreferrer">GitHub</a>}
               {p.websiteUrl && <a href={p.websiteUrl} target="_blank" rel="noreferrer">个人网站</a>}
               <Link to="/">来 Ukkei 日常记录你的生活</Link>
             </div>
+            {id !== 'demo' && getToken() && (
+              <div className="person-safety">
+                <button onClick={async () => {
+                  if (!confirm(`拉黑 ${p.displayName}？`)) return
+                  try { await api.block(p.userId); setError('已拉黑，对方不能再关注你或给你发消息') } catch (e) { setError(e.message) }
+                }}>拉黑</button>
+                <button onClick={async () => {
+                  const reason = prompt('举报原因：')
+                  if (!reason) return
+                  try { await api.report(p.userId, { reason }); alert('已提交举报') } catch (e) { setError(e.message) }
+                }}>举报</button>
+              </div>
+            )}
           </div>
         </section>
       </main>
@@ -104,36 +137,56 @@ export default function PublicProfile() {
 export function EditProfile() {
   const [form, setForm] = useState(null)
   const [msg, setMsg] = useState('')
+  const [saving, setSaving] = useState(false)
   useEffect(() => {
     if (!getToken()) { location.href = '/login'; return }
     api.myProfile().then((p) => setForm({
       headline: p.headline || '', bio: p.bio || '', city: p.city || '',
       skills: list(p.skillsJson).join(', '), interests: list(p.interestsJson).join(', '),
-      projects: list(p.projectsJson), githubUrl: p.githubUrl || '', websiteUrl: p.websiteUrl || '',
+      projects: list(p.projectsJson).map((pr) => ({ ...pr, tech: (pr.tech || []).join(', ') })),
+      githubUrl: p.githubUrl || '', websiteUrl: p.websiteUrl || '',
       coverHue: p.coverHue ?? 18, openToWork: Boolean(p.openToWork), userId: p.userId,
     })).catch((e) => setMsg(e.message))
   }, [])
   if (!form) return <main className="profile-page"><p className="empty">{msg || '加载中…'}</p></main>
   const set = (k, v) => setForm((f) => ({ ...f, [k]: v }))
+  const setProject = (i, k, v) => setForm((f) => ({
+    ...f, projects: f.projects.map((pr, j) => j === i ? { ...pr, [k]: v } : pr),
+  }))
+
   async function save(e) {
     e.preventDefault()
+    setSaving(true); setMsg('')
     try {
       await api.updateProfile({
         headline: form.headline, bio: form.bio, city: form.city,
         skills: form.skills.split(',').map((s) => s.trim()).filter(Boolean),
         interests: form.interests.split(',').map((s) => s.trim()).filter(Boolean),
-        projects: form.projects, githubUrl: form.githubUrl, websiteUrl: form.websiteUrl,
+        projects: form.projects.filter((pr) => pr.name?.trim()).map((pr) => ({
+          name: pr.name.trim(), description: pr.description || '', url: pr.url || '',
+          tech: String(pr.tech || '').split(',').map((s) => s.trim()).filter(Boolean),
+        })),
+        githubUrl: form.githubUrl, websiteUrl: form.websiteUrl,
         coverHue: Number(form.coverHue), openToWork: form.openToWork,
       })
       setMsg('保存成功，可以把主页链接发给面试官了')
-    } catch (err) { setMsg(err.message) }
+    } catch (err) { setMsg(err.message) } finally { setSaving(false) }
   }
+
+  function logout() {
+    clearToken()
+    location.href = '/login'
+  }
+
   return (
     <div className="life-shell">
       <div className="aurora a1" /><div className="aurora a2" />
       <header className="life-nav">
         <a className="brand" href="/"><span className="brand-mark">日</span><span>Ukkei 日常<small>把日子，聊成回忆</small></span></a>
-        <Link className="nav-cta" to={`/u/${form.userId}`}>预览公开主页</Link>
+        <span>
+          <Link className="nav-cta" to={`/u/${form.userId}`}>预览公开主页</Link>
+          <button className="nav-cta logout-btn" onClick={logout}>退出登录</button>
+        </span>
       </header>
     <main className="profile-page">
       <form className="edit-card" onSubmit={save}>
@@ -146,9 +199,42 @@ export function EditProfile() {
         <label>兴趣（逗号分隔）<input value={form.interests} onChange={(e) => set('interests', e.target.value)} /></label>
         <label>GitHub<input value={form.githubUrl} onChange={(e) => set('githubUrl', e.target.value)} /></label>
         <label>个人网站<input value={form.websiteUrl} onChange={(e) => set('websiteUrl', e.target.value)} /></label>
+
+        <h3 className="section-title">项目</h3>
+        {form.projects.map((pr, i) => (
+          <div className="project-edit" key={i}>
+            <div className="project-edit-head">
+              <strong>项目 {i + 1}</strong>
+              <button type="button" className="act-btn danger"
+                onClick={() => set('projects', form.projects.filter((_, j) => j !== i))}>删除</button>
+            </div>
+            <label>名称<input value={pr.name || ''} onChange={(e) => setProject(i, 'name', e.target.value)} placeholder="Ukkei 日常" /></label>
+            <label>描述<textarea rows={2} value={pr.description || ''} onChange={(e) => setProject(i, 'description', e.target.value)} /></label>
+            <label>链接<input value={pr.url || ''} onChange={(e) => setProject(i, 'url', e.target.value)} placeholder="https://github.com/…" /></label>
+            <label>技术栈（逗号分隔）<input value={pr.tech || ''} onChange={(e) => setProject(i, 'tech', e.target.value)} placeholder="React, Spring Boot, FastAPI" /></label>
+          </div>
+        ))}
+        <button type="button" className="ghost-btn"
+          onClick={() => set('projects', [...form.projects, { name: '', description: '', url: '', tech: '' }])}>
+          ＋ 添加项目
+        </button>
+
+        <label>封面颜色
+          <span className="hue-row">
+            {[18, 340, 265, 222, 145, 35].map((h) => (
+              <button type="button" key={h} aria-label={`色相 ${h}`}
+                className={Number(form.coverHue) === h ? 'hue-dot active' : 'hue-dot'}
+                style={{ background: `linear-gradient(135deg,hsl(${h} 85% 68%),hsl(${(h + 60) % 360} 82% 56%))` }}
+                onClick={() => set('coverHue', h)} />
+            ))}
+            <input type="range" min="0" max="359" value={form.coverHue}
+              onChange={(e) => set('coverHue', Number(e.target.value))} />
+          </span>
+          <span className="hue-preview" style={{ background: `linear-gradient(115deg,hsl(${form.coverHue} 88% 72%),hsl(${(Number(form.coverHue) + 70) % 360} 84% 58%))` }} />
+        </label>
         <label className="check"><input type="checkbox" checked={form.openToWork} onChange={(e) => set('openToWork', e.target.checked)} /> 显示 Open to work</label>
         {msg && <p className="notice">{msg}</p>}
-        <button className="btn" type="submit">保存主页</button>
+        <button className="btn" type="submit" disabled={saving}>{saving ? '保存中…' : '保存主页'}</button>
         <Link className="link" to={`/u/${form.userId}`}>预览公开主页</Link>
       </form>
     </main>
