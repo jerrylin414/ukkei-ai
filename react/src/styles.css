@@ -475,3 +475,9 @@
 .world-card button:active{transform:scale(.96)}
 .world-more{background:linear-gradient(120deg,#f0f7ff,#f1eaff,#fff0f6);border:1px solid #d8b4fe;color:#6d28d9;font-weight:800;padding:13px 34px}
 @media(prefers-reduced-motion:reduce){.world-card::before,.world-card::after,.world-card .view-head h2,.world-compose::before,.world-card .filter-row button.active,.world-card .follow-btn{animation:none}}
+
+/* 世界广场奶油粉特效覆盖 */
+.world-card{background:linear-gradient(160deg,rgba(255,255,255,.95),rgba(255,240,246,.92) 48%,rgba(241,234,255,.92));border-color:#ffc2d9;box-shadow:0 34px 90px rgba(225,75,122,.2),inset 0 1px 0 #fff}
+.world-card .view-head h2{background:linear-gradient(92deg,#c2255c,#e14b7a 35%,#b565d8 68%,#ff8fab);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;animation:gradSlide 6s ease-in-out infinite alternate}
+.world-post{box-shadow:0 16px 42px rgba(225,75,122,.12)}
+.world-post:hover{box-shadow:0 30px 64px rgba(225,75,122,.24)}
