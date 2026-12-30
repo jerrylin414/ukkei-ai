@@ -342,3 +342,20 @@
 .edit-card .check{display:flex;align-items:center;gap:10px}
 .edit-card .check input{width:auto;margin:0}
 @media(max-width:640px){.profile-stats{grid-template-columns:repeat(2,1fr)}.profile-main{padding:0 20px 28px}.edit-card{padding:26px 20px}}
+
+/* === 主页奶油粉覆盖 === */
+.profile-card,.edit-card{border-color:#ffd6e7;box-shadow:0 28px 72px rgba(225,75,122,.16)}
+.profile-cover{background:linear-gradient(115deg,#ffb3cd,#ff8fab 45%,#e14b7a 78%,#b565d8)}
+.profile-id h2,.edit-card h1{background:linear-gradient(92deg,#c2255c,#e14b7a 55%,#ff8fab);-webkit-background-clip:text;background-clip:text}
+.profile-id .handle,.project-card h4{color:#c2255c}
+.chips span,.profile-links a{background:#fff0f6;border-color:#ffd6e7;color:#c2255c}
+.follow-btn{background:linear-gradient(135deg,#ff8fab,#e14b7a);box-shadow:0 10px 24px rgba(225,75,122,.32)}
+.follow-btn.on{background:#ffe0ec;color:#c2255c}
+.ghost-btn{border-color:#ffb3cd;color:#c2255c}
+.profile-stats div{border-color:#ffd6e7}
+.profile-stats strong{color:#c2255c}
+.skill-cloud span{background:linear-gradient(135deg,#fff0f6,#ffe0ec);border-color:#ffb3cd;color:#a4133c}
+.project-card{border-color:#ffd6e7;box-shadow:0 14px 36px rgba(225,75,122,.1)}
+.project-card a{color:#e14b7a}
+.edit-card input,.edit-card textarea{border-color:#ffd6e7}
+.edit-card input:focus,.edit-card textarea:focus{border-color:#ff8fab;box-shadow:0 0 0 4px rgba(255,143,171,.25)}
