@@ -47,7 +47,7 @@ public class SecurityConfig {
                 // 老人页游客模式：不登录也能验诈骗，登录后才落 alert
                 .requestMatchers(HttpMethod.POST, "/api/ai/scam-check").permitAll()
                 .requestMatchers(HttpMethod.GET, "/api/profiles/**").permitAll()
-                .requestMatchers("/api/health", "/actuator/health", "/h2-console/**").permitAll()
+                .requestMatchers("/api/health", "/actuator/health").permitAll()
                 .requestMatchers("/internal/**").permitAll()   // 由 InternalKeyFilter 校验
                 .anyRequest().authenticated())
             .exceptionHandling(e -> e.authenticationEntryPoint((req, res, ex) -> {
