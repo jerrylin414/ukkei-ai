@@ -258,7 +258,7 @@
 .mascot-ring{fill:none;stroke:#fbbf24;stroke-width:5;stroke-linecap:round;transform-origin:60px 58px;animation:ringTilt 3.6s ease-in-out infinite}
 @keyframes ringTilt{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(5deg)}}
 .mascot-spot{fill:#b9dffe}
-.mascot-eye{fill:#1e293b;transform-origin:center;animation:blinkEye 4.2s infinite}
+.mascot-eye{fill:#1e293b}
 @keyframes blinkEye{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.12)}}
 .mascot-mouth{fill:none;stroke:#1e293b;stroke-width:2.6;stroke-linecap:round}
 .mascot-cheek{fill:#fda4af;opacity:.75}
