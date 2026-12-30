@@ -1,4 +1,4 @@
-"""跑 eval cases，計命中率。用法：先開 server，再 python eval/run_eval.py"""
+"""运行 eval 测试用例并计算命中率。用法：先启动服务器，再运行 python eval/run_eval.py。"""
 import json
 import urllib.request
 import uuid
@@ -8,7 +8,7 @@ API = "http://127.0.0.1:8000/api/scam-check"
 
 
 def post_text(text: str) -> dict:
-    # 手砌 multipart，唔使加 requests dependency
+    # 手写 multipart，避免增加 requests 依赖
     boundary = uuid.uuid4().hex
     body = (
         f"--{boundary}\r\nContent-Disposition: form-data; name=\"text\"\r\n\r\n{text}\r\n--{boundary}--\r\n"

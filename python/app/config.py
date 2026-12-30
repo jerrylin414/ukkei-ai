@@ -16,6 +16,6 @@ def get_settings() -> Settings:
         api_key=api_key,
         model=os.getenv("LONGCAT_MODEL", "LongCat-2.6-Flash-Preview"),
         base_url=os.getenv("LONGCAT_BASE_URL", "https://api.longcat.chat/openai"),
-        # 無 key 就自動 mock，方便本地開發 / 跑 test
+        # 无 key 时自动进入 mock 模式，方便本地开发与测试
         mock=os.getenv("UKKEI_MOCK") == "1" or not api_key,
     )

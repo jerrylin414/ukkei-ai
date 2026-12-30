@@ -15,8 +15,8 @@ async def letter_explain(file: UploadFile | None = File(default=None)):
     logger.info("[internal] letter-explain stub, filename=%s", getattr(file, "filename", None))
     return {
         "mock": True,
-        "summary": "這封信講的是要你在限期前交一筆款項，金額同日期要看清楚。",
-        "key_points": ["應繳金額：HK$1,280", "限期：2027-01-15", "需要做的事：按指示繳費"],
+        "summary": "这封信要求你在限期前缴纳一笔款项，请看清金额和日期。",
+        "key_points": ["应缴金额：HK$1,280", "限期：2027-01-15", "需要做的事：按指示缴费"],
         "deadline": "2027-01-15T00:00:00+08:00",
         "action_required": True,
         "risk_level": "medium",

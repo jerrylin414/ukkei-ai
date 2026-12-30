@@ -8,12 +8,12 @@ from app.prompts import SYSTEM_PROMPT
 
 logger = logging.getLogger(__name__)
 
-# mock 用嘅關鍵字，純粹俾本地 demo，唔係真判斷
-MOCK_KEYWORDS = ["密碼", "驗證碼", "otp", "password", "點擊連結", "轉帳", "保證回報", "投資"]
+# mock 模式使用的关键词，仅供本地演示，不是真实判断
+MOCK_KEYWORDS = ["密码", "验证码", "otp", "password", "点击链接", "转账", "保证回报", "投资"]
 
 
 class LLMClient:
-    """封裝 LLM 調用。之後換 model / provider，改呢度就得。"""
+    """封装 LLM 调用。以后更换模型或供应商，只需修改这里。"""
 
     def __init__(self, settings: Settings):
         self.settings = settings
@@ -25,7 +25,7 @@ class LLMClient:
         if self.settings.mock:
             return self._mock_result(text)
 
-        content: list[dict] = [{"type": "text", "text": text or "幫我睇下呢張截圖係咪詐騙"}]
+        content: list[dict] = [{"type": "text", "text": text or "请帮我判断这张截图是否涉及诈骗"}]
         if image_b64:
             content.append({
                 "type": "image_url",
@@ -51,9 +51,9 @@ class LLMClient:
         hit = any(k in text.lower() for k in MOCK_KEYWORDS)
         result = {
             "risk_level": "high" if hit else "unknown",
-            "summary": "（Mock）呢個訊息好可疑，唔好點連結住" if hit else "（Mock）資料唔夠，判斷唔到",
+            "summary": "（Mock）这条消息非常可疑，请勿点击链接" if hit else "（Mock）资料不足，无法判断",
             "reasons": ["Mock 模式：命中可疑關鍵字"] if hit else ["Mock 模式：無真模型判斷"],
-            "recommended_actions": ["唔好回覆", "打官方電話確認", "話俾屋企人知"],
+            "recommended_actions": ["不要回复", "拨打官方电话确认", "告知家人"],
             "should_alert_child": hit,
             "extracted_text": text or None,
         }
