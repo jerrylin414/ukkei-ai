@@ -24,7 +24,11 @@ public final class MomentDtos {
 
     public record MomentDto(Long id, Long userId, Long circleId, String title, String content,
                             String summary, String mood, String place, String peopleJson,
-                            String tagsJson, String visibility, Instant occurredAt, Instant createdAt) {
+                            String tagsJson, String visibility, Instant occurredAt, Instant createdAt,
+                            long likeCount, long commentCount, boolean liked) {
+    }
+
+    public record RecallRequest(@NotBlank @Size(max = 500) String question) {
     }
 
     public record LifeChatRequest(@NotBlank @Size(max = 4000) String message, Long circleId) {

@@ -64,7 +64,7 @@ public class SecurityConfig {
         CorsConfiguration cfg = new CorsConfiguration();
         // 壳阶段只放开本地前端
         cfg.setAllowedOriginPatterns(List.of("http://localhost:*", "http://127.0.0.1:*"));
-        cfg.setAllowedMethods(List.of("GET", "POST", "PATCH", "DELETE", "OPTIONS"));
+        cfg.setAllowedMethods(List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"));
         cfg.setAllowedHeaders(List.of("*"));
         cfg.setExposedHeaders(List.of("X-Request-Id"));
         cfg.setAllowCredentials(true);

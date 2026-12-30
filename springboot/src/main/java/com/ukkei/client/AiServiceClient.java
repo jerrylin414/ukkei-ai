@@ -73,6 +73,23 @@ public class AiServiceClient {
         }
     }
 
+    /** 回忆检索：Java 取好记录，Python 只做理解和匹配 */
+    public Map<String, Object> lifeRecall(String question, List<Map<String, Object>> memories) {
+        try {
+            return client.post()
+                    .uri("/internal/life/recall")
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .headers(h -> h.set("X-Request-Id", String.valueOf(MDC.get("traceId"))))
+                    .body(Map.of("question", question, "memories", memories))
+                    .retrieve()
+                    .body(new ParameterizedTypeReference<Map<String, Object>>() {
+                    });
+        } catch (RestClientResponseException e) {
+            log.warn("python life-recall {} {}", e.getStatusCode(), e.getResponseBodyAsString());
+            throw new IllegalStateException("AI 服務返回錯誤: " + e.getStatusCode());
+        }
+    }
+
     /** 探活 Python */
     public Map<String, Object> health() {
         return probe.get().uri("/health").retrieve()
