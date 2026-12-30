@@ -43,6 +43,7 @@ export default function PublicProfile() {
 
   return (
     <div className="life-shell">
+      <div className="aurora a1" /><div className="aurora a2" />
       <header className="life-nav">
         <a className="brand" href="/"><span className="brand-mark">日</span><span>Ukkei 日常<small>把日子，聊成回忆</small></span></a>
         <Link className="nav-cta" to="/me/edit">编辑我的主页</Link>
@@ -58,8 +59,8 @@ export default function PublicProfile() {
               <div className="p-avatar" style={{ width: 104, height: 104, fontSize: 40, background: `linear-gradient(135deg,hsl(${hue} 85% 68%),hsl(${(hue + 60) % 360} 82% 56%))` }}>{(p.displayName || 'U').slice(0, 1)}</div>
               <div>
                 <h2>{p.displayName}</h2>
-                <span className="handle">{p.headline} · {p.city}</span>
-                <p>{p.bio}</p>
+                <span className="handle">{[p.headline, p.city].filter(Boolean).join(' · ') || '还没有写一句话介绍'}</span>
+                <p>{p.bio || '这个人还没有写自我介绍，先看看他的记录和项目吧。'}</p>
                 <div className="chips">{interests.map((t) => <span key={t}>#{t}</span>)}</div>
               </div>
               <div className="profile-actions">
@@ -128,6 +129,12 @@ export function EditProfile() {
     } catch (err) { setMsg(err.message) }
   }
   return (
+    <div className="life-shell">
+      <div className="aurora a1" /><div className="aurora a2" />
+      <header className="life-nav">
+        <a className="brand" href="/"><span className="brand-mark">日</span><span>Ukkei 日常<small>把日子，聊成回忆</small></span></a>
+        <Link className="nav-cta" to={`/u/${form.userId}`}>预览公开主页</Link>
+      </header>
     <main className="profile-page">
       <form className="edit-card" onSubmit={save}>
         <h1>编辑我的主页</h1>
@@ -145,5 +152,6 @@ export function EditProfile() {
         <Link className="link" to={`/u/${form.userId}`}>预览公开主页</Link>
       </form>
     </main>
+    </div>
   )
 }
