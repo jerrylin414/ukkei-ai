@@ -5,7 +5,8 @@ import { api, setToken } from '../api/client.js'
 // 蓝白版吉祥物：小星球，CSS 浮动 + 眨眼
 function Mascot() {
   return (
-    <div className="mascot" aria-hidden="true">
+    <>
+    <div className="mascot mascot-blue" aria-hidden="true">
       <svg viewBox="0 0 120 100">
         <ellipse className="mascot-ring" cx="60" cy="58" rx="52" ry="15" />
         <circle className="mascot-body" cx="60" cy="50" r="34" />
@@ -18,6 +19,21 @@ function Mascot() {
         <circle className="mascot-cheek" cx="78" cy="59" r="4.5" />
       </svg>
     </div>
+      <div className="mascot bunny mascot-cream" aria-hidden="true">
+        <svg viewBox="0 0 120 110">
+          <ellipse className="bunny-ear ear-l" cx="42" cy="26" rx="11" ry="26" />
+          <ellipse className="bunny-ear ear-r" cx="78" cy="26" rx="11" ry="26" />
+          <ellipse className="bunny-ear-in" cx="42" cy="28" rx="5" ry="17" />
+          <ellipse className="bunny-ear-in" cx="78" cy="28" rx="5" ry="17" />
+          <circle className="bunny-face" cx="60" cy="72" r="34" />
+          <circle className="mascot-eye" cx="49" cy="70" r="3.4" />
+          <circle className="mascot-eye" cx="71" cy="70" r="3.4" />
+          <path className="mascot-mouth" d="M55 80 Q60 85 65 80" />
+          <circle className="mascot-cheek" cx="41" cy="79" r="5" />
+          <circle className="mascot-cheek" cx="79" cy="79" r="5" />
+        </svg>
+      </div>
+    </>
   )
 }
 

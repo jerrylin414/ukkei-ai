@@ -486,3 +486,50 @@ button{white-space:nowrap;letter-spacing:.02em}
  .person-body{padding:0 13px 14px}
  .person-body p{font-size:13px;line-height:1.6}
 }
+
+/* === 换肤：奶油粉主题（body.theme-cream） === */
+.theme-toggle{position:fixed;right:16px;bottom:96px;z-index:60;border:1px solid rgba(255,255,255,.7);background:rgba(255,255,255,.85);backdrop-filter:blur(12px);border-radius:999px;padding:9px 15px;font-weight:800;font-size:13px;color:#475569;box-shadow:0 12px 32px rgba(0,0,0,.14);cursor:pointer;transition:transform .25s}
+.theme-toggle:hover{transform:translateY(-2px) scale(1.04)}
+@media(min-width:821px){.theme-toggle{bottom:22px}}
+.mascot-cream{display:none}
+body.theme-cream .mascot-blue{display:none}
+body.theme-cream .mascot-cream{display:block}
+body.theme-cream{--star-rgb:255,138,92;--star2-rgb:255,183,120;background:linear-gradient(180deg,#fff7ec,#fff1f4 45%,#fff8f0);color:#3a2c22}
+body.theme-cream .a1{background:#ffd9c2}body.theme-cream .a2{background:#ffe0ec}
+body.theme-cream .life-nav{background:rgba(255,250,243,.85);border-bottom-color:#f3e2cf}
+body.theme-cream .brand-mark{background:linear-gradient(135deg,#ff9a5c,#ff5c39,#e14b7a);box-shadow:0 8px 24px rgba(225,75,122,.3)}
+body.theme-cream .life-nav nav{border-color:#f3e2cf}
+body.theme-cream .life-nav nav button:hover{color:#e14b7a;background:#fff0f6}
+body.theme-cream .life-nav nav button.active{background:#ffe0ec;color:#c2255c}
+body.theme-cream .nav-cta,body.theme-cream .btn,body.theme-cream .send-btn{background:linear-gradient(135deg,#ff8fab,#e14b7a);box-shadow:0 10px 24px rgba(225,75,122,.32)}
+body.theme-cream .eyebrow,body.theme-cream .panel-head p{color:#e14b7a}
+body.theme-cream .hero h1 em{background:linear-gradient(135deg,#ff9a5c,#e14b7a,#b565d8);-webkit-background-clip:text;background-clip:text}
+body.theme-cream .hero-stats div,body.theme-cream .chat-card,body.theme-cream .side-panel,body.theme-cream .view-card,body.theme-cream .edit-card,body.theme-cream .login-card{border-color:#ffd6e7;box-shadow:0 16px 44px rgba(225,75,122,.13)}
+body.theme-cream .avatar{background:linear-gradient(135deg,#ff8fab,#e14b7a);box-shadow:0 0 24px rgba(255,143,171,.45)}
+body.theme-cream .messages{background:linear-gradient(180deg,#fffdf9,#fff0f6)}
+body.theme-cream .bubble.me{background:linear-gradient(135deg,#ff8fab,#e14b7a);box-shadow:0 10px 24px rgba(225,75,122,.3)}
+body.theme-cream .typing span{background:#ff8fab}
+body.theme-cream .moment,body.theme-cream .person-card,body.theme-cream .circle-card,body.theme-cream .project-card{border-color:#ffd6e7}
+body.theme-cream .chips span,body.theme-cream .skill-cloud span,body.theme-cream .profile-links a{background:#fff0f6;border-color:#ffd6e7;color:#c2255c}
+body.theme-cream .follow-btn{background:linear-gradient(135deg,#ff8fab,#e14b7a);box-shadow:0 10px 24px rgba(225,75,122,.32)}
+body.theme-cream .follow-btn.on{background:#ffe0ec;color:#c2255c;border-color:#ffb3cd}
+body.theme-cream .ghost-btn{border-color:#ffb3cd;color:#c2255c}
+body.theme-cream .filter-row button.active,body.theme-cream .login-tabs button.active{background:linear-gradient(135deg,#ff8fab,#e14b7a);color:#fff}
+body.theme-cream .bottom-nav{background:rgba(255,250,243,.92)!important;border-color:#ffd6e7}
+body.theme-cream .bottom-nav button.active{background:linear-gradient(135deg,#ffe0ec,#fff0f6);color:#c2255c!important;box-shadow:inset 0 0 0 1px #ffb3cd}
+body.theme-cream .profile-cover{background:linear-gradient(115deg,#ffb3cd,#ff8fab 45%,#e14b7a 78%,#b565d8)}
+body.theme-cream .world-compose{background:rgba(255,240,246,.75);border-color:#ffd6e7}
+body.theme-cream .world-post{border-color:#ffd6e7}
+body.theme-cream .act-btn{border-color:#ffd6e7;color:#c2255c}
+body.theme-cream .notif-icon{background:linear-gradient(135deg,#ff8fab,#e14b7a)}
+body.theme-cream .theme-toggle{color:#c2255c;border-color:#ffb3cd}
+body.theme-cream .life-shell.world-mode::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='110' height='95'%3E%3Crect width='3' height='3' fill='%23ff8a5c' fill-opacity='0.95'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='130'%3E%3Crect width='2' height='2' fill='%23ff8a5c' fill-opacity='0.8'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='210' height='185'%3E%3Crect width='3.5' height='3.5' fill='%23ff8a5c' fill-opacity='0.6'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='70'%3E%3Crect width='2' height='2' fill='%23ff8a5c' fill-opacity='0.55'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='260'%3E%3Crect width='4' height='4' fill='%23ff8a5c' fill-opacity='0.45'/%3E%3C/svg%3E")}
+/* 奶油兔吉祥物 */
+.bunny{animation:bunnyHop 1.8s ease-in-out infinite}
+@keyframes bunnyHop{0%,100%{transform:translateY(0)}30%{transform:translateY(-9px)}55%{transform:translateY(0)}}
+.bunny-face{fill:#fff5f8;stroke:#ffb3cd;stroke-width:2}
+.bunny-ear{fill:#fff5f8;stroke:#ffb3cd;stroke-width:2;transform-origin:50% 90%}
+.bunny-ear-in{fill:#ffb3cd}
+.ear-l{animation:earWiggle 2.4s ease-in-out infinite}
+.ear-r{animation:earWiggle 2.4s ease-in-out .35s infinite}
+@keyframes earWiggle{0%,100%{transform:rotate(0)}50%{transform:rotate(-7deg)}}
