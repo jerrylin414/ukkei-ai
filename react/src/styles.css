@@ -259,7 +259,6 @@
 @keyframes ringTilt{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(5deg)}}
 .mascot-spot{fill:#b9dffe}
 .mascot-eye{fill:#1e293b}
-@keyframes blinkEye{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.12)}}
 .mascot-mouth{fill:none;stroke:#1e293b;stroke-width:2.6;stroke-linecap:round}
 .mascot-cheek{fill:#fda4af;opacity:.75}
 .login-tabs{display:flex;background:#f0f7ff;border:1px solid #e0effe;border-radius:999px;padding:4px;margin-bottom:18px}
