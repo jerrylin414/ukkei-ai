@@ -415,3 +415,37 @@
 .notif-icon{background:linear-gradient(135deg,#ff8fab,#e14b7a)}
 .project-edit{background:rgba(255,240,246,.65);border-color:#ffd6e7}
 .hue-dot.active{outline-color:#e14b7a}
+/* === 世界广场 === */
+.world-compose{margin:18px 0;padding:18px;border-radius:26px;background:rgba(240,247,255,.7);border:1px solid #e0effe}
+.world-compose textarea{width:100%;border:1px solid #dbeafe;border-radius:18px;padding:14px 16px;font-size:15px;line-height:1.7;background:#fff;resize:vertical;font-family:inherit}
+.world-compose textarea:focus{outline:none;border-color:#7cc5fd;box-shadow:0 0 0 4px rgba(124,197,253,.22)}
+.world-compose-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.world-topic-input{flex:1;min-width:140px;padding:10px 14px;border:1px solid #dbeafe;border-radius:999px;background:#fff;font-size:14px}
+.anon-toggle{display:flex;align-items:center;gap:7px;font-weight:700;font-size:14px;color:#0070c9;cursor:pointer}
+.world-tools{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin:16px 0}
+.world-search{display:flex;gap:8px}
+.world-search input{padding:9px 14px;border:1px solid #dbeafe;border-radius:999px;background:rgba(255,255,255,.92);font-size:14px}
+.world-list{display:grid;gap:16px}
+.world-post{padding:22px;border-radius:28px;background:rgba(255,255,255,.92);border:1px solid #e0effe;box-shadow:0 14px 36px rgba(12,142,235,.09);animation:inBottom .8s cubic-bezier(.22,1,.36,1) backwards;transition:transform .3s,box-shadow .3s}
+.world-post:hover{transform:translateY(-4px);box-shadow:0 22px 48px rgba(12,142,235,.16)}
+.world-post-head{display:flex;gap:14px;align-items:center}
+.world-author{flex:1;min-width:0}
+.world-author strong{display:block;font-size:16px;color:#0f172a}
+.world-author small{color:#94a3b8;font-weight:600}
+.mine-tag{margin-left:8px;padding:2px 9px;border-radius:999px;background:#e0effe;color:#0070c9;font-size:11px;font-style:normal;font-weight:800;vertical-align:2px}
+.world-content{margin:14px 0 4px;font-size:16px;line-height:1.85;color:#1e293b;white-space:pre-wrap;word-break:break-word}
+.world-more{display:block;margin:22px auto 4px}
+@media(max-width:640px){
+  .world-compose-row .send-btn{flex:1}
+  .world-post{padding:18px}
+  .bottom-nav button{font-size:10px;padding:6px 1px}
+}
+
+/* === 世界广场奶油粉覆盖 === */
+.world-compose{background:rgba(255,240,246,.75);border-color:#ffd6e7}
+.world-compose textarea,.world-topic-input,.world-search input{border-color:#ffd6e7}
+.world-compose textarea:focus{border-color:#ff8fab;box-shadow:0 0 0 4px rgba(255,143,171,.25)}
+.anon-toggle{color:#c2255c}
+.world-post{border-color:#ffd6e7;box-shadow:0 14px 36px rgba(225,75,122,.1)}
+.world-post:hover{box-shadow:0 22px 48px rgba(225,75,122,.18)}
+.mine-tag{background:#ffe0ec;color:#c2255c}

@@ -158,6 +158,8 @@ CREATE TABLE IF NOT EXISTS reports (
     id             BIGINT AUTO_INCREMENT PRIMARY KEY,
     reporter_id    BIGINT NOT NULL,
     target_user_id BIGINT NOT NULL,
+    target_type    VARCHAR(20) NOT NULL DEFAULT 'USER',
+    target_id      BIGINT,
     reason         VARCHAR(500) NOT NULL,
     created_at     DATETIME NOT NULL,
     KEY idx_report_target (target_user_id, created_at)
@@ -191,4 +193,40 @@ CREATE TABLE IF NOT EXISTS notifications (
     read_at    DATETIME,
     created_at DATETIME NOT NULL,
     KEY idx_notif_user (user_id, read_at, created_at)
+);
+
+-- 世界广场（Soul 式公开信息流，暂不支持发图）
+CREATE TABLE IF NOT EXISTS world_posts (
+    id            BIGINT AUTO_INCREMENT PRIMARY KEY,
+    user_id       BIGINT NOT NULL,
+    content       VARCHAR(2000) NOT NULL,
+    topic         VARCHAR(50),
+    mood          VARCHAR(50),
+    city          VARCHAR(100),
+    anonymous     TINYINT(1) NOT NULL DEFAULT 0,
+    like_count    INT NOT NULL DEFAULT 0,
+    comment_count INT NOT NULL DEFAULT 0,
+    status        VARCHAR(20) NOT NULL DEFAULT 'NORMAL',
+    created_at    DATETIME NOT NULL,
+    KEY idx_world_created (created_at),
+    KEY idx_world_topic (topic, created_at),
+    KEY idx_world_status (status, created_at)
+);
+
+CREATE TABLE IF NOT EXISTS world_post_likes (
+    id         BIGINT AUTO_INCREMENT PRIMARY KEY,
+    post_id    BIGINT NOT NULL,
+    user_id    BIGINT NOT NULL,
+    created_at DATETIME NOT NULL,
+    UNIQUE KEY uk_world_like (post_id, user_id),
+    KEY idx_world_like_user (user_id)
+);
+
+CREATE TABLE IF NOT EXISTS world_post_comments (
+    id         BIGINT AUTO_INCREMENT PRIMARY KEY,
+    post_id    BIGINT NOT NULL,
+    user_id    BIGINT NOT NULL,
+    content    VARCHAR(1000) NOT NULL,
+    created_at DATETIME NOT NULL,
+    KEY idx_world_comment_post (post_id, created_at)
 );

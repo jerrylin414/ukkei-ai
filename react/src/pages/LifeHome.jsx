@@ -33,7 +33,7 @@ export default function LifeHome() {
   const [circles, setCircles] = useState([])
   const endRef = useRef(null)
   const loggedIn = Boolean(getToken())
-  const social = ['discover', 'profile', 'messages', 'notifications'].includes(tab)
+  const social = ['world', 'discover', 'profile', 'messages', 'notifications'].includes(tab)
 
   useEffect(() => { if (messages.length <= 1) return; const box = endRef.current?.parentElement; box?.scrollTo({ top: box.scrollHeight, behavior: 'smooth' }) }, [messages])
   useEffect(() => { window.scrollTo(0, 0) }, [])
@@ -90,7 +90,7 @@ export default function LifeHome() {
       <header className="life-nav">
         <a className="brand" href="/"><span className="brand-mark">日</span><span>Ukkei 日常<small>聊着聊着，生活就被记下来了</small></span></a>
         <nav>
-          {[['today', '今天'], ['timeline', '时间线'], ['circles', '小圈子'], ['recall', '回忆'], ['discover', '发现'], ['profile', '主页'], ['messages', '消息'], ['notifications', '通知']].map(([k, label]) => (
+          {[['today', '今天'], ['timeline', '时间线'], ['circles', '小圈子'], ['recall', '回忆'], ['world', '世界'], ['discover', '发现'], ['profile', '主页'], ['messages', '消息'], ['notifications', '通知']].map(([k, label]) => (
             <button key={k} className={tab === k ? 'active' : ''} onClick={() => setTab(k)}>
               {label}{k === 'notifications' && notifUnread > 0 && <em className="nav-badge">{notifUnread}</em>}
             </button>
@@ -101,6 +101,7 @@ export default function LifeHome() {
 
       {social ? (
         <main className="social-main" key={tab}>
+          {tab === 'world' && <World loggedIn={loggedIn} onChat={startChat} />}
           {tab === 'discover' && <Discover loggedIn={loggedIn} onChat={startChat} />}
           {tab === 'profile' && <MyProfile loggedIn={loggedIn} onChat={startChat} />}
           {tab === 'messages' && <MessagesView loggedIn={loggedIn} peer={chatPeer} />}
@@ -163,7 +164,7 @@ export default function LifeHome() {
         <article><span>04</span><h3>月度回忆册</h3><p>每月自动生成一本小册子，年底可以印成实体相册。</p></article>
       </section>}
       <nav className="bottom-nav">
-        {[['today', '今天', '☀️'], ['discover', '发现', '🧭'], ['profile', '主页', '🏠'], ['messages', '消息', '💬'], ['circles', '小圈子', '👥']].map(([k, label, icon]) => (
+        {[['today', '今天', '☀️'], ['world', '世界', '🌍'], ['discover', '发现', '🧭'], ['profile', '主页', '🏠'], ['messages', '消息', '💬'], ['circles', '小圈子', '👥']].map(([k, label, icon]) => (
           <button key={k} className={tab === k ? 'active' : ''} onClick={() => setTab(k)}><span className="bn-icon">{icon}</span>{label}</button>
         ))}
       </nav>
@@ -725,7 +726,7 @@ function Notifications({ loggedIn, onRead }) {
       onRead?.()
     } catch (e) { setErr(e.message) }
   }
-  const icon = { FOLLOW: '＋', LIKE: '♥', COMMENT: '💬', MESSAGE: '✉' }
+  const icon = { FOLLOW: '＋', LIKE: '♥', COMMENT: '💬', MESSAGE: '✉', WORLD_LIKE: '🌍', WORLD_COMMENT: '🌍' }
   return (
     <section className="view-card">
       <div className="view-head">
@@ -745,5 +746,219 @@ function Notifications({ loggedIn, onRead }) {
         {rows !== null && !rows.length && <p className="empty">还没有通知，去发现页认识新朋友吧。</p>}
       </div>
     </section>
+  )
+}
+
+const DEMO_POSTS = [
+  { id: 'w1', authorId: null, authorName: '阿晴', authorHeadline: '在香港慢慢生活', authorHue: 18, content: '凌晨四点的维港居然有人在跑步，城市醒得比我早。', topic: '夜晚', mood: '平静', city: '尖沙咀', anonymous: false, likeCount: 42, commentCount: 6, liked: false, mine: false, createdAt: null, demo: true },
+  { id: 'w2', authorId: null, authorName: '匿名星球人', authorHeadline: null, authorHue: 265, content: '有些话只能说给陌生人听：我好像慢慢不怕一个人吃饭了。', topic: '心事', mood: '释然', city: '香港', anonymous: true, likeCount: 128, commentCount: 23, liked: false, mine: false, createdAt: null, demo: true },
+  { id: 'w3', authorId: null, authorName: '小满', authorHeadline: '探店雷达', authorHue: 340, content: '旺角巷子里藏着一家只开晚上的糖水铺，杨枝甘露绝了。', topic: '美食', mood: '满足', city: '旺角', anonymous: false, likeCount: 86, commentCount: 11, liked: false, mine: false, createdAt: null, demo: true },
+]
+const MOODS = ['开心', '平静', '满足', '疲惫', '期待', '难过', '释然']
+
+function World({ loggedIn, onChat }) {
+  const [posts, setPosts] = useState(loggedIn ? null : DEMO_POSTS)
+  const [topics, setTopics] = useState([])
+  const [sort, setSort] = useState('latest')
+  const [topic, setTopic] = useState('')
+  const [keyword, setKeyword] = useState('')
+  const [page, setPage] = useState(1)
+  const [hasMore, setHasMore] = useState(false)
+  const [err, setErr] = useState('')
+  const [draft, setDraft] = useState('')
+  const [draftTopic, setDraftTopic] = useState('')
+  const [mood, setMood] = useState('平静')
+  const [anonymous, setAnonymous] = useState(false)
+  const [posting, setPosting] = useState(false)
+
+  async function load(nextPage = 1, append = false) {
+    if (!loggedIn) return
+    try {
+      const r = await api.worldPosts({ sort, topic: topic || undefined, keyword: keyword.trim() || undefined, page: nextPage, size: 20 })
+      setPosts((ps) => append ? [...(ps || []), ...r.posts] : r.posts)
+      setPage(r.page); setHasMore(r.hasMore); setErr('')
+    } catch (e) { setErr(e.message) }
+  }
+  useEffect(() => { load(1) }, [loggedIn, sort, topic]) // eslint-disable-line
+  useEffect(() => { if (loggedIn) api.worldTopics().then(setTopics).catch(() => {}) }, [loggedIn])
+
+  async function publish(e) {
+    e.preventDefault()
+    if (!draft.trim() || posting) return
+    setPosting(true)
+    try {
+      const post = await api.createWorldPost({
+        content: draft.trim(), topic: draftTopic.trim() || null, mood, anonymous,
+      })
+      setPosts((ps) => [post, ...(ps || [])])
+      setDraft(''); setDraftTopic(''); setErr('')
+      api.worldTopics().then(setTopics).catch(() => {})
+    } catch (e2) { setErr(e2.message) } finally { setPosting(false) }
+  }
+
+  return (
+    <section className="view-card world-card">
+      <div className="view-head">
+        <div><p>WORLD</p><h2>🌍 世界广场</h2>
+          <span>{loggedIn ? '看看全世界的人在聊什么，也可以匿名说一句心里话。' : '演示帖子，登录后看真实的世界。'}</span></div>
+        <div className="filter-row">
+          {[['latest', '最新'], ['hot', '热门'], ['following', '关注']].map(([k, label]) => (
+            <button key={k} className={sort === k ? 'active' : ''} onClick={() => setSort(k)}>{label}</button>
+          ))}
+        </div>
+      </div>
+
+      {loggedIn ? (
+        <form className="world-compose" onSubmit={publish}>
+          <textarea rows={3} maxLength={2000} value={draft} onChange={(e) => setDraft(e.target.value)}
+            placeholder="此刻想对世界说点什么？" />
+          <div className="world-compose-row">
+            <input className="world-topic-input" maxLength={50} value={draftTopic}
+              onChange={(e) => setDraftTopic(e.target.value)} placeholder="话题，如：夜晚" />
+            <select className="vis-select" value={mood} onChange={(e) => setMood(e.target.value)}>
+              {MOODS.map((m) => <option key={m} value={m}>{m}</option>)}
+            </select>
+            <label className="anon-toggle">
+              <input type="checkbox" checked={anonymous} onChange={(e) => setAnonymous(e.target.checked)} />
+              匿名星球人
+            </label>
+            <button className="send-btn" disabled={posting || !draft.trim()}>{posting ? '发布中…' : '发布到世界'}</button>
+          </div>
+        </form>
+      ) : (
+        <p className="panel-note">登录后可以发帖、点赞、评论，<Link to="/login">去登录</Link>。</p>
+      )}
+
+      <div className="world-tools">
+        <div className="filter-row">
+          <button className={!topic ? 'active' : ''} onClick={() => setTopic('')}>全部话题</button>
+          {topics.map((t) => (
+            <button key={t.topic} className={topic === t.topic ? 'active' : ''}
+              onClick={() => setTopic(topic === t.topic ? '' : t.topic)}>#{t.topic} {t.postCount}</button>
+          ))}
+        </div>
+        {loggedIn && (
+          <form className="world-search" onSubmit={(e) => { e.preventDefault(); load(1) }}>
+            <input value={keyword} onChange={(e) => setKeyword(e.target.value)} placeholder="搜索帖子…" />
+            <button className="act-btn" type="submit">搜索</button>
+          </form>
+        )}
+      </div>
+
+      {err && <p className="error">{err}</p>}
+      {posts === null && <p className="empty">加载中…</p>}
+      <div className="world-list">
+        {(posts || []).map((post, i) => (
+          <WorldPostCard key={post.id} post={post} index={i} loggedIn={loggedIn} onChat={onChat}
+            onRemove={(id) => setPosts((ps) => ps.filter((x) => x.id !== id))} />
+        ))}
+      </div>
+      {posts !== null && !posts.length && (
+        <p className="empty">{sort === 'following' ? '关注的人还没在世界发帖，先去发现页关注几个朋友。' : '世界还很安静，来发第一帖吧。'}</p>
+      )}
+      {loggedIn && hasMore && (
+        <button className="ghost-btn world-more" onClick={() => load(page + 1, true)}>加载更多</button>
+      )}
+    </section>
+  )
+}
+
+function WorldPostCard({ post, index, loggedIn, onChat, onRemove }) {
+  const nav = useNavigate()
+  const [liked, setLiked] = useState(post.liked)
+  const [likes, setLikes] = useState(post.likeCount || 0)
+  const [commentCount, setCommentCount] = useState(post.commentCount || 0)
+  const [open, setOpen] = useState(false)
+  const [comments, setComments] = useState(null)
+  const [draft, setDraft] = useState('')
+  const [err, setErr] = useState('')
+  const real = loggedIn && !post.demo
+
+  async function toggleLike() {
+    if (!real) { nav('/login'); return }
+    try {
+      const r = liked ? await api.unlikeWorldPost(post.id) : await api.likeWorldPost(post.id)
+      setLiked(r.liked); setLikes(r.likeCount)
+    } catch (e) { setErr(e.message) }
+  }
+  async function toggleComments() {
+    setOpen(!open)
+    if (!open && comments === null && real) {
+      try { setComments(await api.worldComments(post.id)) } catch (e) { setErr(e.message) }
+    }
+  }
+  async function addComment(e) {
+    e.preventDefault()
+    if (!draft.trim()) return
+    try {
+      const c = await api.addWorldComment(post.id, { content: draft.trim() })
+      setComments((cs) => [...(cs || []), c]); setDraft('')
+      setCommentCount((n) => n + 1)
+    } catch (e2) { setErr(e2.message) }
+  }
+  async function remove() {
+    if (!confirm('删除这条帖子？')) return
+    try { await api.deleteWorldPost(post.id); onRemove(post.id) } catch (e) { setErr(e.message) }
+  }
+  async function block() {
+    if (!confirm(`拉黑 ${post.authorName}？对方的帖子将不再出现。`)) return
+    try { await api.block(post.authorId); onRemove(post.id) } catch (e) { setErr(e.message) }
+  }
+  async function report() {
+    const reason = prompt('举报这条帖子的原因：')
+    if (!reason) return
+    try { await api.reportWorldPost(post.id, { reason }); alert('已提交举报，我们会处理') }
+    catch (e) { setErr(e.message) }
+  }
+
+  return (
+    <article className="world-post" style={{ animationDelay: `${(index % 10) * 60}ms` }}>
+      <div className="world-post-head">
+        <Avatar person={{ name: post.authorName, hue: post.authorHue ?? 18 }} size={48} />
+        <div className="world-author">
+          <strong>{post.authorName}{post.mine && <em className="mine-tag">我的</em>}</strong>
+          <small>{[post.authorHeadline, post.city, post.createdAt ? fmtTime(post.createdAt) : '演示'].filter(Boolean).join(' · ')}</small>
+        </div>
+        <div className="chips">
+          {post.topic && <span>#{post.topic}</span>}
+          {post.mood && <span>{post.mood}</span>}
+        </div>
+      </div>
+      <p className="world-content">{post.content}</p>
+      <div className="moment-actions">
+        <button className={liked ? 'act-btn on' : 'act-btn'} onClick={toggleLike}>♥ {likes || ''} 点赞</button>
+        <button className="act-btn" onClick={toggleComments}>评论{commentCount ? ` ${commentCount}` : ''}</button>
+        {real && post.authorId && !post.mine && (
+          <>
+            <button className="act-btn" onClick={() => nav(`/u/${post.authorId}`)}>看主页</button>
+            <button className="act-btn" onClick={() => onChat({ id: post.authorId, name: post.authorName, hue: post.authorHue ?? 18 })}>发私信</button>
+          </>
+        )}
+        {real && post.mine && <button className="act-btn danger" onClick={remove}>删除</button>}
+      </div>
+      {real && !post.mine && (
+        <div className="person-safety">
+          <button onClick={report}>举报帖子</button>
+          {post.authorId && <button onClick={block}>拉黑作者</button>}
+        </div>
+      )}
+      {err && <p className="error">{err}</p>}
+      {open && (
+        <div className="comment-box">
+          {comments === null && real && <p className="comment-line">加载评论…</p>}
+          {(comments || []).map((c) => (
+            <p key={c.id} className="comment-line"><strong>{c.displayName}</strong>：{c.content}</p>
+          ))}
+          {comments !== null && !comments.length && <p className="comment-line">还没有评论，来抢沙发。</p>}
+          {!real && <p className="comment-line">登录后参与评论。</p>}
+          {real && (
+            <form className="comment-form" onSubmit={addComment}>
+              <input value={draft} maxLength={1000} onChange={(e) => setDraft(e.target.value)} placeholder="友善地聊聊…" />
+              <button className="act-btn" disabled={!draft.trim()}>评论</button>
+            </form>
+          )}
+        </div>
+      )}
+    </article>
   )
 }
