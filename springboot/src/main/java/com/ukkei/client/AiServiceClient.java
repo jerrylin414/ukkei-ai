@@ -57,13 +57,13 @@ public class AiServiceClient {
     }
 
     /** 生活聊天：转发 Python /internal/life/chat */
-    public Map<String, Object> lifeChat(String message) {
+    public Map<String, Object> lifeChat(String message, List<Map<String, String>> history) {
         try {
             return client.post()
                     .uri("/internal/life/chat")
                     .contentType(MediaType.APPLICATION_JSON)
                     .headers(h -> h.set("X-Request-Id", String.valueOf(MDC.get("traceId"))))
-                    .body(Map.of("message", message, "history", List.of()))
+                    .body(Map.of("message", message, "history", history))
                     .retrieve()
                     .body(new ParameterizedTypeReference<Map<String, Object>>() {
                     });

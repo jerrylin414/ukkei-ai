@@ -63,6 +63,7 @@ export const api = {
     http.post('/ai/letter-explain', form, { headers: { 'Content-Type': 'multipart/form-data' } }),
   health: () => http.get('/health'),
   lifeChat: (d) => http.post('/life/chat', d),
+  lifeHistory: () => http.get('/life/history'),
   moments: () => http.get('/moments/mine'),
   createMoment: (d) => http.post('/moments', d),
   circleMoments: (id) => http.get(`/moments/circle/${id}`),

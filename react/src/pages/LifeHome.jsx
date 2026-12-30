@@ -35,6 +35,12 @@ export default function LifeHome() {
   const loggedIn = Boolean(getToken())
   const social = ['world', 'discover', 'profile', 'messages', 'notifications'].includes(tab)
 
+  useEffect(() => { // 登录后恢复 AI 聊天记录
+    if (!loggedIn) return
+    api.lifeHistory().then((rows) => {
+      if (rows?.length) setMessages(rows.map((r) => ({ role: r.role === 'user' ? 'me' : 'ai', text: r.content })))
+    }).catch(() => {})
+  }, [loggedIn])
   useEffect(() => { if (messages.length <= 1) return; const box = endRef.current?.parentElement; box?.scrollTo({ top: box.scrollHeight, behavior: 'smooth' }) }, [messages])
   useEffect(() => { window.scrollTo(0, 0) }, [])
 

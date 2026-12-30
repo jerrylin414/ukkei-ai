@@ -25,6 +25,11 @@ public class LifeController {
         return ApiResponse.ok(lifeService.chat(user.id(), req.message(), req.circleId()));
     }
 
+    @GetMapping("/history")
+    public ApiResponse<java.util.List<Map<String, Object>>> history(@AuthenticationPrincipal AuthUser user) {
+        return ApiResponse.ok(lifeService.history(user.id()));
+    }
+
     @PostMapping("/recall")
     public ApiResponse<Map<String, Object>> recall(@AuthenticationPrincipal AuthUser user,
                                                    @Valid @RequestBody RecallRequest req) {

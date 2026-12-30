@@ -230,3 +230,12 @@ CREATE TABLE IF NOT EXISTS world_post_comments (
     created_at DATETIME NOT NULL,
     KEY idx_world_comment_post (post_id, created_at)
 );
+
+CREATE TABLE IF NOT EXISTS life_chat_messages (
+  id BIGINT PRIMARY KEY AUTO_INCREMENT,
+  user_id BIGINT NOT NULL,
+  role VARCHAR(16) NOT NULL,
+  content TEXT NOT NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  INDEX idx_life_chat_user_time (user_id, created_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
