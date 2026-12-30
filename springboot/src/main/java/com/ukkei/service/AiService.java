@@ -1,6 +1,7 @@
 package com.ukkei.service;
 
 import com.ukkei.client.AiServiceClient;
+import com.ukkei.client.ScamCheckResult;
 import com.ukkei.common.BizException;
 import com.ukkei.domain.AlertType;
 import com.ukkei.dto.AlertDtos.AlertDto;
@@ -29,7 +30,7 @@ public class AiService {
      * 老人页上传截图或贴文字 → 转发 Python。
      * 游客可用；登录且带 familyId 时，高风险自动落一条 alert。
      */
-    public Map<String, Object> scamCheck(MultipartFile file, String text, Long familyId, AuthUser user) {
+    public ScamCheckResult scamCheck(MultipartFile file, String text, Long familyId, AuthUser user) {
         boolean hasFile = file != null && !file.isEmpty();
         boolean hasText = text != null && !text.isBlank();
         if (!hasFile && !hasText) {
@@ -78,11 +79,11 @@ public class AiService {
                         String.valueOf(result.getOrDefault("summary", "可疑訊息")), "high", null);
             }
         }
-        return result;
+        return objectMapper.convertValue(result, ScamCheckResult.class);
     }
 
     /** 信件解釋：殼階段先返 501 樁 */
-    public Map<String, Object> letterExplain(MultipartFile file, Long familyId, AuthUser user) {
-        throw new BizException(50100, "信件解釋尚未接入，殼階段為樁接口");
+    public ScamCheckResult letterExplain(MultipartFile file, Long familyId, AuthUser user) {
+        throw new BizException(com.ukkei.common.ErrorCode.NOT_IMPLEMENTED, "信件解释尚未接入");
     }
 }

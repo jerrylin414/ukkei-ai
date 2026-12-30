@@ -6,6 +6,10 @@ import com.ukkei.domain.LifeChatMessage;
 import com.ukkei.mapper.LifeChatMessageMapper;
 import com.ukkei.common.BizException;
 import com.ukkei.dto.MomentDtos.CreateMomentRequest;
+import com.ukkei.dto.LifeDtos.ChatHistoryDto;
+import com.ukkei.dto.LifeDtos.LifeChatDto;
+import com.ukkei.dto.LifeDtos.MemoryDto;
+import com.ukkei.dto.LifeDtos.RecallDto;
 import com.ukkei.dto.MomentDtos.MomentDto;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -23,7 +27,7 @@ public class LifeService {
     private final LifeChatMessageMapper chatMapper;
 
     /** 聊一句 → AI 回复 + 提取记忆 → 落一条 Moment */
-    public Map<String, Object> chat(Long userId, String message, Long circleId) {
+    public LifeChatDto chat(Long userId, String message, Long circleId) {
         // 取最近 8 条聊天做上下文，AI 才接得上上一句
         List<Map<String, String>> history = recentHistory(userId);
         Map<String, Object> ai;
@@ -34,27 +38,32 @@ public class LifeService {
         }
         saveChat(userId, "user", message.trim());
         saveChat(userId, "assistant", str(ai.get("reply"), ""));
-        Map<String, Object> out = new HashMap<>(ai);
-        Object memObj = ai.get("memory");
-        if (memObj instanceof Map<?, ?> mem && Boolean.TRUE.equals(mem.get("should_save"))) {
-            MomentDto saved = momentService.create(userId, new CreateMomentRequest(
-                    str(mem.get("title"), "今日日常"), message.trim(), str(mem.get("summary"), null),
-                    str(mem.get("mood"), "平静"), str(mem.get("place"), null),
-                    list(mem.get("people")), list(mem.get("tags")), circleId,
-                    circleId == null ? "PRIVATE" : "CIRCLE"));
-            out.put("moment", saved);
+        MemoryDto memory = null;
+        MomentDto saved = null;
+        if (ai.get("memory") instanceof Map<?, ?> mem) {
+            memory = new MemoryDto(Boolean.TRUE.equals(mem.get("should_save")),
+                    str(mem.get("title"), null), str(mem.get("summary"), null),
+                    str(mem.get("mood"), null), str(mem.get("place"), null),
+                    list(mem.get("people")), list(mem.get("tags")));
+            if (memory.should_save()) {
+                saved = momentService.create(userId, new CreateMomentRequest(
+                        str(mem.get("title"), "今日日常"), message.trim(), str(mem.get("summary"), null),
+                        str(mem.get("mood"), "平静"), str(mem.get("place"), null),
+                        list(mem.get("people")), list(mem.get("tags")), circleId,
+                        circleId == null ? "PRIVATE" : "CIRCLE"));
+            }
         }
-        return out;
+        return new LifeChatDto(str(ai.get("reply"), ""), memory,
+                ai.get("mock") instanceof Boolean b ? b : null, saved);
     }
 
     /** 最近聊天记录，前端打开页面时恢复 */
-    public List<Map<String, Object>> history(Long userId) {
+    public List<ChatHistoryDto> history(Long userId) {
         return chatMapper.selectList(new LambdaQueryWrapper<LifeChatMessage>()
                         .eq(LifeChatMessage::getUserId, userId)
                         .orderByDesc(LifeChatMessage::getId).last("LIMIT 50"))
                 .stream().sorted(java.util.Comparator.comparing(LifeChatMessage::getId))
-                .map(m -> Map.<String, Object>of("role", m.getRole(), "content", m.getContent(),
-                        "createdAt", String.valueOf(m.getCreatedAt())))
+                .map(m -> new ChatHistoryDto(m.getRole(), m.getContent(), String.valueOf(m.getCreatedAt())))
                 .toList();
     }
 
@@ -77,7 +86,7 @@ public class LifeService {
     }
 
     /** 问过去：权限和取数在 Java，Python 只负责理解问题找答案 */
-    public Map<String, Object> recall(Long userId, String question) {
+    public RecallDto recall(Long userId, String question) {
         List<Map<String, Object>> memories = momentService.allMine(userId).stream()
                 .map(m -> {
                     Map<String, Object> row = new HashMap<>();
@@ -91,7 +100,12 @@ public class LifeService {
                     return row;
                 }).toList();
         try {
-            return aiClient.lifeRecall(question.trim(), memories);
+            Map<String, Object> r = aiClient.lifeRecall(question.trim(), memories);
+            @SuppressWarnings("unchecked")
+            List<Map<String, Object>> hits = r.get("hits") instanceof List<?> l
+                    ? (List<Map<String, Object>>) l : List.of();
+            return new RecallDto(str(r.get("answer"), ""), hits,
+                    r.get("mock") instanceof Boolean b ? b : null);
         } catch (Exception e) {
             throw BizException.aiUnavailable("AI 暫時不可用，請稍後再試");
         }

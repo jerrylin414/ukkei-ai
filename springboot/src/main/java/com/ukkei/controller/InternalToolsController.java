@@ -19,8 +19,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.time.Instant;
-import java.util.LinkedHashMap;
-import java.util.Map;
+import com.ukkei.dto.CommonDtos.ToolResultDto;
 
 /**
  * Python Agent 后期通过 MCP 调这些工具，壳阶段先 REST 桩。
@@ -52,14 +51,12 @@ public class InternalToolsController {
     }
 
     @PostMapping("/create-reminder")
-    public ApiResponse<Map<String, Object>> createReminder(@Valid @RequestBody CreateReminderToolRequest req) {
+    public ApiResponse<ToolResultDto> createReminder(@Valid @RequestBody CreateReminderToolRequest req) {
         if (familyMapper.selectById(req.familyId()) == null) {
             throw BizException.notFound("家庭不存在");
         }
         if (idempotency.checkAndMark(req.idempotencyKey()) != null) {
-            Map<String, Object> dup = new LinkedHashMap<>();
-            dup.put("duplicated", true);
-            return ApiResponse.ok(dup);
+            return ApiResponse.ok(ToolResultDto.duplicatedResult());
         }
 
         Reminder r = new Reminder();
@@ -71,28 +68,21 @@ public class InternalToolsController {
         r.setStatus(ReminderStatus.PENDING);
         reminderMapper.insert(r);
 
-        Map<String, Object> body = new LinkedHashMap<>();
-        body.put("id", r.getId());
-        body.put("status", r.getStatus().name());
-        return ApiResponse.ok(body);
+        return ApiResponse.ok(new ToolResultDto(r.getId(), r.getStatus().name(), null));
     }
 
     @PostMapping("/notify-child")
-    public ApiResponse<Map<String, Object>> notifyChild(@Valid @RequestBody NotifyChildToolRequest req) {
+    public ApiResponse<ToolResultDto> notifyChild(@Valid @RequestBody NotifyChildToolRequest req) {
         if (familyMapper.selectById(req.familyId()) == null) {
             throw BizException.notFound("家庭不存在");
         }
         if (idempotency.checkAndMark(req.idempotencyKey()) != null) {
-            Map<String, Object> dup = new LinkedHashMap<>();
-            dup.put("duplicated", true);
-            return ApiResponse.ok(dup);
+            return ApiResponse.ok(ToolResultDto.duplicatedResult());
         }
 
         var alert = alertService.create(req.familyId(), AlertType.SYSTEM, req.summary(),
                 req.riskLevel() == null ? "medium" : req.riskLevel(), null);
 
-        Map<String, Object> body = new LinkedHashMap<>();
-        body.put("id", alert.getId());
-        return ApiResponse.ok(body);
+        return ApiResponse.ok(new ToolResultDto(alert.getId(), null, null));
     }
 }

@@ -8,7 +8,8 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import java.util.LinkedHashMap;
+import com.ukkei.dto.CommonDtos.HealthDto;
+
 import java.util.Map;
 
 @Slf4j
@@ -20,7 +21,7 @@ public class HealthController {
     private final AiServiceClient aiClient;
 
     @GetMapping("/health")
-    public ApiResponse<Map<String, Object>> health() {
+    public ApiResponse<HealthDto> health() {
         String aiService = "down";
         try {
             Map<String, Object> h = aiClient.health();
@@ -30,9 +31,6 @@ public class HealthController {
             log.debug("python health check failed: {}", e.getMessage());
         }
 
-        Map<String, Object> data = new LinkedHashMap<>();
-        data.put("status", "up");
-        data.put("aiService", aiService);
-        return ApiResponse.ok(data);
+        return ApiResponse.ok(new HealthDto("up", aiService));
     }
 }

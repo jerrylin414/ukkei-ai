@@ -9,7 +9,7 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
-import java.util.Map;
+import com.ukkei.client.ScamCheckResult;
 
 @RestController
 @RequestMapping("/api/ai")
@@ -19,7 +19,7 @@ public class AiProxyController {
     private final AiService aiService;
 
     @PostMapping("/scam-check")
-    public ApiResponse<Map<String, Object>> scamCheck(
+    public ApiResponse<ScamCheckResult> scamCheck(
             @RequestParam(value = "file", required = false) MultipartFile file,
             @RequestParam(value = "text", required = false) String text,
             @RequestParam(value = "familyId", required = false) Long familyId) {
@@ -27,7 +27,7 @@ public class AiProxyController {
     }
 
     @PostMapping("/letter-explain")
-    public ApiResponse<Map<String, Object>> letterExplain(
+    public ApiResponse<ScamCheckResult> letterExplain(
             @RequestParam(value = "file", required = false) MultipartFile file,
             @RequestParam(value = "familyId", required = false) Long familyId) {
         return ApiResponse.ok(aiService.letterExplain(file, familyId, currentUser()));
