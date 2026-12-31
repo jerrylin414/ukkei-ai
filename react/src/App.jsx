@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Navigate, Route, Routes } from 'react-router-dom'
 import LifeHome from './pages/LifeHome.jsx'
 import ParentHome from './pages/ParentHome.jsx'
@@ -26,9 +26,10 @@ function Toasts() {
 function BackendDown() {
   const [down, setDown] = useState(false)
   const [checking, setChecking] = useState(false)
+  const snoozeUntil = useRef(0) // 用户收起后一分钟内不再弹
   useEffect(() => {
-    const on = () => setDown(true)
-    const off = () => setDown(false) // 回首页先收起遮罩，让用户逛
+    const on = () => { if (Date.now() > snoozeUntil.current) setDown(true) }
+    const off = () => { snoozeUntil.current = Date.now() + 60000; setDown(false) }
     window.addEventListener('ukkei-backend-down', on)
     window.addEventListener('ukkei-dismiss-down', off)
     check() // 页面打开就探活，后端没启动直接晕倒
@@ -46,8 +47,9 @@ function BackendDown() {
     setChecking(true)
     try {
       const r = await fetch('/api/health')
-      setDown(!r.ok)
-    } catch { setDown(true) }
+      if (r.ok) setDown(false)
+      else if (Date.now() > snoozeUntil.current) setDown(true)
+    } catch { if (Date.now() > snoozeUntil.current) setDown(true) }
     setChecking(false)
   }
   if (!down) return null
