@@ -169,7 +169,7 @@ export function EditProfile() {
         githubUrl: form.githubUrl, websiteUrl: form.websiteUrl,
         coverHue: Number(form.coverHue), openToWork: form.openToWork,
       })
-      setMsg('保存成功，可以把主页链接发给面试官了')
+      setMsg('保存好了，去看看你的主页吧')
     } catch (err) { setMsg(err.message) } finally { setSaving(false) }
   }
 
