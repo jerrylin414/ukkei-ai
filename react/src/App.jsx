@@ -29,6 +29,7 @@ function BackendDown() {
   useEffect(() => {
     const on = () => setDown(true)
     window.addEventListener('ukkei-backend-down', on)
+    check() // 页面打开就探活，后端没启动直接晕倒
     return () => window.removeEventListener('ukkei-backend-down', on)
   }, [])
   useEffect(() => {
@@ -40,8 +41,8 @@ function BackendDown() {
     setChecking(true)
     try {
       const r = await fetch('/api/health')
-      if (r.ok) setDown(false)
-    } catch { /* 还没醒 */ }
+      setDown(!r.ok)
+    } catch { setDown(true) }
     setChecking(false)
   }
   if (!down) return null
