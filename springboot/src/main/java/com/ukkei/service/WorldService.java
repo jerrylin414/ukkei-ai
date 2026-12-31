@@ -144,6 +144,7 @@ public class WorldService {
         List<ActivityDto> rows = new java.util.ArrayList<>();
         postMapper.selectList(Wrappers.<WorldPost>lambdaQuery()
                         .eq(WorldPost::getUserId, ownerId).eq(WorldPost::getStatus, "NORMAL")
+                        .eq(!isOwner, WorldPost::getAnonymous, false)
                         .orderByDesc(WorldPost::getCreatedAt).last("LIMIT 50"))
                 .forEach(post -> rows.add(new ActivityDto("POST", post.getId(),
                         post.getContent(), post.getTopic(), post.getCreatedAt(), false)));
