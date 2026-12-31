@@ -82,7 +82,7 @@ export default function Login() {
 
   return (
     <div className="life-shell login-shell">
-      <Link className="login-home" to="/" title="回到首页" aria-label="回到首页">
+      <Link className="login-home" to="/" onClick={() => window.dispatchEvent(new CustomEvent('ukkei-dismiss-down'))} title="回到首页" aria-label="回到首页">
         <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
           <path d="M3 10.5 12 3l9 7.5" /><path d="M5 9.5V21h14V9.5" /><path d="M9.5 21v-6h5v6" />
         </svg>

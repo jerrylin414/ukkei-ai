@@ -28,9 +28,14 @@ function BackendDown() {
   const [checking, setChecking] = useState(false)
   useEffect(() => {
     const on = () => setDown(true)
+    const off = () => setDown(false) // 回首页先收起遮罩，让用户逛
     window.addEventListener('ukkei-backend-down', on)
+    window.addEventListener('ukkei-dismiss-down', off)
     check() // 页面打开就探活，后端没启动直接晕倒
-    return () => window.removeEventListener('ukkei-backend-down', on)
+    return () => {
+      window.removeEventListener('ukkei-backend-down', on)
+      window.removeEventListener('ukkei-dismiss-down', off)
+    }
   }, [])
   useEffect(() => {
     if (!down) return
