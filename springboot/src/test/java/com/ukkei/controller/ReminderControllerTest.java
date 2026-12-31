@@ -37,8 +37,8 @@ class ReminderControllerTest {
         return om.readTree(res).at("/data/token").asText();
     }
 
-    private JsonNode createFamily(String token) throws Exception {
-        String res = mvc.perform(post("/api/families")
+    private JsonNode createCircle(String token) throws Exception {
+        String res = mvc.perform(post("/api/circles")
                         .header("Authorization", "Bearer " + token)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
@@ -52,13 +52,13 @@ class ReminderControllerTest {
     @Test
     void create_list_update_delete_reminder() throws Exception {
         String token = register();
-        JsonNode family = createFamily(token);
-        long familyId = family.get("id").asLong();
-        long memberId = family.at("/members/0/id").asLong();
+        JsonNode circle = createCircle(token);
+        long circleId = circle.get("id").asLong();
+        long memberId = circle.at("/members/0/id").asLong();
 
         String createBody = """
-                {"familyId":%d,"memberId":%d,"title":"食藥","remindAt":"%s","repeatRule":"DAILY"}
-                """.formatted(familyId, memberId, Instant.now().plusSeconds(3600));
+                {"circleId":%d,"memberId":%d,"title":"食藥","remindAt":"%s","repeatRule":"DAILY"}
+                """.formatted(circleId, memberId, Instant.now().plusSeconds(3600));
 
         String created = mvc.perform(post("/api/reminders")
                         .header("Authorization", "Bearer " + token)
@@ -68,7 +68,7 @@ class ReminderControllerTest {
                 .andReturn().getResponse().getContentAsString();
         long reminderId = om.readTree(created).at("/data/id").asLong();
 
-        mvc.perform(get("/api/reminders").param("familyId", String.valueOf(familyId))
+        mvc.perform(get("/api/reminders").param("circleId", String.valueOf(circleId))
                         .header("Authorization", "Bearer " + token))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.data[0].title").value("食藥"));
@@ -88,13 +88,13 @@ class ReminderControllerTest {
     }
 
     @Test
-    void other_user_cannot_read_family() throws Exception {
+    void other_user_cannot_read_circle() throws Exception {
         String owner = register();
-        JsonNode family = createFamily(owner);
-        long familyId = family.get("id").asLong();
+        JsonNode circle = createCircle(owner);
+        long circleId = circle.get("id").asLong();
 
         String stranger = register();
-        mvc.perform(get("/api/reminders").param("familyId", String.valueOf(familyId))
+        mvc.perform(get("/api/reminders").param("circleId", String.valueOf(circleId))
                         .header("Authorization", "Bearer " + stranger))
                 .andExpect(status().isForbidden())
                 .andExpect(jsonPath("$.code").value(40300));
