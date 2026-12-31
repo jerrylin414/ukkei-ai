@@ -101,7 +101,8 @@ function LangSwitch() {
 }
 
 function ThemeToggle() {
-  const [theme, setTheme] = useState(() => localStorage.getItem('ukkei-theme') || 'blue')
+  const [theme, setTheme] = useState(() => localStorage.getItem('ukkei-theme') || 'cream')
+  const [hint, setHint] = useState(() => !localStorage.getItem('ukkei-theme-switched'))
   useEffect(() => {
     document.body.classList.toggle('theme-cream', theme === 'cream')
     const fav = document.getElementById('favicon')
@@ -109,8 +110,14 @@ function ThemeToggle() {
     localStorage.setItem('ukkei-theme', theme)
   }, [theme])
   return (
-    <button className="theme-toggle" onClick={() => setTheme(theme === 'cream' ? 'blue' : 'cream')}
-      title="换肤">{theme === 'cream' ? '🩵 蓝白' : '🍦 奶油'}</button>
+    <>
+      {hint && <div className="theme-hint" aria-hidden="true">试试换个主题<span>↓</span></div>}
+      <button className="theme-toggle" onClick={() => {
+        setTheme(theme === 'cream' ? 'blue' : 'cream')
+        localStorage.setItem('ukkei-theme-switched', '1')
+        setHint(false)
+      }} title="换肤">{theme === 'cream' ? '🩵 蓝白' : '🍦 奶油'}</button>
+    </>
   )
 }
 

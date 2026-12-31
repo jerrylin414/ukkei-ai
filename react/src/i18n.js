@@ -253,6 +253,7 @@ const ROWS = [
   ['评论了', '評論了', 'Commented'],
   ['帖子已经消失啦~', '帖子已經消失啦~', 'This post is gone~'],
   ['主页动态公开（别人能看到我发过和评论过的帖子）', '主頁動態公開（別人能看到我發過和評論過的帖子）', 'Show my activity (others can see my posts and comments)'],
+  ['试试换个主题', '試試換個主題', 'Try a different theme'],
 ]
 const MAP = { 'zh-Hant': {}, en: {} }
 for (const [hans, hant, en] of ROWS) { MAP['zh-Hant'][hans] = hant; MAP.en[hans] = en }
