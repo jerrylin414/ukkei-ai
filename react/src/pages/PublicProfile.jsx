@@ -191,7 +191,6 @@ export function EditProfile() {
     <main className="profile-page">
       <form className="edit-card" onSubmit={save}>
         <h1>编辑我的主页</h1>
-        <p>保存后分享链接：<code>{location.origin}/u/{form.userId}</code></p>
         <label>一句话介绍<input value={form.headline} onChange={(e) => set('headline', e.target.value)} placeholder="Java 后端开发 · 正在把 AI 做进真实产品" /></label>
         <label>关于我<textarea rows={4} value={form.bio} onChange={(e) => set('bio', e.target.value)} /></label>
         <label>城市<input value={form.city} onChange={(e) => set('city', e.target.value)} /></label>
