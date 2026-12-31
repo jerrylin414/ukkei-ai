@@ -65,41 +65,41 @@ CREATE TABLE IF NOT EXISTS moments (
     KEY idx_moment_circle (circle_id, visibility, occurred_at)
 );
 
-CREATE TABLE IF NOT EXISTS families (
+CREATE TABLE IF NOT EXISTS circles (
     id            BIGINT AUTO_INCREMENT PRIMARY KEY,
     name          VARCHAR(100) NOT NULL,
     owner_user_id BIGINT NOT NULL,
     created_at    DATETIME NOT NULL
 );
 
-CREATE TABLE IF NOT EXISTS family_members (
+CREATE TABLE IF NOT EXISTS circle_members (
     id           BIGINT AUTO_INCREMENT PRIMARY KEY,
-    family_id    BIGINT NOT NULL,
+    circle_id    BIGINT NOT NULL,
     user_id      BIGINT,
     display_name VARCHAR(100) NOT NULL,
     relation     VARCHAR(50),
     role         VARCHAR(20) NOT NULL,
     created_at   DATETIME NOT NULL,
-    KEY idx_fm_family (family_id),
+    KEY idx_fm_circle (circle_id),
     KEY idx_fm_user (user_id)
 );
 
 CREATE TABLE IF NOT EXISTS reminders (
     id          BIGINT AUTO_INCREMENT PRIMARY KEY,
-    family_id   BIGINT NOT NULL,
+    circle_id   BIGINT NOT NULL,
     member_id   BIGINT NOT NULL,
     title       VARCHAR(200) NOT NULL,
     remind_at   DATETIME NOT NULL,
     repeat_rule VARCHAR(100),
     status      VARCHAR(20) NOT NULL,
     created_at  DATETIME NOT NULL,
-    KEY idx_rem_family (family_id)
+    KEY idx_rem_circle (circle_id)
 );
 
 
 CREATE TABLE IF NOT EXISTS memberships (
     id         BIGINT AUTO_INCREMENT PRIMARY KEY,
-    family_id  BIGINT NOT NULL UNIQUE,
+    circle_id  BIGINT NOT NULL UNIQUE,
     plan       VARCHAR(20) NOT NULL,
     status     VARCHAR(20) NOT NULL,
     expires_at DATETIME

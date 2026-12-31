@@ -19,18 +19,18 @@ import java.util.Map;
 public class AiService {
 
     private final AiServiceClient aiClient;
-    private final FamilyService familyService;
+    private final CircleService circleService;
     private final ObjectMapper objectMapper;
 
     /** 诈骗检查：转发 Python，游客可用。 */
-    public ScamCheckResult scamCheck(MultipartFile file, String text, Long familyId, AuthUser user) {
+    public ScamCheckResult scamCheck(MultipartFile file, String text, Long circleId, AuthUser user) {
         boolean hasFile = file != null && !file.isEmpty();
         boolean hasText = text != null && !text.isBlank();
         if (!hasFile && !hasText) {
             throw BizException.badRequest("請上傳截圖或者輸入訊息內容");
         }
-        if (familyId != null && user != null) {
-            familyService.assertAccess(familyId, user.id());
+        if (circleId != null && user != null) {
+            circleService.assertAccess(circleId, user.id());
         }
 
         byte[] bytes = null;
@@ -62,7 +62,7 @@ public class AiService {
     }
 
     /** 信件解釋：殼階段先返 501 樁 */
-    public ScamCheckResult letterExplain(MultipartFile file, Long familyId, AuthUser user) {
+    public ScamCheckResult letterExplain(MultipartFile file, Long circleId, AuthUser user) {
         throw new BizException(com.ukkei.common.ErrorCode.NOT_IMPLEMENTED, "信件解释尚未接入");
     }
 }

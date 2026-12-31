@@ -28,8 +28,8 @@ public class ReminderController {
 
     @GetMapping
     public ApiResponse<List<ReminderDto>> list(@AuthenticationPrincipal AuthUser user,
-                                               @RequestParam Long familyId) {
-        return ApiResponse.ok(reminderService.list(user.id(), familyId));
+                                               @RequestParam Long circleId) {
+        return ApiResponse.ok(reminderService.list(user.id(), circleId));
     }
 
     @PatchMapping("/{id}")

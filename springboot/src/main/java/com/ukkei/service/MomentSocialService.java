@@ -27,7 +27,7 @@ public class MomentSocialService {
     private final MomentLikeMapper likeMapper;
     private final MomentCommentMapper commentMapper;
     private final UserMapper userMapper;
-    private final FamilyService familyService;
+    private final CircleService circleService;
     private final NotificationService notificationService;
 
     @Transactional
@@ -100,7 +100,7 @@ public class MomentSocialService {
         if ("PUBLIC".equals(m.getVisibility())) return m;
         if (userId != null && m.getUserId().equals(userId)) return m;
         if ("CIRCLE".equals(m.getVisibility()) && m.getCircleId() != null && userId != null) {
-            familyService.assertAccess(m.getCircleId(), userId);
+            circleService.assertAccess(m.getCircleId(), userId);
             return m;
         }
         throw BizException.forbidden("这条记录不公开");

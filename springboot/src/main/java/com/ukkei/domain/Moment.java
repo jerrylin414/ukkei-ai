@@ -19,7 +19,7 @@ public class Moment {
     @TableId(type = IdType.AUTO)
     private Long id;
     private Long userId;
-    private Long circleId; // 复用 families 表做小圈子
+    private Long circleId; // 复用 circles 表做小圈子
     private String title;
     private String content;
     private String summary;

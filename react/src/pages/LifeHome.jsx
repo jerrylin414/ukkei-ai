@@ -54,7 +54,7 @@ export default function LifeHome() {
   useEffect(() => {
     if (!loggedIn) return
     api.notifications().then((rows) => setNotifUnread((rows || []).filter((n) => !n.readAt).length)).catch(() => {})
-    api.families().then((rows) => setCircles(rows || [])).catch(() => {})
+    api.circles().then((rows) => setCircles(rows || [])).catch(() => {})
   }, [loggedIn, tab])
 
   const filtered = useMemo(() => moments.filter((m) =>
@@ -313,7 +313,7 @@ function Circles({ loggedIn, circles, setCircles, myMoments, reloadMoments }) {
     e.preventDefault()
     if (!name.trim()) return
     try {
-      const c = await api.createFamily({ name: name.trim() })
+      const c = await api.createCircle({ name: name.trim() })
       setCircles((cs) => [c, ...cs]); setName('')
     } catch (e2) { setErr(e2.message) }
   }
@@ -327,7 +327,7 @@ function Circles({ loggedIn, circles, setCircles, myMoments, reloadMoments }) {
     try {
       await api.addMember(active.id, { userId: Number(memberId) })
       setMemberId(''); setErr('')
-      const fresh = await api.families()
+      const fresh = await api.circles()
       setCircles(fresh || [])
       setActive((fresh || []).find((c) => c.id === active.id) || active)
     } catch (e2) { setErr(e2.message) }

@@ -14,15 +14,21 @@ import java.time.Instant;
 @Getter
 @Setter
 @NoArgsConstructor
-@TableName("families")
-public class Family {
+@TableName("circle_members")
+public class CircleMember {
 
     @TableId(type = IdType.AUTO)
     private Long id;
 
-    private String name;
+    private Long circleId;
 
-    private Long ownerUserId;
+    private Long userId;
+
+    private String displayName;
+
+    private String relation;
+
+    private String role = "MEMBER"; // OWNER / MEMBER
 
     @TableField(fill = FieldFill.INSERT)
     private Instant createdAt;

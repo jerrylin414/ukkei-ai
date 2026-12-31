@@ -20,14 +20,14 @@ import java.util.List;
 public class MomentService {
 
     private final MomentMapper momentMapper;
-    private final FamilyService familyService;
+    private final CircleService circleService;
     private final MomentSocialService socialService;
     private final ObjectMapper objectMapper;
 
     @Transactional
     public MomentDto create(Long userId, CreateMomentRequest req) {
         if (req.circleId() != null) {
-            familyService.assertAccess(req.circleId(), userId);
+            circleService.assertAccess(req.circleId(), userId);
         }
         Moment m = new Moment();
         m.setUserId(userId);
@@ -60,7 +60,7 @@ public class MomentService {
 
     @Transactional(readOnly = true)
     public List<MomentDto> circle(Long userId, Long circleId) {
-        familyService.assertAccess(circleId, userId);
+        circleService.assertAccess(circleId, userId);
         return momentMapper.selectList(Wrappers.<Moment>lambdaQuery()
                         .eq(Moment::getCircleId, circleId).eq(Moment::getVisibility, "CIRCLE")
                         .orderByDesc(Moment::getOccurredAt).last("LIMIT 100"))
@@ -84,7 +84,7 @@ public class MomentService {
         if (!m.getUserId().equals(userId)) throw BizException.forbidden("只能改自己的记录");
         if ("CIRCLE".equals(visibility)) {
             if (circleId == null) throw BizException.badRequest("分享到圈子要选圈子");
-            familyService.assertAccess(circleId, userId);
+            circleService.assertAccess(circleId, userId);
             m.setCircleId(circleId);
             m.setVisibility("CIRCLE");
         } else if ("PUBLIC".equals(visibility)) {

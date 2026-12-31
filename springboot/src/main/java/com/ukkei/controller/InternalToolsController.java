@@ -4,7 +4,7 @@ import com.ukkei.common.ApiResponse;
 import com.ukkei.common.BizException;
 import com.ukkei.domain.Reminder;
 import com.ukkei.domain.ReminderStatus;
-import com.ukkei.mapper.FamilyMapper;
+import com.ukkei.mapper.CircleMapper;
 import com.ukkei.mapper.ReminderMapper;
 import com.ukkei.service.IdempotencyStore;
 import jakarta.validation.Valid;
@@ -28,11 +28,11 @@ import com.ukkei.dto.CommonDtos.ToolResultDto;
 public class InternalToolsController {
 
     private final ReminderMapper reminderMapper;
-    private final FamilyMapper familyMapper;
+    private final CircleMapper circleMapper;
     private final IdempotencyStore idempotency;
 
     public record CreateReminderToolRequest(
-            @NotNull Long familyId,
+            @NotNull Long circleId,
             @NotNull Long memberId,
             @NotBlank String title,
             @NotNull Instant remindAt,
@@ -43,7 +43,7 @@ public class InternalToolsController {
 
     @PostMapping("/create-reminder")
     public ApiResponse<ToolResultDto> createReminder(@Valid @RequestBody CreateReminderToolRequest req) {
-        if (familyMapper.selectById(req.familyId()) == null) {
+        if (circleMapper.selectById(req.circleId()) == null) {
             throw BizException.notFound("家庭不存在");
         }
         if (idempotency.checkAndMark(req.idempotencyKey()) != null) {
@@ -51,7 +51,7 @@ public class InternalToolsController {
         }
 
         Reminder r = new Reminder();
-        r.setFamilyId(req.familyId());
+        r.setCircleId(req.circleId());
         r.setMemberId(req.memberId());
         r.setTitle(req.title());
         r.setRemindAt(req.remindAt());

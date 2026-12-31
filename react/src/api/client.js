@@ -53,11 +53,11 @@ export const api = {
   loginWithCode: (d) => http.post('/auth/email/login', d),
   me: () => http.get('/auth/me'),
 
-  families: () => http.get('/families/mine'),
-  createFamily: (d) => http.post('/families', d),
-  addMember: (id, d) => http.post(`/families/${id}/members`, d),
+  circles: () => http.get('/circles/mine'),
+  createCircle: (d) => http.post('/circles', d),
+  addMember: (id, d) => http.post(`/circles/${id}/members`, d),
 
-  reminders: (familyId) => http.get('/reminders', { params: { familyId } }),
+  reminders: (circleId) => http.get('/reminders', { params: { circleId } }),
   createReminder: (d) => http.post('/reminders', d),
   updateReminder: (id, status) => http.patch(`/reminders/${id}`, { status }),
   deleteReminder: (id) => http.delete(`/reminders/${id}`),

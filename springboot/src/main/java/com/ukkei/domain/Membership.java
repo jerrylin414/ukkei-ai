@@ -18,7 +18,7 @@ public class Membership {
     @TableId(type = IdType.AUTO)
     private Long id;
 
-    private Long familyId;
+    private Long circleId;
 
     private Plan plan = Plan.FREE;
 

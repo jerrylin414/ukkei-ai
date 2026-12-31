@@ -2,12 +2,12 @@ package com.ukkei.service;
 
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.ukkei.common.BizException;
-import com.ukkei.domain.FamilyMember;
+import com.ukkei.domain.CircleMember;
 import com.ukkei.domain.Reminder;
 import com.ukkei.domain.ReminderStatus;
 import com.ukkei.dto.ReminderDtos.CreateReminderRequest;
 import com.ukkei.dto.ReminderDtos.ReminderDto;
-import com.ukkei.mapper.FamilyMemberMapper;
+import com.ukkei.mapper.CircleMemberMapper;
 import com.ukkei.mapper.ReminderMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -20,22 +20,22 @@ import java.util.List;
 public class ReminderService {
 
     private final ReminderMapper reminderMapper;
-    private final FamilyMemberMapper memberMapper;
-    private final FamilyService familyService;
+    private final CircleMemberMapper memberMapper;
+    private final CircleService circleService;
 
     @Transactional
     public ReminderDto create(Long userId, CreateReminderRequest req) {
-        familyService.assertAccess(req.familyId(), userId);
+        circleService.assertAccess(req.circleId(), userId);
 
-        FamilyMember m = memberMapper.selectOne(Wrappers.<FamilyMember>lambdaQuery()
-                .eq(FamilyMember::getId, req.memberId())
-                .eq(FamilyMember::getFamilyId, req.familyId()));
+        CircleMember m = memberMapper.selectOne(Wrappers.<CircleMember>lambdaQuery()
+                .eq(CircleMember::getId, req.memberId())
+                .eq(CircleMember::getCircleId, req.circleId()));
         if (m == null) {
             throw BizException.badRequest("成员不属于该家庭");
         }
 
         Reminder r = new Reminder();
-        r.setFamilyId(req.familyId());
+        r.setCircleId(req.circleId());
         r.setMemberId(req.memberId());
         r.setTitle(req.title().trim());
         r.setRemindAt(req.remindAt());
@@ -46,10 +46,10 @@ public class ReminderService {
     }
 
     @Transactional(readOnly = true)
-    public List<ReminderDto> list(Long userId, Long familyId) {
-        familyService.assertAccess(familyId, userId);
+    public List<ReminderDto> list(Long userId, Long circleId) {
+        circleService.assertAccess(circleId, userId);
         return reminderMapper.selectList(Wrappers.<Reminder>lambdaQuery()
-                        .eq(Reminder::getFamilyId, familyId).orderByAsc(Reminder::getRemindAt))
+                        .eq(Reminder::getCircleId, circleId).orderByAsc(Reminder::getRemindAt))
                 .stream().map(this::toDto).toList();
     }
 
@@ -71,12 +71,12 @@ public class ReminderService {
         if (r == null) {
             throw BizException.notFound("提醒不存在");
         }
-        familyService.assertAccess(r.getFamilyId(), userId);
+        circleService.assertAccess(r.getCircleId(), userId);
         return r;
     }
 
     private ReminderDto toDto(Reminder r) {
-        return new ReminderDto(r.getId(), r.getFamilyId(), r.getMemberId(), r.getTitle(),
+        return new ReminderDto(r.getId(), r.getCircleId(), r.getMemberId(), r.getTitle(),
                 r.getRemindAt(), r.getRepeatRule(), r.getStatus(), r.getCreatedAt());
     }
 }

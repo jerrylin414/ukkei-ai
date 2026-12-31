@@ -22,15 +22,15 @@ public class AiProxyController {
     public ApiResponse<ScamCheckResult> scamCheck(
             @RequestParam(value = "file", required = false) MultipartFile file,
             @RequestParam(value = "text", required = false) String text,
-            @RequestParam(value = "familyId", required = false) Long familyId) {
-        return ApiResponse.ok(aiService.scamCheck(file, text, familyId, currentUser()));
+            @RequestParam(value = "circleId", required = false) Long circleId) {
+        return ApiResponse.ok(aiService.scamCheck(file, text, circleId, currentUser()));
     }
 
     @PostMapping("/letter-explain")
     public ApiResponse<ScamCheckResult> letterExplain(
             @RequestParam(value = "file", required = false) MultipartFile file,
-            @RequestParam(value = "familyId", required = false) Long familyId) {
-        return ApiResponse.ok(aiService.letterExplain(file, familyId, currentUser()));
+            @RequestParam(value = "circleId", required = false) Long circleId) {
+        return ApiResponse.ok(aiService.letterExplain(file, circleId, currentUser()));
     }
 
     /** 老人页游客模式：拿不到就当匿名 */

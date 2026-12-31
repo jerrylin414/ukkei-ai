@@ -20,7 +20,7 @@ public class Reminder {
     @TableId(type = IdType.AUTO)
     private Long id;
 
-    private Long familyId;
+    private Long circleId;
 
     private Long memberId;
 

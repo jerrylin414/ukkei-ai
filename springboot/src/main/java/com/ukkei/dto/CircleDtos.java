@@ -5,12 +5,12 @@ import jakarta.validation.constraints.Size;
 
 import java.util.List;
 
-public final class FamilyDtos {
+public final class CircleDtos {
 
-    private FamilyDtos() {
+    private CircleDtos() {
     }
 
-    public record CreateFamilyRequest(@NotBlank @Size(max = 100) String name) {
+    public record CreateCircleRequest(@NotBlank @Size(max = 100) String name) {
     }
 
     public record CreateMemberRequest(
@@ -23,6 +23,6 @@ public final class FamilyDtos {
     public record MemberDto(Long id, Long userId, String displayName, String relation, String role) {
     }
 
-    public record FamilyDto(Long id, String name, List<MemberDto> members) {
+    public record CircleDto(Long id, String name, List<MemberDto> members) {
     }
 }
