@@ -562,3 +562,5 @@ body.theme-cream .backend-down-card{border-color:#ffd6e7;box-shadow:0 32px 80px 
 .login-home{position:fixed;top:20px;left:20px;z-index:110;width:46px;height:46px;border-radius:16px;display:grid;place-items:center;background:rgba(255,255,255,.85);border:1px solid #e0effe;color:#0284c7;box-shadow:0 10px 28px rgba(12,142,235,.16);transition:.25s}
 .login-home:hover{transform:translateY(-2px) scale(1.05);color:#0369a1}
 body.theme-cream .login-home{border-color:#ffd6e7;color:#e14b7a;box-shadow:0 10px 28px rgba(225,75,122,.18)}
+.nav-actions{display:flex;align-items:center;gap:10px}
+.nav-actions .nav-cta{display:inline-flex;align-items:center;line-height:1}

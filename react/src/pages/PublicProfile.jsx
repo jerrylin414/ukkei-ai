@@ -183,7 +183,7 @@ export function EditProfile() {
       <div className="aurora a1" /><div className="aurora a2" />
       <header className="life-nav">
         <a className="brand" href="/"><span className="brand-mark">日</span><span>Ukkei 日常<small>把日子，聊成回忆</small></span></a>
-        <span>
+        <span className="nav-actions">
           <Link className="nav-cta" to={`/u/${form.userId}`}>预览公开主页</Link>
           <button className="nav-cta logout-btn" onClick={logout}>退出登录</button>
         </span>
