@@ -10,7 +10,7 @@ import org.springframework.stereotype.Component;
 
 /**
  * 发验证码邮件。没配邮箱密码时只打日志，方便本地开发。
- * 密码走环境变量 MAIL_PASSWORD（Gmail 应用专用密码），不要写进代码。
+ * 密码走环境变量 UKKEI_MAIL_PWD（Gmail 应用专用密码），不要写进代码。
  */
 @Slf4j
 @Component
