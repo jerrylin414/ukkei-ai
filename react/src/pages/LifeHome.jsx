@@ -12,10 +12,24 @@ function localReply(text) {
   return '记下来了。聊着聊着，生活就被留住了。'
 }
 
+// 按北京时间打招呼，不管用户设备在哪个时区
+function greeting() {
+  const hour = Number(new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Asia/Shanghai', hour: 'numeric', hour12: false,
+  }).format(new Date()))
+  const tail = '今天有什么想聊的，或者想让我帮你记住的？'
+  if (hour < 5) return `夜深了。${tail}`
+  if (hour < 9) return `早上好。${tail}`
+  if (hour < 12) return `上午好。${tail}`
+  if (hour < 14) return `中午好。${tail}`
+  if (hour < 18) return `下午好。${tail}`
+  return `晚上好。${tail}`
+}
+
 export default function LifeHome() {
   const [moments, setMoments] = useState([])
   const [messages, setMessages] = useState([
-    { role: 'ai', text: '晚上好。今天有什么想聊的，或者想让我帮你记住的？' },
+    { role: 'ai', text: greeting() },
   ])
   const [input, setInput] = useState('')
   const [sending, setSending] = useState(false)

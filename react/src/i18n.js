@@ -239,6 +239,14 @@ const ROWS = [
   ['登录后参与评论。', '登入後參與評論。', 'Log in to join the conversation.'],
   ['举报帖子', '舉報帖子', 'Report post'],
   ['拉黑作者', '封鎖作者', 'Block author'],
+
+  ['夜深了。', '夜深了。', 'It is late. '],
+  ['早上好。', '早上好。', 'Good morning. '],
+  ['上午好。', '上午好。', 'Good morning. '],
+  ['中午好。', '中午好。', 'Good day. '],
+  ['下午好。', '下午好。', 'Good afternoon. '],
+  ['晚上好。', '晚上好。', 'Good evening. '],
+  ['今天有什么想聊的，或者想让我帮你记住的？', '今天有甚麼想聊的，或者想讓我幫你記住的？', 'Want to chat, or is there something you would like me to remember?'],
 ]
 const MAP = { 'zh-Hant': {}, en: {} }
 for (const [hans, hant, en] of ROWS) { MAP['zh-Hant'][hans] = hant; MAP.en[hans] = en }
