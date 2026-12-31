@@ -3,7 +3,11 @@ package com.ukkei.service;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.mail.SimpleMailMessage;
+import jakarta.mail.internet.MimeMessage;
+import org.springframework.core.io.ClassPathResource;
+import org.springframework.mail.javamail.MimeMessageHelper;
+
+import java.nio.charset.StandardCharsets;
 import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Component;
@@ -37,17 +41,25 @@ public class CodeMailer {
             log.info("[dev] 验证码 {} -> {}", code, email);
             return;
         }
-        SimpleMailMessage mail = new SimpleMailMessage();
-        mail.setFrom(username);
-        mail.setTo(email);
-        mail.setSubject("Ukkei 日常登录验证码");
-        mail.setText("你的验证码是 " + code + "，5 分钟内有效。\n如果不是你本人操作，请忽略这封邮件。");
         try {
-            mailSender.getObject().send(mail);
+            MimeMessage message = mailSender.getObject().createMimeMessage();
+            MimeMessageHelper helper = new MimeMessageHelper(message, true, "UTF-8");
+            helper.setFrom(username, "Ukkei Daily");
+            helper.setTo(email);
+            helper.setSubject("你的 Ukkei 验证码是 " + code);
+            // 纯文本兜底 + HTML 模板（零依赖，占位符替换）
+            helper.setText("你的验证码是 " + code + "，5 分钟内有效。\n如果不是你本人操作，请忽略这封邮件。", loadTemplate(code));
+            mailSender.getObject().send(message);
         } catch (Exception e) {
             log.error("验证码邮件发送失败 -> {}: {}", email, e.getMessage());
             return;
         }
         log.info("验证码邮件已发送 -> {}", email);
+    }
+
+    private String loadTemplate(String code) throws Exception {
+        String html = new ClassPathResource("templates/email-code.html")
+                .getContentAsString(StandardCharsets.UTF_8);
+        return html.replace("{{code}}", code);
     }
 }
