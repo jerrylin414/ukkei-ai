@@ -22,14 +22,13 @@ public class FamilyMember {
 
     private Long familyId;
 
-    /** 父母绑定账号前为 null */
     private Long userId;
 
     private String displayName;
 
     private String relation;
 
-    private Role role = Role.PARENT;
+    private String role = "MEMBER"; // OWNER / MEMBER
 
     @TableField(fill = FieldFill.INSERT)
     private Instant createdAt;

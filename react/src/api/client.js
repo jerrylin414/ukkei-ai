@@ -62,8 +62,6 @@ export const api = {
   updateReminder: (id, status) => http.patch(`/reminders/${id}`, { status }),
   deleteReminder: (id) => http.delete(`/reminders/${id}`),
 
-  alerts: (familyId) => http.get('/alerts', { params: { familyId } }),
-  readAlert: (id) => http.patch(`/alerts/${id}/read`),
 
   scamCheck: (form) =>
     http.post('/ai/scam-check', form, { headers: { 'Content-Type': 'multipart/form-data' } }),

@@ -2,12 +2,10 @@ package com.ukkei.controller;
 
 import com.ukkei.common.ApiResponse;
 import com.ukkei.common.BizException;
-import com.ukkei.domain.AlertType;
 import com.ukkei.domain.Reminder;
 import com.ukkei.domain.ReminderStatus;
 import com.ukkei.mapper.FamilyMapper;
 import com.ukkei.mapper.ReminderMapper;
-import com.ukkei.service.AlertService;
 import com.ukkei.service.IdempotencyStore;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
@@ -31,7 +29,6 @@ public class InternalToolsController {
 
     private final ReminderMapper reminderMapper;
     private final FamilyMapper familyMapper;
-    private final AlertService alertService;
     private final IdempotencyStore idempotency;
 
     public record CreateReminderToolRequest(
@@ -43,12 +40,6 @@ public class InternalToolsController {
             String idempotencyKey) {
     }
 
-    public record NotifyChildToolRequest(
-            @NotNull Long familyId,
-            @NotBlank String summary,
-            String riskLevel,
-            String idempotencyKey) {
-    }
 
     @PostMapping("/create-reminder")
     public ApiResponse<ToolResultDto> createReminder(@Valid @RequestBody CreateReminderToolRequest req) {
@@ -71,18 +62,4 @@ public class InternalToolsController {
         return ApiResponse.ok(new ToolResultDto(r.getId(), r.getStatus().name(), null));
     }
 
-    @PostMapping("/notify-child")
-    public ApiResponse<ToolResultDto> notifyChild(@Valid @RequestBody NotifyChildToolRequest req) {
-        if (familyMapper.selectById(req.familyId()) == null) {
-            throw BizException.notFound("家庭不存在");
-        }
-        if (idempotency.checkAndMark(req.idempotencyKey()) != null) {
-            return ApiResponse.ok(ToolResultDto.duplicatedResult());
-        }
-
-        var alert = alertService.create(req.familyId(), AlertType.SYSTEM, req.summary(),
-                req.riskLevel() == null ? "medium" : req.riskLevel(), null);
-
-        return ApiResponse.ok(new ToolResultDto(alert.getId(), null, null));
-    }
 }

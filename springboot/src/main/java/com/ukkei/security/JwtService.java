@@ -1,6 +1,5 @@
 package com.ukkei.security;
 
-import com.ukkei.domain.Role;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.security.Keys;
@@ -29,12 +28,11 @@ public class JwtService {
         this.ttl = Duration.ofMinutes(ttlMinutes);
     }
 
-    public String issue(Long userId, String email, Role role) {
+    public String issue(Long userId, String email) {
         Instant now = Instant.now();
         return Jwts.builder()
                 .subject(String.valueOf(userId))
                 .claim("email", email)
-                .claim("role", role.name())
                 .issuedAt(Date.from(now))
                 .expiration(Date.from(now.plus(ttl)))
                 .signWith(key)
@@ -46,8 +44,7 @@ public class JwtService {
                 .parseSignedClaims(token).getPayload();
         return new AuthUser(
                 Long.valueOf(claims.getSubject()),
-                claims.get("email", String.class),
-                Role.valueOf(claims.get("role", String.class))
+                claims.get("email", String.class)
         );
     }
 }

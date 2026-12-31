@@ -7,7 +7,6 @@ CREATE TABLE IF NOT EXISTS users (
     username      VARCHAR(50) UNIQUE,
     password_hash VARCHAR(100),
     display_name  VARCHAR(100) NOT NULL,
-    role          VARCHAR(20)  NOT NULL,
     created_at    DATETIME NOT NULL
 );
 
@@ -97,17 +96,6 @@ CREATE TABLE IF NOT EXISTS reminders (
     KEY idx_rem_family (family_id)
 );
 
-CREATE TABLE IF NOT EXISTS alerts (
-    id           BIGINT AUTO_INCREMENT PRIMARY KEY,
-    family_id    BIGINT NOT NULL,
-    type         VARCHAR(20) NOT NULL,
-    summary      VARCHAR(500) NOT NULL,
-    risk_level   VARCHAR(20),
-    payload_json TEXT,
-    read_at      DATETIME,
-    created_at   DATETIME NOT NULL,
-    KEY idx_alert_family (family_id)
-);
 
 CREATE TABLE IF NOT EXISTS memberships (
     id         BIGINT AUTO_INCREMENT PRIMARY KEY,

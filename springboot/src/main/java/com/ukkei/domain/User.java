@@ -30,7 +30,6 @@ public class User {
 
     private String displayName;
 
-    private Role role = Role.CHILD;
 
     @TableField(fill = FieldFill.INSERT)
     private Instant createdAt;

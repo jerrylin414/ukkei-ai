@@ -3,7 +3,6 @@ package com.ukkei.service;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.ukkei.common.BizException;
 import com.ukkei.domain.EmailCode;
-import com.ukkei.domain.Role;
 import com.ukkei.domain.User;
 import com.ukkei.dto.AuthDtos.AuthResponse;
 import com.ukkei.dto.AuthDtos.UserDto;
@@ -70,9 +69,9 @@ public class EmailCodeService {
         if (user == null) {
             user = createUser(email);
         }
-        String token = jwtService.issue(user.getId(), user.getEmail(), user.getRole());
+        String token = jwtService.issue(user.getId(), user.getEmail());
         return new AuthResponse(token,
-                new UserDto(user.getId(), user.getEmail(), user.getDisplayName(), user.getRole()));
+                new UserDto(user.getId(), user.getEmail(), user.getDisplayName()));
     }
 
     private void checkRateLimit(String email) {
@@ -117,7 +116,6 @@ public class EmailCodeService {
         User user = new User();
         user.setEmail(email);
         user.setDisplayName(email.substring(0, email.indexOf('@')));
-        user.setRole(Role.CHILD);
         userMapper.insert(user);
         // 拿到 id 后再补 username，保证唯一
         user.setUsername("u" + user.getId());

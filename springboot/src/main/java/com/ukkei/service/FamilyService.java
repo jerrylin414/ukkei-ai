@@ -6,7 +6,6 @@ import com.ukkei.domain.Family;
 import com.ukkei.domain.FamilyMember;
 import com.ukkei.domain.Membership;
 import com.ukkei.domain.Plan;
-import com.ukkei.domain.Role;
 import com.ukkei.dto.FamilyDtos.CreateFamilyRequest;
 import com.ukkei.dto.FamilyDtos.CreateMemberRequest;
 import com.ukkei.dto.FamilyDtos.FamilyDto;
@@ -50,7 +49,7 @@ public class FamilyService {
         owner.setUserId(userId);
         owner.setDisplayName(req.name().trim());
         owner.setRelation("本人");
-        owner.setRole(Role.CHILD);
+        owner.setRole("OWNER");
         memberMapper.insert(owner);
 
         return new FamilyDto(f.getId(), f.getName(), List.of(toDto(owner)));
@@ -101,7 +100,7 @@ public class FamilyService {
         }
         m.setDisplayName(name.trim());
         m.setRelation(req.relation());
-        m.setRole(req.role() == null ? Role.PARENT : req.role());
+        m.setRole(req.role() == null ? "MEMBER" : req.role());
         memberMapper.insert(m);
         return toDto(m);
     }

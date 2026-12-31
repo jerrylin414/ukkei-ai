@@ -2,7 +2,6 @@ package com.ukkei.service;
 
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.ukkei.common.BizException;
-import com.ukkei.domain.Role;
 import com.ukkei.domain.User;
 import com.ukkei.dto.AuthDtos.AuthResponse;
 import com.ukkei.dto.AuthDtos.LoginRequest;
@@ -37,10 +36,9 @@ public class AuthService {
         u.setEmail(email);
         u.setPasswordHash(encoder.encode(req.password()));
         u.setDisplayName(req.displayName().trim());
-        u.setRole(Role.CHILD);
         userMapper.insert(u);
 
-        return new AuthResponse(jwtService.issue(u.getId(), u.getEmail(), u.getRole()), toDto(u));
+        return new AuthResponse(jwtService.issue(u.getId(), u.getEmail()), toDto(u));
     }
 
     @Transactional(readOnly = true)
@@ -50,7 +48,7 @@ public class AuthService {
         if (u == null || !encoder.matches(req.password(), u.getPasswordHash())) {
             throw BizException.unauthorized("郵箱或密碼不正確");
         }
-        return new AuthResponse(jwtService.issue(u.getId(), u.getEmail(), u.getRole()), toDto(u));
+        return new AuthResponse(jwtService.issue(u.getId(), u.getEmail()), toDto(u));
     }
 
     @Transactional(readOnly = true)
@@ -63,6 +61,6 @@ public class AuthService {
     }
 
     private UserDto toDto(User u) {
-        return new UserDto(u.getId(), u.getEmail(), u.getDisplayName(), u.getRole());
+        return new UserDto(u.getId(), u.getEmail(), u.getDisplayName());
     }
 }

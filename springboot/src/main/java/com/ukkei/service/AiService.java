@@ -3,10 +3,7 @@ package com.ukkei.service;
 import com.ukkei.client.AiServiceClient;
 import com.ukkei.client.ScamCheckResult;
 import com.ukkei.common.BizException;
-import com.ukkei.domain.AlertType;
-import com.ukkei.dto.AlertDtos.AlertDto;
 import com.ukkei.security.AuthUser;
-import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -22,14 +19,10 @@ import java.util.Map;
 public class AiService {
 
     private final AiServiceClient aiClient;
-    private final AlertService alertService;
     private final FamilyService familyService;
     private final ObjectMapper objectMapper;
 
-    /**
-     * 老人页上传截图或贴文字 → 转发 Python。
-     * 游客可用；登录且带 familyId 时，高风险自动落一条 alert。
-     */
+    /** 诈骗检查：转发 Python，游客可用。 */
     public ScamCheckResult scamCheck(MultipartFile file, String text, Long familyId, AuthUser user) {
         boolean hasFile = file != null && !file.isEmpty();
         boolean hasText = text != null && !text.isBlank();
@@ -65,20 +58,6 @@ public class AiService {
             throw BizException.aiUnavailable("AI 服務無回應");
         }
 
-        boolean high = "high".equalsIgnoreCase(String.valueOf(result.get("risk_level")));
-        boolean alertChild = Boolean.TRUE.equals(result.get("should_alert_child"));
-        // 老人页不登錄也要能通知子女，殼階段信任前端傳的 familyId；正式版換設備/成員令牌
-        if (high && alertChild && familyId != null) {
-            try {
-                alertService.create(familyId, AlertType.SCAM,
-                        String.valueOf(result.getOrDefault("summary", "可疑訊息")),
-                        "high", objectMapper.writeValueAsString(result));
-            } catch (JsonProcessingException e) {
-                log.warn("payload 序列化失敗，丢棄 payload: {}", e.getMessage());
-                alertService.create(familyId, AlertType.SCAM,
-                        String.valueOf(result.getOrDefault("summary", "可疑訊息")), "high", null);
-            }
-        }
         return objectMapper.convertValue(result, ScamCheckResult.class);
     }
 

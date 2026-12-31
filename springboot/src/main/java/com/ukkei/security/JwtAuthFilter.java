@@ -30,7 +30,7 @@ public class JwtAuthFilter extends OncePerRequestFilter {
             try {
                 AuthUser user = jwtService.parse(header.substring(7));
                 var auth = new UsernamePasswordAuthenticationToken(
-                        user, null, List.of(new SimpleGrantedAuthority("ROLE_" + user.role().name())));
+                        user, null, List.of(new SimpleGrantedAuthority("ROLE_USER")));
                 SecurityContextHolder.getContext().setAuthentication(auth);
             } catch (Exception e) {
                 // token 无效就当匿名，让入口处返回 401
