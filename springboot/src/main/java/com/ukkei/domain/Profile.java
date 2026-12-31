@@ -16,5 +16,6 @@ public class Profile {
     private String websiteUrl;
     private Integer coverHue = 18;
     private Boolean openToWork = false;
+    private Boolean showActivity = true; // 主页动态对别人公开
     private Instant updatedAt;
 }

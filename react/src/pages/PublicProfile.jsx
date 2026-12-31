@@ -24,11 +24,13 @@ export default function PublicProfile() {
   const [error, setError] = useState('')
   const [copied, setCopied] = useState(false)
   const [publicRows, setPublicRows] = useState([])
+  const [activity, setActivity] = useState(null)
 
   useEffect(() => {
     if (id === 'demo') { setP(DEMO_PROFILE); return }
     api.profile(id).then(setP).catch(() => { toast('主页暂时打不开，请稍后再试', 'error'); nav('/') })
     api.publicMoments(id).then((r) => setPublicRows(r || [])).catch(() => {})
+    api.activity(id).then((r) => setActivity(r || [])).catch(() => setActivity([]))
   }, [id])
 
   if (!p) return <main className="profile-page"><p className="empty">加载中…</p></main>
@@ -91,6 +93,24 @@ export default function PublicProfile() {
               ))}
             </div>
 
+            {activity !== null && activity.length > 0 && (
+              <>
+                <h3 className="section-title">世界动态</h3>
+                <div className="activity-list">
+                  {activity.map((a, i) => (
+                    <button key={i} className="activity-row" onClick={() => {
+                      if (a.postGone) { toast('帖子已经消失啦~', 'error'); return }
+                      nav(`/?tab=world&post=${a.postId}`)
+                    }}>
+                      <span className="activity-kind">{a.kind === 'POST' ? '发了帖子' : '评论了'}</span>
+                      <span className="activity-text">{a.content}</span>
+                      <small>{a.createdAt ? new Date(a.createdAt).toLocaleDateString('zh-HK', { month: 'numeric', day: 'numeric' }) : ''}</small>
+                    </button>
+                  ))}
+                </div>
+              </>
+            )}
+
             <h3 className="section-title">公开时间线</h3>
             {publicRows.length ? (
               <div className="moment-list">
@@ -145,7 +165,7 @@ export function EditProfile() {
       skills: list(p.skillsJson).join(', '), interests: list(p.interestsJson).join(', '),
       projects: list(p.projectsJson).map((pr) => ({ ...pr, tech: (pr.tech || []).join(', ') })),
       githubUrl: p.githubUrl || '', websiteUrl: p.websiteUrl || '',
-      coverHue: p.coverHue ?? 18, openToWork: Boolean(p.openToWork), userId: p.userId,
+      coverHue: p.coverHue ?? 18, openToWork: Boolean(p.openToWork), showActivity: p.showActivity !== false, userId: p.userId,
     })).catch((e) => setMsg(e.message))
   }, [])
   if (!form) return <main className="profile-page"><p className="empty">{msg || '加载中…'}</p></main>
@@ -167,7 +187,7 @@ export function EditProfile() {
           tech: String(pr.tech || '').split(',').map((s) => s.trim()).filter(Boolean),
         })),
         githubUrl: form.githubUrl, websiteUrl: form.websiteUrl,
-        coverHue: Number(form.coverHue), openToWork: form.openToWork,
+        coverHue: Number(form.coverHue), openToWork: form.openToWork, showActivity: form.showActivity,
       })
       setMsg('保存好了，去看看你的主页吧')
     } catch (err) { setMsg(err.message) } finally { setSaving(false) }
@@ -232,6 +252,7 @@ export function EditProfile() {
           <span className="hue-preview" style={{ background: `linear-gradient(115deg,hsl(${form.coverHue} 88% 72%),hsl(${(Number(form.coverHue) + 70) % 360} 84% 58%))` }} />
         </label>
         <label className="switch"><input type="checkbox" checked={form.openToWork} onChange={(e) => set('openToWork', e.target.checked)} /><span className="track" /> 显示 Open to work</label>
+        <label className="switch"><input type="checkbox" checked={form.showActivity} onChange={(e) => set('showActivity', e.target.checked)} /><span className="track" /> 主页动态公开（别人能看到我发过和评论过的帖子）</label>
         {msg && <p className="notice">{msg}</p>}
         <button className="btn" type="submit" disabled={saving}>{saving ? '保存中…' : '保存主页'}</button>
         <Link className="link" to={`/u/${form.userId}`}>预览公开主页</Link>

@@ -17,6 +17,7 @@ import com.ukkei.dto.WorldDtos.TopicDto;
 import com.ukkei.dto.WorldDtos.WorldCommentDto;
 import com.ukkei.dto.WorldDtos.WorldPageDto;
 import com.ukkei.dto.WorldDtos.WorldPostDto;
+import com.ukkei.dto.ProfileDtos.ActivityDto;
 import com.ukkei.mapper.BlockMapper;
 import com.ukkei.mapper.FollowMapper;
 import com.ukkei.mapper.ProfileMapper;
@@ -129,6 +130,34 @@ public class WorldService {
         post.setStatus("NORMAL");
         postMapper.insert(post);
         return dto(userId, post, Set.of());
+    }
+
+    /** 主页动态：发过的帖 + 评论过的帖。隐私关了只有本人能看 */
+    @Transactional(readOnly = true)
+    public List<ActivityDto> activity(Long viewerId, Long ownerId) {
+        Profile profile = profileMapper.selectOne(Wrappers.<Profile>lambdaQuery()
+                .eq(Profile::getUserId, ownerId));
+        boolean isOwner = ownerId.equals(viewerId);
+        boolean show = profile == null || profile.getShowActivity() == null || profile.getShowActivity();
+        if (!isOwner && !show) return List.of();
+
+        List<ActivityDto> rows = new java.util.ArrayList<>();
+        postMapper.selectList(Wrappers.<WorldPost>lambdaQuery()
+                        .eq(WorldPost::getUserId, ownerId).eq(WorldPost::getStatus, "NORMAL")
+                        .orderByDesc(WorldPost::getCreatedAt).last("LIMIT 50"))
+                .forEach(post -> rows.add(new ActivityDto("POST", post.getId(),
+                        post.getContent(), post.getTopic(), post.getCreatedAt(), false)));
+        commentMapper.selectList(Wrappers.<WorldPostComment>lambdaQuery()
+                        .eq(WorldPostComment::getUserId, ownerId)
+                        .orderByDesc(WorldPostComment::getCreatedAt).last("LIMIT 50"))
+                .forEach(c -> {
+                    WorldPost post = postMapper.selectById(c.getPostId());
+                    boolean gone = post == null || !"NORMAL".equals(post.getStatus());
+                    rows.add(new ActivityDto("COMMENT", c.getPostId(), c.getContent(),
+                            gone ? null : post.getTopic(), c.getCreatedAt(), gone));
+                });
+        rows.sort((a, b) -> b.createdAt().compareTo(a.createdAt()));
+        return rows;
     }
 
     @Transactional

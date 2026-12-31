@@ -82,6 +82,7 @@ export const api = {
   follow: (id) => http.post(`/profiles/${id}/follow`),
   unfollow: (id) => http.delete(`/profiles/${id}/follow`),
   publicMoments: (id) => http.get(`/profiles/${id}/moments`),
+  activity: (id) => http.get(`/profiles/${id}/activity`),
 
   recall: (d) => http.post('/life/recall', d),
   setVisibility: (id, d) => http.patch(`/moments/${id}/visibility`, d),

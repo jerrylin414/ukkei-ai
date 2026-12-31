@@ -13,11 +13,17 @@ public final class ProfileDtos {
             @Size(max = 500) String githubUrl,
             @Size(max = 500) String websiteUrl,
             Integer coverHue,
-            Boolean openToWork) {}
+            Boolean openToWork,
+            Boolean showActivity) {}
     public record ProjectItem(String name, String description, String url, List<String> tech) {}
     public record ProfileDto(Long userId, String displayName, String headline, String bio, String city,
                              String skillsJson, String interestsJson, String projectsJson,
                              String githubUrl, String websiteUrl, Integer coverHue, Boolean openToWork,
+                             Boolean showActivity,
                              long followerCount, long followingCount, long publicMomentCount,
                              boolean following) {}
+
+    /** 主页动态一条：发过的帖或评论过的帖 */
+    public record ActivityDto(String kind, Long postId, String content, String topic,
+                              java.time.Instant createdAt, boolean postGone) {}
 }

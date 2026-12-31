@@ -7,6 +7,8 @@ import com.ukkei.security.AuthUser;
 import com.ukkei.dto.MomentDtos.MomentDto;
 import com.ukkei.service.MomentService;
 import com.ukkei.service.ProfileService;
+import com.ukkei.service.WorldService;
+import com.ukkei.dto.ProfileDtos.ActivityDto;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.Authentication;
@@ -22,6 +24,7 @@ public class ProfileController {
 
     private final ProfileService profileService;
     private final MomentService momentService;
+    private final WorldService worldService;
 
     @GetMapping("/me")
     public ApiResponse<ProfileDto> me() {
@@ -38,6 +41,11 @@ public class ProfileController {
     @GetMapping("/{userId}")
     public ApiResponse<ProfileDto> view(@PathVariable Long userId) {
         return ApiResponse.ok(profileService.view(currentUserId(), userId));
+    }
+
+    @GetMapping("/{userId}/activity")
+    public ApiResponse<List<ActivityDto>> activity(@PathVariable Long userId) {
+        return ApiResponse.ok(worldService.activity(currentUserId(), userId));
     }
 
     @GetMapping("/{userId}/moments")

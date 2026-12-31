@@ -613,3 +613,14 @@ body.theme-cream .reply-to{color:#f472b6}
 body.theme-cream .mood-planet{display:none}
 body.theme-cream .mood-bunny{display:block}
 .moment-art .mood-icon svg{width:52px;height:46px}
+
+/* 主页动态 */
+.activity-list{display:grid;gap:8px;margin-bottom:8px}
+.activity-row{display:flex;align-items:center;gap:12px;text-align:left;border:1px solid rgba(84,169,250,.18);background:rgba(255,255,255,.65);border-radius:16px;padding:12px 16px;cursor:pointer;transition:.2s;font:inherit}
+.activity-row:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(84,169,250,.18)}
+.activity-kind{flex:none;font-size:12px;font-weight:700;color:#54a9fa;background:rgba(84,169,250,.12);border-radius:999px;padding:4px 10px}
+body.theme-cream .activity-kind{color:#f472b6;background:rgba(244,114,182,.12)}
+.activity-text{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.activity-row small{flex:none;color:#94a3b8}
+.world-post.post-highlight{outline:3px solid rgba(84,169,250,.7);outline-offset:3px;transition:outline-color .4s}
+body.theme-cream .world-post.post-highlight{outline-color:rgba(244,114,182,.7)}

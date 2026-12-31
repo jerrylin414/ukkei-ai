@@ -34,7 +34,7 @@ export default function LifeHome() {
   const [input, setInput] = useState('')
   const [sending, setSending] = useState(false)
   const [query, setQuery] = useState('')
-  const [tab, setTab] = useState('today')
+  const [tab, setTab] = useState(() => new URLSearchParams(location.search).get('tab') || 'today')
   const [notice, setNotice] = useState('')
   const [chatPeer, setChatPeer] = useState(null) // 从发现/主页点发消息带过来的人
   const [notifUnread, setNotifUnread] = useState(0)
@@ -819,6 +819,20 @@ function World({ loggedIn, onChat }) {
   }
   useEffect(() => { load(1) }, [loggedIn, sort, topic]) // eslint-disable-line
   useEffect(() => { api.worldTopics().then(setTopics).catch(() => {}) }, [])
+  // 从主页动态跳过来：滚到那帖并高亮，找不到就提示消失
+  useEffect(() => {
+    const target = new URLSearchParams(location.search).get('post')
+    if (!target || posts === null) return
+    const el = document.getElementById(`world-post-${target}`)
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' })
+      el.classList.add('post-highlight')
+      setTimeout(() => el.classList.remove('post-highlight'), 2600)
+    } else if (posts.length) {
+      toast('帖子已经消失啦~', 'error')
+    }
+    history.replaceState(null, '', location.pathname)
+  }, [posts]) // eslint-disable-line
 
   async function publish(e) {
     e.preventDefault()
@@ -948,7 +962,7 @@ function WorldPostCard({ post, index, loggedIn, onChat, onRemove }) {
   }
 
   return (
-    <article className="world-post" style={{ animationDelay: `${(index % 10) * 60}ms` }}>
+    <article id={`world-post-${post.id}`} className="world-post" style={{ animationDelay: `${(index % 10) * 60}ms` }}>
       <div className="world-post-head">
         <Avatar person={{ name: post.authorName, hue: post.authorHue ?? 18 }} size={48} />
         <div className="world-author">

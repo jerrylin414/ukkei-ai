@@ -62,6 +62,7 @@ public class ProfileService {
         p.setWebsiteUrl(req.websiteUrl());
         if (req.coverHue() != null) p.setCoverHue(req.coverHue());
         if (req.openToWork() != null) p.setOpenToWork(req.openToWork());
+        if (req.showActivity() != null) p.setShowActivity(req.showActivity());
         p.setUpdatedAt(Instant.now());
         profileMapper.updateById(p);
         return dto(userId, p, userId);
@@ -123,7 +124,8 @@ public class ProfileService {
                         .eq(Follow::getFolloweeId, userId))) > 0;
         return new ProfileDto(userId, u == null ? "" : u.getDisplayName(), p.getHeadline(), p.getBio(),
                 p.getCity(), p.getSkillsJson(), p.getInterestsJson(), p.getProjectsJson(), p.getGithubUrl(),
-                p.getWebsiteUrl(), p.getCoverHue(), p.getOpenToWork(), followers, following, publics, isFollowing);
+                p.getWebsiteUrl(), p.getCoverHue(), p.getOpenToWork(),
+                p.getShowActivity() == null || p.getShowActivity(), followers, following, publics, isFollowing);
     }
 
     private long count(Long n) { return n == null ? 0 : n; }

@@ -248,6 +248,11 @@ const ROWS = [
   ['晚上好。', '晚上好。', 'Good evening. '],
   ['今天有什么想聊的，或者想让我帮你记住的？', '今天有甚麼想聊的，或者想讓我幫你記住的？', 'Want to chat, or is there something you would like me to remember?'],
   ['回复', '回覆', 'Reply'],
+  ['世界动态', '世界動態', 'World activity'],
+  ['发了帖子', '發了帖子', 'Posted'],
+  ['评论了', '評論了', 'Commented'],
+  ['帖子已经消失啦~', '帖子已經消失啦~', 'This post is gone~'],
+  ['主页动态公开（别人能看到我发过和评论过的帖子）', '主頁動態公開（別人能看到我發過和評論過的帖子）', 'Show my activity (others can see my posts and comments)'],
 ]
 const MAP = { 'zh-Hant': {}, en: {} }
 for (const [hans, hant, en] of ROWS) { MAP['zh-Hant'][hans] = hant; MAP.en[hans] = en }

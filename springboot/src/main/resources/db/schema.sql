@@ -34,6 +34,7 @@ CREATE TABLE IF NOT EXISTS profiles (
     website_url    VARCHAR(500),
     cover_hue      INT NOT NULL DEFAULT 18,
     open_to_work   TINYINT(1) NOT NULL DEFAULT 0,
+    show_activity  TINYINT(1) NOT NULL DEFAULT 1,
     updated_at     DATETIME
 );
 
