@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { Link, useNavigate, useParams } from 'react-router-dom'
 import { api, clearToken, getToken , toast } from '../api/client.js'
 
 const DEMO_PROFILE = {
@@ -19,6 +19,7 @@ const list = (v) => { try { return Array.isArray(v) ? v : JSON.parse(v || '[]') 
 
 export default function PublicProfile() {
   const { id } = useParams()
+  const nav = useNavigate()
   const [p, setP] = useState(null)
   const [error, setError] = useState('')
   const [copied, setCopied] = useState(false)
@@ -26,11 +27,10 @@ export default function PublicProfile() {
 
   useEffect(() => {
     if (id === 'demo') { setP(DEMO_PROFILE); return }
-    api.profile(id).then(setP).catch((e) => setError(e.message))
+    api.profile(id).then(setP).catch(() => { toast('主页暂时打不开，请稍后再试', 'error'); nav('/') })
     api.publicMoments(id).then((r) => setPublicRows(r || [])).catch(() => {})
   }, [id])
 
-  if (error) return <main className="profile-page"><p className="empty">主页暂时打不开，请稍后再试</p><Link to="/">回到首页</Link></main>
   if (!p) return <main className="profile-page"><p className="empty">加载中…</p></main>
 
   const skills = list(p.skillsJson)
