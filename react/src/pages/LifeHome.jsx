@@ -259,6 +259,39 @@ function CommentThread({ comments, canComment, onSubmit, loginHint }) {
   )
 }
 
+// 心情图标：蓝白主题小星球，奶油主题小兔子，嘴型随心情变
+function MoodIcon({ mood }) {
+  const sad = /难过|伤心|低落|累|疲惫/.test(mood || '')
+  const happy = /开心|快乐|兴奋|幸福|满足/.test(mood || '')
+  const mouth = sad ? 'M54 66 Q60 61 66 66' : happy ? 'M53 59 Q60 67 67 59' : 'M55 62 Q60 64 65 62'
+  const bunnyMouth = sad ? 'M54 86 Q60 81 66 86' : happy ? 'M53 79 Q60 87 67 79' : 'M55 82 Q60 84 65 82'
+  return (
+    <span className="mood-icon" title={mood}>
+      <svg viewBox="0 0 120 100" className="mood-planet" aria-hidden="true">
+        <ellipse className="mascot-ring" cx="60" cy="58" rx="52" ry="15" />
+        <circle className="mascot-body" cx="60" cy="50" r="34" />
+        <circle className="mascot-eye" cx="50" cy="50" r="3.4" />
+        <circle className="mascot-eye" cx="70" cy="50" r="3.4" />
+        <path className="mascot-mouth" d={mouth} />
+        <circle className="mascot-cheek" cx="42" cy="59" r="4.5" />
+        <circle className="mascot-cheek" cx="78" cy="59" r="4.5" />
+      </svg>
+      <svg viewBox="0 0 120 110" className="mood-bunny" aria-hidden="true">
+        <ellipse className="bunny-ear" cx="42" cy="26" rx="11" ry="26" />
+        <ellipse className="bunny-ear" cx="78" cy="26" rx="11" ry="26" />
+        <ellipse className="bunny-ear-in" cx="42" cy="28" rx="5" ry="17" />
+        <ellipse className="bunny-ear-in" cx="78" cy="28" rx="5" ry="17" />
+        <circle className="bunny-face" cx="60" cy="72" r="34" />
+        <circle className="mascot-eye" cx="49" cy="70" r="3.4" />
+        <circle className="mascot-eye" cx="71" cy="70" r="3.4" />
+        <path className="mascot-mouth" d={bunnyMouth} />
+        <circle className="mascot-cheek" cx="41" cy="79" r="5" />
+        <circle className="mascot-cheek" cx="79" cy="79" r="5" />
+      </svg>
+    </span>
+  )
+}
+
 function MomentCard({ m, loggedIn, circles, reload, mine }) {
   const [liked, setLiked] = useState(m.liked)
   const [likes, setLikes] = useState(m.likeCount || 0)
@@ -302,7 +335,7 @@ function MomentCard({ m, loggedIn, circles, reload, mine }) {
   return (
     <article className="moment">
       <div className="moment-art" style={{ background: `linear-gradient(135deg,hsl(${m.hue} 85% 72%),hsl(${(m.hue + 55) % 360} 80% 58%))` }}>
-        <span>{m.date}</span><strong>{m.mood}</strong>
+        <span>{m.date}</span><MoodIcon mood={m.mood} />
       </div>
       <div className="moment-body">
         <h3>{m.title}</h3><p>{m.content}</p>
@@ -924,7 +957,7 @@ function WorldPostCard({ post, index, loggedIn, onChat, onRemove }) {
         </div>
         <div className="chips">
           {post.topic && <span>#{post.topic}</span>}
-          {post.mood && <span>{post.mood}</span>}
+          {post.mood && <MoodIcon mood={post.mood} />}
         </div>
       </div>
       <p className="world-content">{post.content}</p>

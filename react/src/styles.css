@@ -605,3 +605,11 @@ body.theme-cream .reply-to{color:#f472b6}
 .reply-btn:hover{color:#54a9fa}
 .replying{display:inline-flex;align-items:center;gap:4px;font-size:12px;color:#54a9fa;background:rgba(84,169,250,.12);border-radius:999px;padding:4px 10px;white-space:nowrap}
 .replying button{border:0;background:none;cursor:pointer;color:inherit;padding:0}
+
+/* 心情图标 */
+.mood-icon{display:inline-flex;align-items:center}
+.mood-icon svg{width:34px;height:30px;overflow:visible}
+.mood-bunny{display:none}
+body.theme-cream .mood-planet{display:none}
+body.theme-cream .mood-bunny{display:block}
+.moment-art .mood-icon svg{width:52px;height:46px}
