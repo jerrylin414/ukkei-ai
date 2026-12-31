@@ -25,7 +25,7 @@ const ROWS = [
   ['密码登录', '密碼登入', 'Password login'], ['邮箱', '電郵', 'Email'], ['验证码', '驗證碼', 'Code'],
   ['获取验证码', '獲取驗證碼', 'Send code'], ['登录', '登入', 'Log in'], ['密码', '密碼', 'Password'],
   ['先逛逛', '先逛逛', 'Browse first'], ['处理中…', '處理中…', 'One moment…'],
-  ['没注册过？验证码登录会自动建号 ·', '未註冊過？驗證碼登入會自動建號 ·', 'New here? We'll create your account when you sign in ·'],
+  ['没注册过？验证码登录会自动建号 ·', '未註冊過？驗證碼登入會自動建號 ·', 'New here? We will create your account when you sign in ·'],
   ['请先填写正确的邮箱', '請先填寫正確的電郵', 'Please enter a valid email'],
   ['请填写 6 位验证码，没收到就点获取验证码', '請填寫 6 位驗證碼，未收到就點獲取驗證碼', 'Enter the 6-digit code, or tap Send code'],
   ['请填写密码', '請填寫密碼', 'Please enter your password'],
