@@ -631,3 +631,4 @@ body.theme-cream .world-post.post-highlight{outline-color:rgba(244,114,182,.7)}
 @keyframes hintFade{0%,100%{opacity:.25}50%{opacity:.95}}
 @keyframes hintBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
 @media (max-width:760px){.theme-hint{bottom:150px}}
+@media(min-width:821px){.theme-hint{bottom:66px}}
