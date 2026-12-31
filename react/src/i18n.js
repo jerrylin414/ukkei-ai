@@ -308,7 +308,7 @@ export function watchLang() {
     try { applyLang(lang) } finally { observe() }
   })
   function observe() {
-    obs.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['placeholder', 'title'] })
+    obs.observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['placeholder', 'title'] })
   }
   observe()
   return () => { obs.disconnect(); window.removeEventListener('ukkei-lang', onLang) }
