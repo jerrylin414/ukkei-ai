@@ -74,7 +74,7 @@ function BackendDown() {
         <h2>哎呀，我晕倒了…</h2>
         <p>Ukkei 暂时联系不上，可能是网络打了个盹。别担心，你的内容都还在，我会自己试着重新连接。</p>
         <button className="send-btn" onClick={check} disabled={checking}>
-          {checking ? '正在重新连接…' : '重新连接'}
+          {checking ? '正在叫醒它…' : '戳一戳，叫醒它'}
         </button>
       </div>
     </div>
