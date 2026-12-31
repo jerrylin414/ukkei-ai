@@ -55,6 +55,7 @@ public class WorldService {
     private final BlockMapper blockMapper;
     private final ReportMapper reportMapper;
     private final SafetyService safetyService;
+    private final IpLocationService ipLocation;
     private final NotificationService notificationService;
 
     @Transactional(readOnly = true)
@@ -91,7 +92,7 @@ public class WorldService {
     }
 
     @Transactional
-    public WorldPostDto create(Long userId, CreatePostRequest req) {
+    public WorldPostDto create(Long userId, CreatePostRequest req, String clientIp) {
         String content = req.content().trim();
         for (String word : SCAM_WORDS) {
             if (content.contains(word)) {
@@ -110,7 +111,8 @@ public class WorldService {
         post.setContent(content);
         post.setTopic(blankToNull(req.topic()));
         post.setMood(blankToNull(req.mood()));
-        post.setCity(blankToNull(req.city()));
+        // 没填城市就按 IP 默认定位
+        post.setCity(blankToNull(req.city()) != null ? blankToNull(req.city()) : ipLocation.cityOf(clientIp));
         post.setAnonymous(Boolean.TRUE.equals(req.anonymous()));
         post.setLikeCount(0);
         post.setCommentCount(0);

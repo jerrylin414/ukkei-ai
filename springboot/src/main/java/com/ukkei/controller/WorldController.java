@@ -10,7 +10,9 @@ import com.ukkei.dto.WorldDtos.WorldCommentDto;
 import com.ukkei.dto.WorldDtos.WorldPageDto;
 import com.ukkei.dto.WorldDtos.WorldPostDto;
 import com.ukkei.security.AuthUser;
+import com.ukkei.service.IpLocationService;
 import com.ukkei.service.WorldService;
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -25,6 +27,7 @@ import java.util.List;
 public class WorldController {
 
     private final WorldService worldService;
+    private final IpLocationService ipLocation;
 
     @GetMapping("/posts")
     public ApiResponse<WorldPageDto> feed(@AuthenticationPrincipal AuthUser user,
@@ -38,8 +41,9 @@ public class WorldController {
 
     @PostMapping("/posts")
     public ApiResponse<WorldPostDto> create(@AuthenticationPrincipal AuthUser user,
-                                            @Valid @RequestBody CreatePostRequest req) {
-        return ApiResponse.ok(worldService.create(user.id(), req));
+                                            @Valid @RequestBody CreatePostRequest req,
+                                            HttpServletRequest request) {
+        return ApiResponse.ok(worldService.create(user.id(), req, ipLocation.clientIp(request)));
     }
 
     @DeleteMapping("/posts/{id}")
