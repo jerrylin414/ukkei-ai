@@ -232,7 +232,7 @@ export function EditProfile() {
           </span>
           <span className="hue-preview" style={{ background: `linear-gradient(115deg,hsl(${form.coverHue} 88% 72%),hsl(${(Number(form.coverHue) + 70) % 360} 84% 58%))` }} />
         </label>
-        <label className="check"><input type="checkbox" checked={form.openToWork} onChange={(e) => set('openToWork', e.target.checked)} /> 显示 Open to work</label>
+        <label className="switch"><input type="checkbox" checked={form.openToWork} onChange={(e) => set('openToWork', e.target.checked)} /><span className="track" /> 显示 Open to work</label>
         {msg && <p className="notice">{msg}</p>}
         <button className="btn" type="submit" disabled={saving}>{saving ? '保存中…' : '保存主页'}</button>
         <Link className="link" to={`/u/${form.userId}`}>预览公开主页</Link>

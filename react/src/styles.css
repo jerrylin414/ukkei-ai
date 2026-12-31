@@ -564,3 +564,12 @@ body.theme-cream .backend-down-card{border-color:#ffd6e7;box-shadow:0 32px 80px 
 body.theme-cream .login-home{border-color:#ffd6e7;color:#e14b7a;box-shadow:0 10px 28px rgba(225,75,122,.18)}
 .nav-actions{display:flex;align-items:center;gap:10px}
 .nav-actions .nav-cta{display:inline-flex;align-items:center;line-height:1}
+
+/* 自定义开关，替代原生 checkbox */
+.switch{display:inline-flex;align-items:center;gap:10px;cursor:pointer;user-select:none;font-weight:600}
+.switch input{display:none}
+.switch .track{width:48px;height:28px;border-radius:999px;background:#e2e8f0;position:relative;transition:.3s;flex:none}
+.switch .track::after{content:'';position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:white;box-shadow:0 2px 8px rgba(15,23,42,.2);transition:.3s cubic-bezier(.34,1.56,.64,1)}
+.switch input:checked + .track{background:linear-gradient(120deg,#38bdf8,#0284c7)}
+.switch input:checked + .track::after{left:23px}
+body.theme-cream .switch input:checked + .track{background:linear-gradient(120deg,#fb8fab,#e14b7a)}

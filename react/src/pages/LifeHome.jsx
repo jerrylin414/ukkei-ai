@@ -832,9 +832,9 @@ function World({ loggedIn, onChat }) {
             <select className="vis-select" value={mood} onChange={(e) => setMood(e.target.value)}>
               {MOODS.map((m) => <option key={m} value={m}>{m}</option>)}
             </select>
-            <label className="anon-toggle">
+            <label className="switch">
               <input type="checkbox" checked={anonymous} onChange={(e) => setAnonymous(e.target.checked)} />
-              匿名星球人
+              <span className="track" /> 匿名星球人
             </label>
             <button className="send-btn" disabled={posting || !draft.trim()}>{posting ? '发布中…' : '发布到世界'}</button>
           </div>
