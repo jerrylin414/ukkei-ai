@@ -258,16 +258,23 @@ function translateNode(root, lang) {
   const nodes = []
   while (walker.nextNode()) nodes.push(walker.currentNode)
   for (const node of nodes) {
-    if (!originals.has(node)) originals.set(node, node.nodeValue)
-    const raw = originals.get(node)
+    // React 改了文字（如复制分享链接→链接已复制）时，当前值和上次译文对不上，
+    // 说明是新原文，更新缓存，别拿旧原文翻译
+    const prev = originals.get(node)
+    if (!prev || (node.nodeValue !== prev.raw && node.nodeValue !== prev.out)) {
+      originals.set(node, { raw: node.nodeValue, out: node.nodeValue })
+    }
+    const entry = originals.get(node)
+    const raw = entry.raw
     const key = raw.trim()
     if (!key) continue
-    if (!dict) { node.nodeValue = raw; continue }
-    if (dict[key]) { node.nodeValue = raw.replace(key, dict[key]); continue }
+    if (!dict) { entry.out = raw; node.nodeValue = raw; continue }
+    if (dict[key]) { entry.out = raw.replace(key, dict[key]); node.nodeValue = entry.out; continue }
     let out = raw
     for (const zh of Object.keys(dict).sort((a, b) => b.length - a.length)) {
       if (zh.length >= 2 && out.includes(zh)) out = out.split(zh).join(dict[zh])
     }
+    entry.out = out
     node.nodeValue = out
   }
   root.querySelectorAll?.('[placeholder],[title]').forEach((el) => {
