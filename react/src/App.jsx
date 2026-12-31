@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Navigate, Route, Routes } from 'react-router-dom'
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import LifeHome from './pages/LifeHome.jsx'
 import ParentHome from './pages/ParentHome.jsx'
 import ChildHome from './pages/ChildHome.jsx'
@@ -101,11 +101,12 @@ function ThemeToggle() {
 }
 
 export default function App() {
+  const { pathname } = useLocation()
   return (
     <>
     <ThemeToggle />
     <Toasts />
-    <BackendDown />
+    {pathname === '/login' && <BackendDown />}
     <Routes>
       <Route path="/" element={<LifeHome />} />
       <Route path="/login" element={<Login />} />
