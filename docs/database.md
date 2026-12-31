@@ -56,3 +56,5 @@
 - 已有库升级：`reports` 后加了 `target_type`、`target_id` 两列，旧库需手动 ALTER 一次。
 - 计数类字段（点赞数等）在帖子表冗余存储，点赞时原子增减，热门排序直接用。
 - JSON 字段（`people_json`、`tags_json`、`skills_json` 等）存数组字符串，Java 侧序列化。
+
+种子数据：`db/seed.sql`（dev 自动执行，INSERT IGNORE 幂等），示例用户/世界帖子/公开记录都在 DB，页面不写死假数据。

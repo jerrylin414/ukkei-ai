@@ -52,6 +52,12 @@ public class MomentService {
                 .stream().map(m -> toDto(userId, m)).toList();
     }
 
+    public List<MomentDto> publicFeed() {
+        return momentMapper.selectList(Wrappers.<Moment>lambdaQuery()
+                        .eq(Moment::getVisibility, "PUBLIC").orderByDesc(Moment::getOccurredAt).last("LIMIT 50"))
+                .stream().map(m -> toDto(null, m)).toList();
+    }
+
     @Transactional(readOnly = true)
     public List<MomentDto> circle(Long userId, Long circleId) {
         familyService.assertAccess(circleId, userId);

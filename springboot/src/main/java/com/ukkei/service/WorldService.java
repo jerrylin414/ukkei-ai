@@ -68,7 +68,7 @@ public class WorldService {
         if (topic != null && !topic.isBlank()) q.eq("topic", topic.trim());
         if (keyword != null && !keyword.isBlank()) q.like("content", keyword.trim());
 
-        if ("following".equals(sort)) {
+        if ("following".equals(sort) && userId != null) {
             List<Long> followees = followMapper.selectList(Wrappers.<Follow>lambdaQuery()
                             .eq(Follow::getFollowerId, userId))
                     .stream().map(Follow::getFolloweeId).toList();
@@ -223,6 +223,7 @@ public class WorldService {
     }
 
     private Set<Long> blockedIds(Long userId) {
+        if (userId == null) return Set.of();
         Set<Long> ids = blockMapper.selectList(Wrappers.<Block>lambdaQuery()
                         .eq(Block::getBlockerId, userId))
                 .stream().map(Block::getBlockedId).collect(Collectors.toSet());
@@ -232,7 +233,7 @@ public class WorldService {
     }
 
     private Set<Long> likedPostIds(Long userId, List<WorldPost> rows) {
-        if (rows.isEmpty()) return Set.of();
+        if (userId == null || rows.isEmpty()) return Set.of();
         return likeMapper.selectList(Wrappers.<WorldPostLike>lambdaQuery()
                         .eq(WorldPostLike::getUserId, userId)
                         .in(WorldPostLike::getPostId, rows.stream().map(WorldPost::getId).toList()))

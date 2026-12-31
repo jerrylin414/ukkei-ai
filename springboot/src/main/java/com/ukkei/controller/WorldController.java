@@ -18,7 +18,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
-/** 世界广场，全部接口需登录 */
+/** 世界广场，读公开，写需登录 */
 @RestController
 @RequestMapping("/api/world")
 @RequiredArgsConstructor
@@ -33,7 +33,7 @@ public class WorldController {
                                           @RequestParam(required = false) String keyword,
                                           @RequestParam(defaultValue = "1") int page,
                                           @RequestParam(defaultValue = "20") int size) {
-        return ApiResponse.ok(worldService.feed(user.id(), sort, topic, keyword, page, size));
+        return ApiResponse.ok(worldService.feed(user == null ? null : user.id(), sort, topic, keyword, page, size));
     }
 
     @PostMapping("/posts")

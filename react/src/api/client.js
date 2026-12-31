@@ -73,6 +73,7 @@ export const api = {
   lifeChat: (d) => http.post('/life/chat', d),
   lifeHistory: () => http.get('/life/history'),
   moments: () => http.get('/moments/mine'),
+  publicMomentsFeed: () => http.get('/moments/public'),
   createMoment: (d) => http.post('/moments', d),
   circleMoments: (id) => http.get(`/moments/circle/${id}`),
   deleteMoment: (id) => http.delete(`/moments/${id}`),

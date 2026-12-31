@@ -2,12 +2,6 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { api, clearToken, getToken, toast } from '../api/client.js'
 
-const DEMO = [
-  { id: 'd1', title: '西贡的海风', content: '今天和女朋友去了西贡，海鲜好正，海风吹到不想走。', mood: '开心', place: '西贡', tags: ['美食', '出行'], date: '今天', hue: 18, demo: true },
-  { id: 'd2', title: '训练后的一碗面', content: '练完腿去吃了一碗牛腩面，蛋白质应该够了。', mood: '满足', place: '旺角', tags: ['运动', '美食'], date: '昨天', hue: 145, demo: true },
-  { id: 'd3', title: '加班到十点', content: '项目上线前改了三版，累，但终于跑通了。', mood: '疲惫', place: '公司', tags: ['工作'], date: '周一', hue: 222, demo: true },
-  { id: 'd4', title: '维港夜跑', content: '沿着海边跑了五公里，城市灯光倒映在水里。', mood: '平静', place: '尖沙咀', tags: ['运动', '夜晚'], date: '上周六', hue: 265, demo: true },
-]
 const PROMPTS = ['今天发生了什么小事？', '和谁一起吃饭了？', '有什么想记住的瞬间？', '今天的心情怎么样？']
 const HUES = [18, 145, 222, 265, 340, 35]
 
@@ -19,7 +13,7 @@ function localReply(text) {
 }
 
 export default function LifeHome() {
-  const [moments, setMoments] = useState(DEMO)
+  const [moments, setMoments] = useState([])
   const [messages, setMessages] = useState([
     { role: 'ai', text: '晚上好。今天有什么想聊的，或者想让我帮你记住的？' },
   ])
@@ -52,8 +46,9 @@ export default function LifeHome() {
   useEffect(() => { window.scrollTo(0, 0) }, [])
 
   function loadMoments() {
-    if (!loggedIn) return
-    api.moments().then((rows) => setMoments((rows || []).map(toMoment))).catch(() => {})
+    // 未登录看 DB 里的公开记录，登录看自己的
+    const req = loggedIn ? api.moments() : api.publicMomentsFeed()
+    req.then((rows) => setMoments((rows || []).map(toMoment))).catch(() => setMoments([]))
   }
   useEffect(loadMoments, [loggedIn])
   useEffect(() => {
@@ -82,7 +77,7 @@ export default function LifeHome() {
         saved = data.moment
       }
       const moment = saved ? toMoment(saved)
-        : { id: Date.now(), title: text.slice(0, 18), content: text, mood: '平静', place: '', tags: ['日常'], date: '刚刚', hue: 18, demo: !loggedIn }
+        : { id: Date.now(), title: text.slice(0, 18), content: text, mood: '平静', place: '', tags: ['日常'], date: '刚刚', hue: 18 }
       setMoments((m) => [moment, ...m.filter((x) => x.id !== moment.id)])
       setMessages((m) => [...m, { role: 'ai', text: reply }])
       setNotice(loggedIn ? '已保存到你的时间线' : '先体验一下，登录后就会保存到你的时间线')
@@ -131,7 +126,7 @@ export default function LifeHome() {
             <div><strong>{Object.keys(moodCount).length}</strong><span>种心情</span></div>
             <div><strong>{loggedIn ? circles.length : '—'}</strong><span>个小圈子</span></div>
           </div>
-          {!loggedIn && <p className="panel-note">这是示例，登录后这里就是你自己的生活数字。</p>}
+          {!loggedIn && <p className="panel-note"><Link to="/login">登录</Link>后这里就是你自己的生活数字。</p>}
           <div className="prompt-row">
             {PROMPTS.map((p) => <button key={p} onClick={() => setInput(p.replace('？', '，'))}>{p}</button>)}
           </div>
@@ -164,7 +159,7 @@ export default function LifeHome() {
           ) : (
             <>
               <div className="panel-head"><div><p>{tab === 'today' ? 'TODAY' : 'TIMELINE'}</p><h2>{tab === 'today' ? '今日小卡片' : '你的时间线'}</h2></div><span>{new Date().toLocaleDateString('zh-HK', { month: 'long', day: 'numeric' })}</span></div>
-              {!loggedIn && <p className="panel-note">这是示例记录，<Link to="/login">登录</Link>后开始记录你自己的生活。</p>}
+              {!loggedIn && <p className="panel-note">大家的公开记录，<Link to="/login">登录</Link>后开始记录你自己的生活。</p>}
               <MomentList moments={tab === 'today' ? moments.slice(0, 3) : moments} loggedIn={loggedIn} circles={circles} reload={loadMoments} mine />
             </>
           )}
@@ -210,7 +205,7 @@ function MomentCard({ m, loggedIn, circles, reload, mine }) {
   const [comments, setComments] = useState(null)
   const [draft, setDraft] = useState('')
   const [err, setErr] = useState('')
-  const real = loggedIn && !m.demo && typeof m.id === 'number'
+  const real = loggedIn && typeof m.id === 'number'
 
   async function toggleLike() {
     if (!real) { setErr('登录后才能点赞'); return }
@@ -313,11 +308,6 @@ function Circles({ loggedIn, circles, setCircles, myMoments, reloadMoments }) {
   const [rows, setRows] = useState([])
   const [memberId, setMemberId] = useState('')
   const [err, setErr] = useState('')
-  const demoCircles = [
-    ['我们的小日子', '情侣圈 · 2 人', '128 条共同回忆', 340],
-    ['死党饭局', '朋友圈 · 5 人', '下一次聚会：周六', 150],
-    ['屋企人', '家人圈 · 4 人', '本周新增 6 条', 35],
-  ]
 
   async function create(e) {
     e.preventDefault()
@@ -348,15 +338,7 @@ function Circles({ loggedIn, circles, setCircles, myMoments, reloadMoments }) {
   }
 
   if (!loggedIn) {
-    return <>
-      <div className="panel-head"><div><p>CIRCLES</p><h2>只给最亲近的人</h2></div></div>
-      <div className="circle-list">{demoCircles.map(([n, meta, note, hue]) => (
-        <article key={n} className="circle-card">
-          <div className="circle-orb" style={{ background: `conic-gradient(from 40deg,hsl(${hue} 85% 70%),hsl(${(hue + 80) % 360} 85% 62%),hsl(${hue} 85% 70%))` }} />
-          <div><h3>{n}</h3><p>{meta}</p><span>{note}</span></div>
-        </article>))}</div>
-      <p className="panel-note">这是示例圈子，<Link to="/login">登录</Link>后建你自己的小圈子。</p>
-    </>
+    return <LoginHint text="只给最亲近的人" />
   }
 
   if (active) {
@@ -441,16 +423,6 @@ function Recall({ loggedIn, query, setQuery, filtered }) {
 function safeList(v) { try { return Array.isArray(v) ? v : JSON.parse(v || '[]') } catch { return [] } }
 function fmtDate(v) { return v ? new Date(v).toLocaleDateString('zh-HK', { month: 'numeric', day: 'numeric' }) : '今天' }
 
-const PEOPLE = [
-  { id: 'u1', name: '阿晴', handle: '@ching.daily', bio: '在香港慢慢生活，喜欢海边、咖啡和胶片。', city: '西贡', tags: ['海边', '咖啡', '胶片'], records: 186, followers: 1280, hue: 18 },
-  { id: 'u2', name: 'Marcus', handle: '@marcus.runs', bio: '夜跑爱好者，记录每一次维港的风。', city: '尖沙咀', tags: ['跑步', '夜景', '音乐'], records: 243, followers: 3420, hue: 222 },
-  { id: 'u3', name: '小满', handle: '@siu.mun', bio: '探店雷达，目标是吃遍旺角小巷。', city: '旺角', tags: ['美食', '探店', '甜品'], records: 312, followers: 5620, hue: 340 },
-  { id: 'u4', name: '阿哲', handle: '@azhe.codes', bio: '白天写代码，晚上记录生活。', city: '沙田', tags: ['编程', '健身', '电影'], records: 98, followers: 640, hue: 265 },
-  { id: 'u5', name: 'Yuki', handle: '@yuki.days', bio: '把普通日子过成小节日。', city: '铜锣湾', tags: ['穿搭', '展览', '花'], records: 421, followers: 8910, hue: 300 },
-  { id: 'u6', name: '大雄', handle: '@hung.hikes', bio: '周末不是在山上，就是在去山上的路上。', city: '大埔', tags: ['行山', '露营', '摄影'], records: 167, followers: 2130, hue: 145 },
-  { id: 'u7', name: 'Mia', handle: '@mia.reads', bio: '读书、写字、喝茶，慢生活实验中。', city: '中环', tags: ['阅读', '茶', '手帐'], records: 154, followers: 1980, hue: 35 },
-  { id: 'u8', name: '阿Ken', handle: '@ken.eats', bio: '茶餐厅观察员，冻柠茶走甜。', city: '深水埗', tags: ['茶餐厅', '街头', '怀旧'], records: 278, followers: 4310, hue: 8 },
-]
 
 function Avatar({ person, size = 56 }) {
   const name = person.name || person.displayName || 'U'
@@ -465,7 +437,6 @@ function Discover({ loggedIn, onChat }) {
   const [err, setErr] = useState('')
 
   useEffect(() => {
-    if (!loggedIn) return
     api.discover().then((rows) => setPeople((rows || []).map((p) => ({
       id: p.userId, name: p.displayName, bio: p.bio || p.headline || '还没有写自我介绍',
       city: p.city || '', tags: [...safeList(p.interestsJson), ...safeList(p.skillsJson)].slice(0, 4),
@@ -473,7 +444,7 @@ function Discover({ loggedIn, onChat }) {
     })))).catch((e) => setErr(e.message))
   }, [loggedIn])
 
-  const source = loggedIn ? (people || []) : PEOPLE
+  const source = people || []
   const filters = ['全部', ...new Set(source.flatMap((u) => u.tags))].slice(0, 8)
   const list = source.filter((u) => filter === '全部' || u.tags.includes(filter))
 
@@ -503,11 +474,11 @@ function Discover({ loggedIn, onChat }) {
         <div className="filter-row">{filters.map((f) => <button key={f} className={filter === f ? 'active' : ''} onClick={() => setFilter(f)}>{f}</button>)}</div>
       </div>
       {err && <p className="error">{err}</p>}
-      {loggedIn && people === null && <p className="empty">加载中…</p>}
+      {people === null && <p className="empty">加载中…</p>}
       <div className="people-grid">
         {list.map((u, i) => (
           <article className="person-card" key={u.id} style={{ animationDelay: `${i * 60}ms` }}>
-            {!loggedIn && <span className="demo-badge">示例</span>}<div className="person-cover" style={{ background: `linear-gradient(120deg,hsl(${u.hue} 88% 74%),hsl(${(u.hue + 70) % 360} 84% 60%))` }} />
+            <div className="person-cover" style={{ background: `linear-gradient(120deg,hsl(${u.hue} 88% 74%),hsl(${(u.hue + 70) % 360} 84% 60%))` }} />
             <div className="person-body">
               <Avatar person={u} size={62} />
               <h3>{u.name}</h3><span className="handle">{u.city}</span>
@@ -516,7 +487,7 @@ function Discover({ loggedIn, onChat }) {
               <div className="person-meta"><span><strong>{u.records}</strong> 公开记录</span><span><strong>{Number(u.followers).toLocaleString()}</strong> 关注者</span></div>
               <div className="person-actions">
                 <button className={u.following ? 'follow-btn on' : 'follow-btn'} onClick={() => toggle(u)}>{u.following ? '已关注' : '关注'}</button>
-                <button className="ghost-btn" onClick={() => loggedIn ? nav(`/u/${u.id}`) : nav('/u/demo')}>看主页</button>
+                <button className="ghost-btn" onClick={() => nav(`/u/${u.id}`)}>看主页</button>
                 {loggedIn && <button className="ghost-btn" onClick={() => onChat(u)}>发消息</button>}
               </div>
               {loggedIn && (
@@ -589,23 +560,10 @@ function MyProfile({ loggedIn, onChat }) {
   )
 }
 
-const CHATS = [
-  { id: 'c1', person: PEOPLE[0], unread: 2, time: '21:42', msgs: [
-    { role: 'them', text: '你上次去西贡那家海鲜店叫什么来着？' },
-    { role: 'me', text: '全记海鲜，码头边那家，记得订位' },
-    { role: 'them', text: '好！这周六去，你来不来？' },
-  ] },
-  { id: 'c2', person: PEOPLE[2], unread: 0, time: '18:05', msgs: [
-    { role: 'them', text: '旺角新开的甜品店我替你试了' },
-    { role: 'me', text: '怎么样，值得排队吗' },
-    { role: 'them', text: '杨枝甘露绝了，下次一起' },
-  ] },
-]
-const REPLIES = ['哈哈，好呀', '记下来了，回头细说', '这个可以有，周末安排上']
 
 function MessagesView({ loggedIn, peer }) {
-  const [chats, setChats] = useState(loggedIn ? [] : CHATS)
-  const [activeId, setActiveId] = useState(loggedIn ? null : 'c1')
+  const [chats, setChats] = useState([])
+  const [activeId, setActiveId] = useState(null)
   const [history, setHistory] = useState([])
   const [draft, setDraft] = useState('')
   const [typing, setTyping] = useState(false)
@@ -649,16 +607,7 @@ function MessagesView({ loggedIn, peer }) {
     const text = draft.trim()
     if (!text || !shownPeer) return
     setDraft(''); setErr('')
-    if (!loggedIn) {
-      setChats((cs) => cs.map((c) => c.id === activeId ? { ...c, time: '刚刚', msgs: [...c.msgs, { role: 'me', text }] } : c))
-      setTyping(true)
-      setTimeout(() => {
-        setTyping(false)
-        setChats((cs) => cs.map((c) => c.id === activeId
-          ? { ...c, msgs: [...c.msgs, { role: 'them', text: REPLIES[Math.floor(Math.random() * REPLIES.length)] }] } : c))
-      }, 1100)
-      return
-    }
+    if (!loggedIn) return
     setHistory((h) => [...h, { role: 'me', text }])
     try {
       await api.sendMessage(shownPeer.id, { content: text })
@@ -675,7 +624,7 @@ function MessagesView({ loggedIn, peer }) {
     <section className="view-card dm-card">
       <aside className="dm-list">
         <div className="panel-head"><div><p>MESSAGES</p><h2>消息</h2></div></div>
-        {!loggedIn && <p className="panel-note">这是示例对话，<Link to="/login">登录</Link>后就能和朋友私聊。</p>}
+        {!loggedIn && <p className="panel-note"><Link to="/login">登录</Link>后就能和朋友私聊。</p>}
         {pendingPeer && (
           <button className="dm-item active" onClick={() => { setActiveId(null); setHistory([]) }}>
             <Avatar person={pendingPeer} size={48} />
@@ -763,15 +712,10 @@ function Notifications({ loggedIn, onRead }) {
   )
 }
 
-const DEMO_POSTS = [
-  { id: 'w1', authorId: null, authorName: '阿晴', authorHeadline: '在香港慢慢生活', authorHue: 18, content: '凌晨四点的维港居然有人在跑步，城市醒得比我早。', topic: '夜晚', mood: '平静', city: '尖沙咀', anonymous: false, likeCount: 42, commentCount: 6, liked: false, mine: false, createdAt: null, demo: true },
-  { id: 'w2', authorId: null, authorName: '匿名星球人', authorHeadline: null, authorHue: 265, content: '有些话只能说给陌生人听：我好像慢慢不怕一个人吃饭了。', topic: '心事', mood: '释然', city: '香港', anonymous: true, likeCount: 128, commentCount: 23, liked: false, mine: false, createdAt: null, demo: true },
-  { id: 'w3', authorId: null, authorName: '小满', authorHeadline: '探店雷达', authorHue: 340, content: '旺角巷子里藏着一家只开晚上的糖水铺，杨枝甘露绝了。', topic: '美食', mood: '满足', city: '旺角', anonymous: false, likeCount: 86, commentCount: 11, liked: false, mine: false, createdAt: null, demo: true },
-]
 const MOODS = ['开心', '平静', '满足', '疲惫', '期待', '难过', '释然']
 
 function World({ loggedIn, onChat }) {
-  const [posts, setPosts] = useState(loggedIn ? null : DEMO_POSTS)
+  const [posts, setPosts] = useState(null)
   const [topics, setTopics] = useState([])
   const [sort, setSort] = useState('latest')
   const [topic, setTopic] = useState('')
@@ -786,7 +730,6 @@ function World({ loggedIn, onChat }) {
   const [posting, setPosting] = useState(false)
 
   async function load(nextPage = 1, append = false) {
-    if (!loggedIn) return
     try {
       const r = await api.worldPosts({ sort, topic: topic || undefined, keyword: keyword.trim() || undefined, page: nextPage, size: 20 })
       setPosts((ps) => append ? [...(ps || []), ...r.posts] : r.posts)
@@ -794,7 +737,7 @@ function World({ loggedIn, onChat }) {
     } catch (e) { setErr(e.message) }
   }
   useEffect(() => { load(1) }, [loggedIn, sort, topic]) // eslint-disable-line
-  useEffect(() => { if (loggedIn) api.worldTopics().then(setTopics).catch(() => {}) }, [loggedIn])
+  useEffect(() => { api.worldTopics().then(setTopics).catch(() => {}) }, [])
 
   async function publish(e) {
     e.preventDefault()
@@ -886,7 +829,7 @@ function WorldPostCard({ post, index, loggedIn, onChat, onRemove }) {
   const [comments, setComments] = useState(null)
   const [draft, setDraft] = useState('')
   const [err, setErr] = useState('')
-  const real = loggedIn && !post.demo
+  const real = loggedIn
 
   async function toggleLike() {
     if (!real) { nav('/login'); return }
@@ -930,8 +873,8 @@ function WorldPostCard({ post, index, loggedIn, onChat, onRemove }) {
       <div className="world-post-head">
         <Avatar person={{ name: post.authorName, hue: post.authorHue ?? 18 }} size={48} />
         <div className="world-author">
-          <strong>{post.authorName}{post.mine && <em className="mine-tag">我的</em>}{post.demo && <em className="mine-tag">示例</em>}</strong>
-          <small>{[post.authorHeadline, post.city, post.createdAt ? fmtTime(post.createdAt) : '示例'].filter(Boolean).join(' · ')}</small>
+          <strong>{post.authorName}{post.mine && <em className="mine-tag">我的</em>}</strong>
+          <small>{[post.authorHeadline, post.city, post.createdAt ? fmtTime(post.createdAt) : ''].filter(Boolean).join(' · ')}</small>
         </div>
         <div className="chips">
           {post.topic && <span>#{post.topic}</span>}

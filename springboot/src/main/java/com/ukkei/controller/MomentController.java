@@ -31,6 +31,11 @@ public class MomentController {
         return ApiResponse.ok(momentService.create(user.id(), req));
     }
 
+    @GetMapping("/public")
+    public ApiResponse<List<MomentDto>> publicFeed() {
+        return ApiResponse.ok(momentService.publicFeed());
+    }
+
     @GetMapping("/mine")
     public ApiResponse<List<MomentDto>> mine(@AuthenticationPrincipal AuthUser user) {
         return ApiResponse.ok(momentService.mine(user.id()));
