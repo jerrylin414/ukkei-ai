@@ -53,6 +53,7 @@ public class SafetyService {
     }
 
     public boolean isBlocked(Long blockerId, Long blockedId) {
+        if (blockerId == null || blockedId == null) return false;
         Long n = blockMapper.selectCount(Wrappers.<Block>lambdaQuery()
                 .eq(Block::getBlockerId, blockerId).eq(Block::getBlockedId, blockedId));
         return n != null && n > 0;
