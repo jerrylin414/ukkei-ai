@@ -142,7 +142,7 @@ export default function ChildHome() {
               </option>
             ))}
           </select>
-          <span className="badge">會員：FREE</span>
+          <span className="badge">會員：免費版</span>
           <button className="btn small ghost" onClick={logout}>
             登出
           </button>

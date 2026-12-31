@@ -8,7 +8,7 @@ const DEMO_PROFILE = {
   city: 'Hong Kong', skillsJson: JSON.stringify(['Java', 'Spring Boot', 'MyBatis-Plus', 'MySQL', 'Redis', 'Python', 'FastAPI', 'React', 'RAG', 'Agent', 'Docker']),
   interestsJson: JSON.stringify(['健身', '记录生活', '聊天', 'AI 产品']),
   projectsJson: JSON.stringify([
-    { name: 'Ukkei 日常', description: 'AI 生活记录 + 朋友小圈子：聊天即记录，AI 提取记忆，个人 RAG 回忆检索', url: 'https://github.com/jerrylin414/ukkei-ai', tech: ['React', 'Spring Boot', 'FastAPI', 'LLM'] },
+    { name: 'Ukkei 日常', description: '聊天记录生活，AI 帮你记住，朋友在小圈子里分享', url: 'https://github.com/jerrylin414/ukkei-ai', tech: ['React', 'Spring Boot', 'FastAPI', 'LLM'] },
     { name: 'Spring AI 项目', description: 'SSE 流式聊天、RAG 文件问答、Tool Calling、JWT 鉴权', url: 'https://github.com/jerrylin414/spring-ai-AI-J', tech: ['Java 17', 'Spring Boot', 'Spring AI', 'Redis'] },
   ]),
   githubUrl: 'https://github.com/jerrylin414', websiteUrl: '', coverHue: 18, openToWork: true,
@@ -30,7 +30,7 @@ export default function PublicProfile() {
     api.publicMoments(id).then((r) => setPublicRows(r || [])).catch(() => {})
   }, [id])
 
-  if (error) return <main className="profile-page"><p className="empty">主页加载失败：{error}</p><Link to="/">回到首页</Link></main>
+  if (error) return <main className="profile-page"><p className="empty">主页暂时打不开，请稍后再试</p><Link to="/">回到首页</Link></main>
   if (!p) return <main className="profile-page"><p className="empty">加载中…</p></main>
 
   const skills = list(p.skillsJson)
@@ -53,7 +53,7 @@ export default function PublicProfile() {
       <main className="profile-page">
         <section className="view-card profile-card">
           <div className="profile-cover" style={{ background: `linear-gradient(115deg,hsl(${hue} 88% 72%),hsl(${(hue + 70) % 360} 84% 58%) 55%,hsl(${(hue + 140) % 360} 80% 62%))` }}>
-            <span className="cover-badge">公开主页 · 无需登录即可查看</span>
+            <span className="cover-badge">公开主页</span>
             {p.openToWork && <span className="cover-badge work">Open to work</span>}
           </div>
           <div className="profile-main">

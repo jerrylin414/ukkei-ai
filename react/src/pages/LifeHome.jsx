@@ -173,7 +173,7 @@ export default function LifeHome() {
 
       {!social && <section className="feature-strip">
         <article><span>01</span><h3>聊天即记录</h3><p>文字、照片、语音随手发，AI 自动提取人物、地点、心情和标签。</p></article>
-        <article><span>02</span><h3>个人记忆检索</h3><p>问一句“上次去西贡是什么时候”，从自己的生活里找答案。</p></article>
+        <article><span>02</span><h3>问问过去</h3><p>问一句“上次去西贡是什么时候”，从自己的生活里找答案。</p></article>
         <article><span>03</span><h3>亲密小圈子</h3><p>情侣、死党、家人各一个圈子，逐条选择分享，不做公开朋友圈。</p></article>
         <article><span>04</span><h3>月度回忆册</h3><p>每月自动生成一本小册子，年底可以印成实体相册。</p></article>
       </section>}
@@ -430,7 +430,7 @@ function Recall({ loggedIn, query, setQuery, filtered }) {
       <input className="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="例如：上次去西贡吃了什么？" />
       <button className="send-btn recall-btn" disabled={asking || !query.trim()}>{asking ? '回忆中…' : '让 AI 回忆'}</button>
     </form>
-    <p className="panel-note">输入时即时过滤下面的记录；点「让 AI 回忆」会从你的全部记录里检索回答。</p>
+    <p className="panel-note">输入时即时过滤下面的记录；点「让 AI 回忆」，我会从你的记录里帮你找答案。</p>
     {err && <p className="error">{err}</p>}
     {answer && <div className="recall-answer">{answer}</div>}
     <MomentList moments={hits !== null ? hits : filtered} loggedIn={loggedIn} />
@@ -555,7 +555,7 @@ function MyProfile({ loggedIn, onChat }) {
   return (
     <section className="view-card profile-card">
       <div className="profile-cover" style={{ background: `linear-gradient(115deg,hsl(${hue} 88% 72%),hsl(${(hue + 70) % 360} 84% 58%) 55%,hsl(${(hue + 140) % 360} 80% 62%))` }}>
-        <span className="cover-badge">我的主页 · ID {p.userId}</span>
+        <span className="cover-badge">我的主页</span>
         {p.openToWork && <span className="cover-badge work">Open to work</span>}
       </div>
       <div className="profile-main">
@@ -564,7 +564,7 @@ function MyProfile({ loggedIn, onChat }) {
           <div>
             <h2>{p.displayName}</h2>
             <span className="handle">{[p.headline, p.city].filter(Boolean).join(' · ') || '还没有写一句话介绍'}</span>
-            <p>{p.bio || '还没有写自我介绍，去编辑页补上吧。'}</p>
+            <p>{p.bio || '还没有写自我介绍，去编辑主页补上吧。'}</p>
             <div className="chips">{safeList(p.interestsJson).map((t) => <span key={t}>#{t}</span>)}</div>
           </div>
           <div className="profile-actions">
