@@ -181,7 +181,7 @@ const ROWS = [
   ['🌍 世界广场', '🌍 世界廣場', '🌍 World Plaza'],
   ['返回', '返回', 'Back'],
 
-  ['说说今天吧，例如：和女朋友去了西贡…', '說說今天吧，例如：和女朋友去了西貢…', 'Tell me about today, e.g. went to Sai Kung…'],
+  ['说说今天吧，例如：下班和朋友吃了火锅…', '說說今天吧，例如：下班和朋友吃了火鍋…', 'Tell me about today, e.g. hotpot with friends after work…'],
   ['例如：上次去西贡吃了什么？', '例如：上次去西貢吃了甚麼？', 'e.g. what did I eat in Sai Kung last time?'],
   ['此刻想对世界说点什么？', '此刻想對世界說點甚麼？', 'What do you want to tell the world?'],
   ['话题，如：夜晚', '話題，如：夜晚', 'Topic, e.g. night'],

@@ -151,7 +151,7 @@ export default function LifeHome() {
           {notice && <div className="notice">{notice}</div>}
           <form className="composer" onSubmit={send}>
             <button type="button" className="icon-btn" title="照片记录" onClick={() => toast('照片记录快来了，先用文字记下这一刻吧')}>＋</button>
-            <input value={input} onChange={(e) => setInput(e.target.value)} placeholder="说说今天吧，例如：和女朋友去了西贡…" />
+            <input value={input} onChange={(e) => setInput(e.target.value)} placeholder="说说今天吧，例如：下班和朋友吃了火锅…" />
             <button className="send-btn" disabled={sending || !input.trim()}>发送</button>
           </form>
         </section>
