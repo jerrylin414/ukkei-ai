@@ -37,6 +37,9 @@ mybatis-plus:
       id-type: auto
 
 management:
+  health:
+    mail:
+      enabled: false  # 邮件探活会刷认证失败日志，发送时再报错即可
   endpoints:
     web:
       exposure:
