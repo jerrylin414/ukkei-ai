@@ -85,7 +85,7 @@ export default function LifeHome() {
         : { id: Date.now(), title: text.slice(0, 18), content: text, mood: '平静', place: '', tags: ['日常'], date: '刚刚', hue: 18, demo: !loggedIn }
       setMoments((m) => [moment, ...m.filter((x) => x.id !== moment.id)])
       setMessages((m) => [...m, { role: 'ai', text: reply }])
-      setNotice(loggedIn ? '已保存到你的时间线' : '演示模式：登录后会真正保存')
+      setNotice(loggedIn ? '已保存到你的时间线' : '先体验一下，登录后就会保存到你的时间线')
       setTimeout(() => setNotice(''), 2600)
     } catch (err) {
       setMessages((m) => [...m, { role: 'ai', text: `刚才没保存成功：${err.message}` }])
@@ -131,7 +131,7 @@ export default function LifeHome() {
             <div><strong>{Object.keys(moodCount).length}</strong><span>种心情</span></div>
             <div><strong>{loggedIn ? circles.length : '—'}</strong><span>个小圈子</span></div>
           </div>
-          {!loggedIn && <p className="panel-note">上方为演示数据，登录后显示你自己的真实数字。</p>}
+          {!loggedIn && <p className="panel-note">这是示例，登录后这里就是你自己的生活数字。</p>}
           <div className="prompt-row">
             {PROMPTS.map((p) => <button key={p} onClick={() => setInput(p.replace('？', '，'))}>{p}</button>)}
           </div>
@@ -164,7 +164,7 @@ export default function LifeHome() {
           ) : (
             <>
               <div className="panel-head"><div><p>{tab === 'today' ? 'TODAY' : 'TIMELINE'}</p><h2>{tab === 'today' ? '今日小卡片' : '你的时间线'}</h2></div><span>{new Date().toLocaleDateString('zh-HK', { month: 'long', day: 'numeric' })}</span></div>
-              {!loggedIn && <p className="panel-note">演示数据，<Link to="/login">登录</Link>后显示你自己的记录。</p>}
+              {!loggedIn && <p className="panel-note">这是示例记录，<Link to="/login">登录</Link>后开始记录你自己的生活。</p>}
               <MomentList moments={tab === 'today' ? moments.slice(0, 3) : moments} loggedIn={loggedIn} circles={circles} reload={loadMoments} mine />
             </>
           )}
@@ -182,7 +182,7 @@ export default function LifeHome() {
           <button key={k} className={(tab === k ? 'active ' : '') + (k === 'world' ? 'world-nav-btn' : '')} onClick={() => setTab(k)}><span className="bn-icon">{icon}</span>{label}</button>
         ))}
       </nav>
-      <footer className="life-footer">Ukkei 日常 · Java 业务层 + Python AI 大脑 + React 前端</footer>
+      <footer className="life-footer">Ukkei 日常 · 聊着聊着，生活就被记下来了</footer>
     </div>
   )
 }
@@ -301,7 +301,7 @@ function LoginHint({ text }) {
   return (
     <section className="view-card login-hint">
       <h2>{text}</h2>
-      <p>登录后就能用真实数据，演示数据不会保存。</p>
+      <p>登录后，这里就是你自己的主页和时间线。</p>
       <Link className="nav-cta" to="/login">去登录 / 注册</Link>
     </section>
   )
@@ -355,7 +355,7 @@ function Circles({ loggedIn, circles, setCircles, myMoments, reloadMoments }) {
           <div className="circle-orb" style={{ background: `conic-gradient(from 40deg,hsl(${hue} 85% 70%),hsl(${(hue + 80) % 360} 85% 62%),hsl(${hue} 85% 70%))` }} />
           <div><h3>{n}</h3><p>{meta}</p><span>{note}</span></div>
         </article>))}</div>
-      <p className="panel-note">演示数据。<Link to="/login">登录</Link>后建你自己的圈子。</p>
+      <p className="panel-note">这是示例圈子，<Link to="/login">登录</Link>后建你自己的小圈子。</p>
     </>
   }
 
@@ -499,7 +499,7 @@ function Discover({ loggedIn, onChat }) {
   return (
     <section className="view-card">
       <div className="view-head">
-        <div><p>DISCOVER</p><h2>发现有趣的人</h2><span>{loggedIn ? '看看别人怎样记录生活，关注后可以私聊。' : '演示数据，登录后显示真实用户。'}</span></div>
+        <div><p>DISCOVER</p><h2>发现有趣的人</h2><span>{loggedIn ? '看看别人怎样记录生活，关注后可以私聊。' : '先看看大家怎样记录生活，登录后就能关注和私聊。'}</span></div>
         <div className="filter-row">{filters.map((f) => <button key={f} className={filter === f ? 'active' : ''} onClick={() => setFilter(f)}>{f}</button>)}</div>
       </div>
       {err && <p className="error">{err}</p>}
@@ -507,7 +507,7 @@ function Discover({ loggedIn, onChat }) {
       <div className="people-grid">
         {list.map((u, i) => (
           <article className="person-card" key={u.id} style={{ animationDelay: `${i * 60}ms` }}>
-            {!loggedIn && <span className="demo-badge">演示</span>}<div className="person-cover" style={{ background: `linear-gradient(120deg,hsl(${u.hue} 88% 74%),hsl(${(u.hue + 70) % 360} 84% 60%))` }} />
+            {!loggedIn && <span className="demo-badge">示例</span>}<div className="person-cover" style={{ background: `linear-gradient(120deg,hsl(${u.hue} 88% 74%),hsl(${(u.hue + 70) % 360} 84% 60%))` }} />
             <div className="person-body">
               <Avatar person={u} size={62} />
               <h3>{u.name}</h3><span className="handle">{u.city}</span>
@@ -675,7 +675,7 @@ function MessagesView({ loggedIn, peer }) {
     <section className="view-card dm-card">
       <aside className="dm-list">
         <div className="panel-head"><div><p>MESSAGES</p><h2>消息</h2></div></div>
-        {!loggedIn && <p className="panel-note">演示数据，<Link to="/login">登录</Link>后是真实私聊。</p>}
+        {!loggedIn && <p className="panel-note">这是示例对话，<Link to="/login">登录</Link>后就能和朋友私聊。</p>}
         {pendingPeer && (
           <button className="dm-item active" onClick={() => { setActiveId(null); setHistory([]) }}>
             <Avatar person={pendingPeer} size={48} />
@@ -814,7 +814,7 @@ function World({ loggedIn, onChat }) {
     <section className="view-card world-card">
       <div className="view-head">
         <div><p>WORLD</p><h2>🌍 世界广场</h2>
-          <span>{loggedIn ? '看看全世界的人在聊什么，也可以匿名说一句心里话。' : '演示帖子，登录后看真实的世界。'}</span></div>
+          <span>{loggedIn ? '看看全世界的人在聊什么，也可以匿名说一句心里话。' : '看看大家在聊什么，登录后你也能说一句。'}</span></div>
         <div className="filter-row">
           {[['latest', '最新'], ['hot', '热门'], ['following', '关注']].map(([k, label]) => (
             <button key={k} className={sort === k ? 'active' : ''} onClick={() => setSort(k)}>{label}</button>
@@ -930,8 +930,8 @@ function WorldPostCard({ post, index, loggedIn, onChat, onRemove }) {
       <div className="world-post-head">
         <Avatar person={{ name: post.authorName, hue: post.authorHue ?? 18 }} size={48} />
         <div className="world-author">
-          <strong>{post.authorName}{post.mine && <em className="mine-tag">我的</em>}{post.demo && <em className="mine-tag">演示</em>}</strong>
-          <small>{[post.authorHeadline, post.city, post.createdAt ? fmtTime(post.createdAt) : '演示'].filter(Boolean).join(' · ')}</small>
+          <strong>{post.authorName}{post.mine && <em className="mine-tag">我的</em>}{post.demo && <em className="mine-tag">示例</em>}</strong>
+          <small>{[post.authorHeadline, post.city, post.createdAt ? fmtTime(post.createdAt) : '示例'].filter(Boolean).join(' · ')}</small>
         </div>
         <div className="chips">
           {post.topic && <span>#{post.topic}</span>}

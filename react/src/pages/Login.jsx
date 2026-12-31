@@ -60,7 +60,7 @@ export default function Login() {
     try {
       await api.sendEmailCode({ email })
       setCountdown(60)
-      setNotice('验证码已发送，请查看邮箱（开发模式看 Java 日志）')
+      setNotice('验证码已发送到你的邮箱，5 分钟内有效')
     } catch (err) { setError(err.message) }
   }
 

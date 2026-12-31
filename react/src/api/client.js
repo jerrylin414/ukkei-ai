@@ -38,7 +38,7 @@ http.interceptors.response.use(
       if (location.pathname.startsWith('/me/')) location.href = '/login'
       else if (getToken()) toast('登录已过期，请重新登录', 'error')
     }
-    const msg = err.response?.data?.message || (err.code === 'ERR_NETWORK' ? '连不上服务器，请检查后端有没有启动' : err.message) || '网络出错'
+    const msg = err.response?.data?.message || (err.code === 'ERR_NETWORK' ? '网络好像断开了，请稍后再试' : err.message) || '网络出错'
     const down = err.code === 'ERR_NETWORK' || err.response?.status >= 500
     if (down) window.dispatchEvent(new CustomEvent('ukkei-backend-down'))
     else if (err.response?.status !== 401) toast(msg, 'error')

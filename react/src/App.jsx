@@ -72,11 +72,10 @@ function BackendDown() {
           </svg>
         )}
         <h2>哎呀，我晕倒了…</h2>
-        <p>服务器好像睡着了，叫不醒。你先别走，我每 5 秒自己试着醒一次。</p>
+        <p>Ukkei 暂时联系不上，可能是网络打了个盹。别担心，你的内容都还在，我会自己试着重新连接。</p>
         <button className="send-btn" onClick={check} disabled={checking}>
-          {checking ? '正在叫醒…' : '戳一下，叫醒它'}
+          {checking ? '正在重新连接…' : '重新连接'}
         </button>
-        <button className="ghost-btn" onClick={() => setDown(false)}>先看演示数据</button>
       </div>
     </div>
   )
