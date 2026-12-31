@@ -228,8 +228,10 @@ function translateNode(root, lang) {
   })
 }
 
+const TITLES = { en: 'Ukkei Daily', 'zh-Hans': 'Ukkei 日常', 'zh-Hant': 'Ukkei 日常' }
 export function applyLang(lang) {
   document.documentElement.lang = lang
+  document.title = TITLES[lang] || 'Ukkei Daily'
   translateNode(document.body, lang)
 }
 
