@@ -198,6 +198,53 @@ function MomentList({ moments, loggedIn, circles = [], reload, mine = false }) {
   ))}</div>
 }
 
+// 评论串：顶层评论 + 回复（parentId），回复缩进并显示 @谁
+function CommentThread({ comments, canComment, onSubmit, loginHint }) {
+  const [draft, setDraft] = useState('')
+  const [replyTo, setReplyTo] = useState(null)
+  async function submit(e) {
+    e.preventDefault()
+    if (!draft.trim()) return
+    await onSubmit(draft.trim(), replyTo?.id ?? null)
+    setDraft(''); setReplyTo(null)
+  }
+  const tops = (comments || []).filter((c) => !c.parentId)
+  const repliesOf = (id) => (comments || []).filter((c) => c.parentId === id)
+  const line = (c, isReply) => (
+    <p key={c.id} className={isReply ? 'comment-line reply' : 'comment-line'}>
+      <strong>{c.displayName}</strong>
+      {c.replyToName && <span className="reply-to"> 回复 @{c.replyToName}</span>}
+      ：{c.content}
+      {canComment && <button className="reply-btn" onClick={() => setReplyTo(c)}>回复</button>}
+    </p>
+  )
+  return (
+    <div className="comment-box">
+      {comments === null && <p className="comment-line">加载评论…</p>}
+      {tops.map((c) => (
+        <div key={c.id}>
+          {line(c, false)}
+          {repliesOf(c.id).map((r) => line(r, true))}
+        </div>
+      ))}
+      {comments !== null && !comments.length && <p className="comment-line">还没有评论，来说第一句。</p>}
+      {!canComment && loginHint}
+      {canComment && (
+        <form className="comment-form" onSubmit={submit}>
+          {replyTo && (
+            <span className="replying">回复 @{replyTo.displayName}
+              <button type="button" onClick={() => setReplyTo(null)}>✕</button>
+            </span>
+          )}
+          <input value={draft} maxLength={1000} onChange={(e) => setDraft(e.target.value)}
+            placeholder={replyTo ? `回复 ${replyTo.displayName}…` : '友善地聊聊…'} />
+          <button className="act-btn" disabled={!draft.trim()}>评论</button>
+        </form>
+      )}
+    </div>
+  )
+}
+
 function MomentCard({ m, loggedIn, circles, reload, mine }) {
   const [liked, setLiked] = useState(m.liked)
   const [likes, setLikes] = useState(m.likeCount || 0)
@@ -220,12 +267,10 @@ function MomentCard({ m, loggedIn, circles, reload, mine }) {
       try { setComments(await api.comments(m.id)) } catch (e) { setErr(e.message) }
     }
   }
-  async function addComment(e) {
-    e.preventDefault()
-    if (!draft.trim()) return
+  async function addComment(content, parentId) {
     try {
-      const c = await api.addComment(m.id, { content: draft.trim() })
-      setComments((cs) => [...(cs || []), c]); setDraft('')
+      const c = await api.addComment(m.id, { content, parentId })
+      setComments((cs) => [...(cs || []), c])
     } catch (e2) { setErr(e2.message) }
   }
   async function changeVis(v) {
@@ -269,19 +314,8 @@ function MomentCard({ m, loggedIn, circles, reload, mine }) {
         </div>
         {err && <p className="error">{err}</p>}
         {open && (
-          <div className="comment-box">
-            {!real && <p className="panel-note">登录后可以评论。</p>}
-            {(comments || []).map((c) => (
-              <p key={c.id} className="comment-line"><strong>{c.displayName}</strong> {c.content}</p>
-            ))}
-            {real && comments !== null && !comments.length && <p className="panel-note">还没有评论，来说第一句。</p>}
-            {real && (
-              <form className="comment-form" onSubmit={addComment}>
-                <input value={draft} onChange={(e) => setDraft(e.target.value)} placeholder="写评论…" />
-                <button className="send-btn" disabled={!draft.trim()}>发表</button>
-              </form>
-            )}
-          </div>
+          <CommentThread comments={comments} canComment={real} onSubmit={addComment}
+            loginHint={<p className="panel-note">登录后可以评论。</p>} />
         )}
       </div>
     </article>
@@ -844,12 +878,10 @@ function WorldPostCard({ post, index, loggedIn, onChat, onRemove }) {
       try { setComments(await api.worldComments(post.id)) } catch (e) { setErr(e.message) }
     }
   }
-  async function addComment(e) {
-    e.preventDefault()
-    if (!draft.trim()) return
+  async function addComment(content, parentId) {
     try {
-      const c = await api.addWorldComment(post.id, { content: draft.trim() })
-      setComments((cs) => [...(cs || []), c]); setDraft('')
+      const c = await api.addWorldComment(post.id, { content, parentId })
+      setComments((cs) => [...(cs || []), c])
       setCommentCount((n) => n + 1)
     } catch (e2) { setErr(e2.message) }
   }
@@ -901,20 +933,8 @@ function WorldPostCard({ post, index, loggedIn, onChat, onRemove }) {
       )}
       {err && <p className="error">{err}</p>}
       {open && (
-        <div className="comment-box">
-          {comments === null && <p className="comment-line">加载评论…</p>}
-          {(comments || []).map((c) => (
-            <p key={c.id} className="comment-line"><strong>{c.displayName}</strong>：{c.content}</p>
-          ))}
-          {comments !== null && !comments.length && <p className="comment-line">还没有评论，来抢沙发。</p>}
-          {!real && <p className="comment-line">登录后参与评论。<button className="act-btn" onClick={() => nav('/login')}>去登录</button></p>}
-          {real && (
-            <form className="comment-form" onSubmit={addComment}>
-              <input value={draft} maxLength={1000} onChange={(e) => setDraft(e.target.value)} placeholder="友善地聊聊…" />
-              <button className="act-btn" disabled={!draft.trim()}>评论</button>
-            </form>
-          )}
-        </div>
+        <CommentThread comments={comments} canComment={real} onSubmit={addComment}
+          loginHint={<p className="comment-line">登录后参与评论。<button className="act-btn" onClick={() => nav('/login')}>去登录</button></p>} />
       )}
     </article>
   )

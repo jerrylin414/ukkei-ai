@@ -21,6 +21,7 @@ public class WorldPostComment {
     private Long postId;
     private Long userId;
     private String content;
+    private Long parentId; // 回复哪条评论，顶层为 null
     @TableField(fill = FieldFill.INSERT)
     private Instant createdAt;
 }

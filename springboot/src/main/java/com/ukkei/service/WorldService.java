@@ -168,17 +168,27 @@ public class WorldService {
     }
 
     @Transactional
-    public WorldCommentDto comment(Long userId, Long postId, String content) {
+    public WorldCommentDto comment(Long userId, Long postId, String content, Long parentId) {
         WorldPost post = visiblePost(userId, postId);
         WorldPostComment c = new WorldPostComment();
         c.setPostId(postId);
         c.setUserId(userId);
         c.setContent(content.trim());
+        WorldPostComment parent = null;
+        if (parentId != null) {
+            parent = commentMapper.selectById(parentId);
+            if (parent == null || !parent.getPostId().equals(postId)) throw BizException.notFound("评论不存在");
+            c.setParentId(parentId);
+        }
         commentMapper.insert(c);
         postMapper.update(null, Wrappers.<WorldPost>lambdaUpdate()
                 .eq(WorldPost::getId, postId).setSql("comment_count = comment_count + 1"));
         notificationService.notify(post.getUserId(), "WORLD_COMMENT", userId, postId,
                 nameOf(userId) + " 评论了你在世界广场的帖子");
+        if (parent != null) {
+            notificationService.notify(parent.getUserId(), "WORLD_COMMENT", userId, postId,
+                    nameOf(userId) + " 回复了你的评论");
+        }
         return commentDto(c);
     }
 
@@ -272,9 +282,14 @@ public class WorldService {
     private WorldCommentDto commentDto(WorldPostComment c) {
         Profile profile = profileMapper.selectOne(Wrappers.<Profile>lambdaQuery()
                 .eq(Profile::getUserId, c.getUserId()));
+        String replyTo = null;
+        if (c.getParentId() != null) {
+            WorldPostComment parent = commentMapper.selectById(c.getParentId());
+            if (parent != null) replyTo = nameOf(parent.getUserId());
+        }
         return new WorldCommentDto(c.getId(), c.getPostId(), c.getUserId(), nameOf(c.getUserId()),
                 profile == null || profile.getCoverHue() == null ? 18 : profile.getCoverHue(),
-                c.getContent(), c.getCreatedAt());
+                c.getContent(), c.getParentId(), replyTo, c.getCreatedAt());
     }
 
     private String nameOf(Long userId) {

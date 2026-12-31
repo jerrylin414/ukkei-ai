@@ -68,7 +68,7 @@ public class WorldController {
     public ApiResponse<WorldCommentDto> comment(@AuthenticationPrincipal AuthUser user,
                                                 @PathVariable Long id,
                                                 @Valid @RequestBody CommentRequest req) {
-        return ApiResponse.ok(worldService.comment(user.id(), id, req.content()));
+        return ApiResponse.ok(worldService.comment(user.id(), id, req.content(), req.parentId()));
     }
 
     @GetMapping("/topics")

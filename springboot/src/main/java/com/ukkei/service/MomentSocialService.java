@@ -58,22 +58,41 @@ public class MomentSocialService {
         return commentMapper.selectList(Wrappers.<MomentComment>lambdaQuery()
                         .eq(MomentComment::getMomentId, momentId)
                         .orderByAsc(MomentComment::getCreatedAt).last("LIMIT 200"))
-                .stream().map(c -> new CommentDto(c.getId(), c.getMomentId(), c.getUserId(),
-                        nameOf(c.getUserId()), c.getContent(), c.getCreatedAt()))
+                .stream().map(this::commentDto)
                 .toList();
     }
 
     @Transactional
-    public CommentDto comment(Long userId, Long momentId, String content) {
+    public CommentDto comment(Long userId, Long momentId, String content, Long parentId) {
         Moment m = visibleMoment(userId, momentId);
         MomentComment c = new MomentComment();
         c.setMomentId(momentId);
         c.setUserId(userId);
         c.setContent(content.trim());
+        MomentComment parent = null;
+        if (parentId != null) {
+            parent = commentMapper.selectById(parentId);
+            if (parent == null || !parent.getMomentId().equals(momentId)) throw BizException.notFound("评论不存在");
+            c.setParentId(parentId);
+        }
         commentMapper.insert(c);
         notificationService.notify(m.getUserId(), "COMMENT", userId, momentId,
                 nameOf(userId) + " 评论了你的记录《" + m.getTitle() + "》");
-        return new CommentDto(c.getId(), momentId, userId, nameOf(userId), c.getContent(), c.getCreatedAt());
+        if (parent != null) {
+            notificationService.notify(parent.getUserId(), "COMMENT", userId, momentId,
+                    nameOf(userId) + " 回复了你的评论");
+        }
+        return commentDto(c);
+    }
+
+    private CommentDto commentDto(MomentComment c) {
+        String replyTo = null;
+        if (c.getParentId() != null) {
+            MomentComment parent = commentMapper.selectById(c.getParentId());
+            if (parent != null) replyTo = nameOf(parent.getUserId());
+        }
+        return new CommentDto(c.getId(), c.getMomentId(), c.getUserId(),
+                nameOf(c.getUserId()), c.getContent(), c.getParentId(), replyTo, c.getCreatedAt());
     }
 
     public long likeCount(Long momentId) {

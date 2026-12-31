@@ -24,11 +24,11 @@ public final class SocialDtos {
     public record ReportRequest(@NotBlank @Size(max = 500) String reason) {
     }
 
-    public record CommentRequest(@NotBlank @Size(max = 1000) String content) {
+    public record CommentRequest(@NotBlank @Size(max = 1000) String content, Long parentId) {
     }
 
     public record CommentDto(Long id, Long momentId, Long userId, String displayName,
-                             String content, Instant createdAt) {
+                             String content, Long parentId, String replyToName, Instant createdAt) {
     }
 
     public record LikeResult(long likeCount, boolean liked) {

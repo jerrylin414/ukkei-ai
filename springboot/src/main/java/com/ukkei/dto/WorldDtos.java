@@ -29,7 +29,8 @@ public final class WorldDtos {
     }
 
     public record WorldCommentDto(Long id, Long postId, Long userId, String displayName,
-                                  Integer coverHue, String content, Instant createdAt) {
+                                  Integer coverHue, String content, Long parentId,
+                                  String replyToName, Instant createdAt) {
     }
 
     public record TopicDto(String topic, long postCount) {

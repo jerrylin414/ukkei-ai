@@ -167,6 +167,7 @@ CREATE TABLE IF NOT EXISTS moment_comments (
     moment_id  BIGINT NOT NULL,
     user_id    BIGINT NOT NULL,
     content    VARCHAR(1000) NOT NULL,
+    parent_id  BIGINT,
     created_at DATETIME NOT NULL,
     KEY idx_comment_moment (moment_id, created_at)
 );
@@ -215,6 +216,7 @@ CREATE TABLE IF NOT EXISTS world_post_comments (
     post_id    BIGINT NOT NULL,
     user_id    BIGINT NOT NULL,
     content    VARCHAR(1000) NOT NULL,
+    parent_id  BIGINT,
     created_at DATETIME NOT NULL,
     KEY idx_world_comment_post (post_id, created_at)
 );

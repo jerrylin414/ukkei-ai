@@ -73,7 +73,7 @@ public class MomentController {
     public ApiResponse<CommentDto> comment(@AuthenticationPrincipal AuthUser user,
                                            @PathVariable Long id,
                                            @Valid @RequestBody CommentRequest req) {
-        return ApiResponse.ok(socialService.comment(user.id(), id, req.content()));
+        return ApiResponse.ok(socialService.comment(user.id(), id, req.content(), req.parentId()));
     }
 
     @DeleteMapping("/{id}")

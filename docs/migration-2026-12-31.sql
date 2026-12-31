@@ -8,3 +8,5 @@ RENAME TABLE family_members TO circle_members;
 ALTER TABLE circle_members CHANGE family_id circle_id BIGINT NOT NULL;
 ALTER TABLE reminders CHANGE family_id circle_id BIGINT NOT NULL;
 ALTER TABLE memberships CHANGE family_id circle_id BIGINT NOT NULL;
+ALTER TABLE moment_comments ADD COLUMN parent_id BIGINT;
+ALTER TABLE world_post_comments ADD COLUMN parent_id BIGINT;
