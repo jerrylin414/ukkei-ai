@@ -46,9 +46,9 @@ public class CodeMailer {
             MimeMessageHelper helper = new MimeMessageHelper(message, true, "UTF-8");
             helper.setFrom(username, "Ukkei Daily");
             helper.setTo(email);
-            helper.setSubject("你的 Ukkei 验证码是 " + code);
+            helper.setSubject("你的 Ukkei 驗證碼是 " + code);
             // 纯文本兜底 + HTML 模板（零依赖，占位符替换）
-            helper.setText("你的验证码是 " + code + "，5 分钟内有效。\n如果不是你本人操作，请忽略这封邮件。", loadTemplate(code));
+            helper.setText("你的驗證碼是 " + code + "，5 分鐘內有效。\n如果不是你本人操作，忽略這封電郵就好。", loadTemplate(code));
             mailSender.getObject().send(message);
         } catch (Exception e) {
             log.error("验证码邮件发送失败 -> {}: {}", email, e.getMessage());
