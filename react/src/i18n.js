@@ -180,6 +180,19 @@ const ROWS = [
   ['技能标签', '技能標籤', 'Skill tags'],
   ['🌍 世界广场', '🌍 世界廣場', '🌍 World Plaza'],
   ['返回', '返回', 'Back'],
+
+  ['说说今天吧，例如：和女朋友去了西贡…', '說說今天吧，例如：和女朋友去了西貢…', 'Tell me about today, e.g. went to Sai Kung…'],
+  ['例如：上次去西贡吃了什么？', '例如：上次去西貢吃了甚麼？', 'e.g. what did I eat in Sai Kung last time?'],
+  ['此刻想对世界说点什么？', '此刻想對世界說點甚麼？', 'What do you want to tell the world?'],
+  ['话题，如：夜晚', '話題，如：夜晚', 'Topic, e.g. night'],
+  ['搜索帖子…', '搜尋帖子…', 'Search posts…'],
+  ['写评论…', '寫評論…', 'Write a comment…'],
+  ['友善地聊聊…', '友善地聊聊…', 'Chat kindly…'],
+  ['新圈子名字，例如：我们的小日子', '新圈子名字，例如：我們的小日子', 'Circle name, e.g. Our little days'],
+  ['输入对方用户 ID 拉进圈子', '輸入對方用戶 ID 拉進圈子', 'Enter user ID to invite'],
+  ['6 位数字', '6 位數字', '6-digit code'],
+  ['Java 后端开发 · 正在把 AI 做进真实产品', 'Java 後端開發 · 正在把 AI 做進真實產品', 'Java backend developer · building AI into real products'],
+  ['给', '給', 'Message '], ['发消息…', '發訊息…', '…'],
 ]
 const MAP = { 'zh-Hant': {}, en: {} }
 for (const [hans, hant, en] of ROWS) { MAP['zh-Hant'][hans] = hant; MAP.en[hans] = en }
@@ -230,6 +243,6 @@ export function watchLang() {
     clearTimeout(timer)
     timer = setTimeout(() => applyLang(lang), 60)
   })
-  obs.observe(document.body, { childList: true, subtree: true })
+  obs.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['placeholder', 'title'] })
   return () => { obs.disconnect(); window.removeEventListener('ukkei-lang', onLang) }
 }
