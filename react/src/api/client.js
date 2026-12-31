@@ -34,9 +34,9 @@ http.interceptors.response.use(
   (err) => {
     if (err.response?.status === 401) {
       clearToken()
-      if (!location.pathname.startsWith('/login')) {
-        location.href = '/login'
-      }
+      // 首页等公开页不强制跳登录，只清掉失效 token
+      if (location.pathname.startsWith('/me/')) location.href = '/login'
+      else if (getToken()) toast('登录已过期，请重新登录', 'error')
     }
     const msg = err.response?.data?.message || (err.code === 'ERR_NETWORK' ? '连不上服务器，请检查后端有没有启动' : err.message) || '网络出错'
     if (err.response?.status !== 401) toast(msg, 'error')

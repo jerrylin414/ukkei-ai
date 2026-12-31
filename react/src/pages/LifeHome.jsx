@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { api, getToken, toast } from '../api/client.js'
+import { api, clearToken, getToken, toast } from '../api/client.js'
 
 const DEMO = [
   { id: 'd1', title: '西贡的海风', content: '今天和女朋友去了西贡，海鲜好正，海风吹到不想走。', mood: '开心', place: '西贡', tags: ['美食', '出行'], date: '今天', hue: 18, demo: true },
@@ -32,7 +32,14 @@ export default function LifeHome() {
   const [notifUnread, setNotifUnread] = useState(0)
   const [circles, setCircles] = useState([])
   const endRef = useRef(null)
-  const loggedIn = Boolean(getToken())
+  const [loggedIn, setLoggedIn] = useState(Boolean(getToken()))
+  useEffect(() => { // 有 token 也要验一下，失效就显示登录/注册
+    if (!getToken()) return
+    api.me().then(() => setLoggedIn(true)).catch((e) => {
+      if (/401|未登录|过期/.test(e.message)) { clearToken(); setLoggedIn(false) }
+      // 后端没启动时保留登录态，按钮照常显示我的账号
+    })
+  }, [])
   const social = ['world', 'discover', 'profile', 'messages', 'notifications'].includes(tab)
 
   useEffect(() => { // 登录后恢复 AI 聊天记录
