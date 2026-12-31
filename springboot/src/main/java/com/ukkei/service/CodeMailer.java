@@ -26,6 +26,8 @@ public class CodeMailer {
         this.mailSender = mailSender;
         this.username = username;
         this.password = password;
+        log.info("邮件发送配置：username={}, passwordConfigured={}", username,
+                password != null && !password.isBlank());
     }
 
     // 异步发送：SMTP 握手慢，不能让用户在接口上等
