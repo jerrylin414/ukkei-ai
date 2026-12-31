@@ -111,8 +111,15 @@ public class WorldService {
         post.setContent(content);
         post.setTopic(blankToNull(req.topic()));
         post.setMood(blankToNull(req.mood()));
-        // 没填城市就按 IP 默认定位
-        post.setCity(blankToNull(req.city()) != null ? blankToNull(req.city()) : ipLocation.cityOf(clientIp));
+        // 没填城市：先按 IP 定位，定位不到（本地内网）用主页填的城市
+        String city = blankToNull(req.city());
+        if (city == null) city = ipLocation.cityOf(clientIp);
+        if (city == null) {
+            Profile profile = profileMapper.selectOne(Wrappers.<Profile>lambdaQuery()
+                    .eq(Profile::getUserId, userId));
+            if (profile != null) city = blankToNull(profile.getCity());
+        }
+        post.setCity(city);
         post.setAnonymous(Boolean.TRUE.equals(req.anonymous()));
         post.setLikeCount(0);
         post.setCommentCount(0);
