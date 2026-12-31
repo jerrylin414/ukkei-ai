@@ -26,6 +26,7 @@ import com.ukkei.mapper.WorldPostCommentMapper;
 import com.ukkei.mapper.WorldPostLikeMapper;
 import com.ukkei.mapper.WorldPostMapper;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -37,6 +38,7 @@ import java.util.Set;
 import java.util.stream.Collectors;
 
 /** 世界广场：公开信息流，业务全在 Java，防诈骗引流词直接拦 */
+@Slf4j
 @Service
 @RequiredArgsConstructor
 public class WorldService {
@@ -119,6 +121,7 @@ public class WorldService {
                     .eq(Profile::getUserId, userId));
             if (profile != null) city = blankToNull(profile.getCity());
         }
+        log.info("发帖城市 userId={} ip={} city={}", userId, clientIp, city);
         post.setCity(city);
         post.setAnonymous(Boolean.TRUE.equals(req.anonymous()));
         post.setLikeCount(0);

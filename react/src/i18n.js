@@ -247,6 +247,7 @@ const ROWS = [
   ['下午好。', '下午好。', 'Good afternoon. '],
   ['晚上好。', '晚上好。', 'Good evening. '],
   ['今天有什么想聊的，或者想让我帮你记住的？', '今天有甚麼想聊的，或者想讓我幫你記住的？', 'Want to chat, or is there something you would like me to remember?'],
+  ['回复', '回覆', 'Reply'],
 ]
 const MAP = { 'zh-Hant': {}, en: {} }
 for (const [hans, hant, en] of ROWS) { MAP['zh-Hant'][hans] = hant; MAP.en[hans] = en }
