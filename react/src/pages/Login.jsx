@@ -66,7 +66,11 @@ export default function Login() {
 
   async function submit(e) {
     e.preventDefault()
-    setError(''); setLoading(true)
+    setError('')
+    if (!email.includes('@')) { setError('请先填写正确的邮箱'); return }
+    if (mode === 'code' && code.length !== 6) { setError('请填写 6 位验证码，没收到就点获取验证码'); return }
+    if (mode === 'password' && !password) { setError('请填写密码'); return }
+    setLoading(true)
     try {
       const data = mode === 'code'
         ? await api.loginWithCode({ email, code })
@@ -89,7 +93,7 @@ export default function Login() {
           <button className={mode === 'password' ? 'active' : ''} onClick={() => setMode('password')}>密码登录</button>
         </div>
 
-        <form onSubmit={submit}>
+        <form onSubmit={submit} noValidate>
           <label>
             <span>邮箱</span>
             <input type="email" value={email} onChange={(e) => setEmail(e.target.value)}
