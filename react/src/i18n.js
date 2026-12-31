@@ -286,14 +286,15 @@ export function watchLang() {
   applyLang(lang)
   const onLang = (e) => { lang = e.detail; applyLang(lang) }
   window.addEventListener('ukkei-lang', onLang)
-  // MutationObserver 本身是微任务，React 渲染后、浏览器绘制前就会跑，
-  // 不加防抖就能做到切换无闪烁；applying 防止翻译自己的改动再触发一轮
-  let applying = false
+  // MutationObserver 是微任务，React 渲染后、绘制前就跑，切换无闪烁。
+  // 翻译时先 disconnect，免得自己的改动又触发一轮，死循环
   const obs = new MutationObserver(() => {
-    if (applying) return
-    applying = true
-    try { applyLang(lang) } finally { applying = false }
+    obs.disconnect()
+    try { applyLang(lang) } finally { observe() }
   })
-  obs.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['placeholder', 'title'] })
+  function observe() {
+    obs.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['placeholder', 'title'] })
+  }
+  observe()
   return () => { obs.disconnect(); window.removeEventListener('ukkei-lang', onLang) }
 }
