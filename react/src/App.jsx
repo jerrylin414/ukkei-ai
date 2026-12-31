@@ -104,6 +104,8 @@ function ThemeToggle() {
   const [theme, setTheme] = useState(() => localStorage.getItem('ukkei-theme') || 'blue')
   useEffect(() => {
     document.body.classList.toggle('theme-cream', theme === 'cream')
+    const fav = document.getElementById('favicon')
+    if (fav) fav.href = theme === 'cream' ? '/favicon-bunny.svg' : '/favicon-planet.svg'
     localStorage.setItem('ukkei-theme', theme)
   }, [theme])
   return (
