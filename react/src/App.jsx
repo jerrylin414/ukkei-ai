@@ -5,6 +5,7 @@ import ParentHome from './pages/ParentHome.jsx'
 import ChildHome from './pages/ChildHome.jsx'
 import Login from './pages/Login.jsx'
 import PublicProfile, { EditProfile } from './pages/PublicProfile.jsx'
+import { LANGS, getLang, setLang, watchLang } from './i18n.js'
 
 // 换肤：蓝白 / 奶油粉，存 localStorage
 function Toasts() {
@@ -88,6 +89,19 @@ function BackendDown() {
   )
 }
 
+function LangSwitch() {
+  const [lang, setLocal] = useState(getLang())
+  useEffect(() => watchLang(), [])
+  return (
+    <div className="lang-switch">
+      {LANGS.map((l) => (
+        <button key={l.code} className={lang === l.code ? 'active' : ''}
+          onClick={() => { setLocal(l.code); setLang(l.code) }}>{l.label}</button>
+      ))}
+    </div>
+  )
+}
+
 function ThemeToggle() {
   const [theme, setTheme] = useState(() => localStorage.getItem('ukkei-theme') || 'blue')
   useEffect(() => {
@@ -105,6 +119,7 @@ export default function App() {
   return (
     <>
     <ThemeToggle />
+    <LangSwitch />
     <Toasts />
     {pathname === '/login' && <BackendDown />}
     <Routes>
