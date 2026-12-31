@@ -216,7 +216,7 @@ function MomentCard({ m, loggedIn, circles, reload, mine }) {
   }
   async function toggleComments() {
     setOpen(!open)
-    if (!open && comments === null && real) {
+    if (!open && comments === null) {
       try { setComments(await api.comments(m.id)) } catch (e) { setErr(e.message) }
     }
   }
@@ -832,7 +832,7 @@ function WorldPostCard({ post, index, loggedIn, onChat, onRemove }) {
   const real = loggedIn
 
   async function toggleLike() {
-    if (!real) { nav('/login'); return }
+    if (!real) { toast('登录后才能点赞', 'error'); return }
     try {
       const r = liked ? await api.unlikeWorldPost(post.id) : await api.likeWorldPost(post.id)
       setLiked(r.liked); setLikes(r.likeCount)
@@ -840,7 +840,7 @@ function WorldPostCard({ post, index, loggedIn, onChat, onRemove }) {
   }
   async function toggleComments() {
     setOpen(!open)
-    if (!open && comments === null && real) {
+    if (!open && comments === null) {
       try { setComments(await api.worldComments(post.id)) } catch (e) { setErr(e.message) }
     }
   }
@@ -902,12 +902,12 @@ function WorldPostCard({ post, index, loggedIn, onChat, onRemove }) {
       {err && <p className="error">{err}</p>}
       {open && (
         <div className="comment-box">
-          {comments === null && real && <p className="comment-line">加载评论…</p>}
+          {comments === null && <p className="comment-line">加载评论…</p>}
           {(comments || []).map((c) => (
             <p key={c.id} className="comment-line"><strong>{c.displayName}</strong>：{c.content}</p>
           ))}
           {comments !== null && !comments.length && <p className="comment-line">还没有评论，来抢沙发。</p>}
-          {!real && <p className="comment-line">登录后参与评论。</p>}
+          {!real && <p className="comment-line">登录后参与评论。<button className="act-btn" onClick={() => nav('/login')}>去登录</button></p>}
           {real && (
             <form className="comment-form" onSubmit={addComment}>
               <input value={draft} maxLength={1000} onChange={(e) => setDraft(e.target.value)} placeholder="友善地聊聊…" />

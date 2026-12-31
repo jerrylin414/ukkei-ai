@@ -235,6 +235,10 @@ const ROWS = [
   ['冇權限訪問呢個家庭', '沒有權限訪問這個家庭', 'No access to this circle'],
   ['获取验证码', '獲取驗證碼', 'Send code'],
   ['请先', '請先', 'Please first '],
+
+  ['登录后参与评论。', '登入後參與評論。', 'Log in to join the conversation.'],
+  ['举报帖子', '舉報帖子', 'Report post'],
+  ['拉黑作者', '封鎖作者', 'Block author'],
 ]
 const MAP = { 'zh-Hant': {}, en: {} }
 for (const [hans, hant, en] of ROWS) { MAP['zh-Hant'][hans] = hant; MAP.en[hans] = en }

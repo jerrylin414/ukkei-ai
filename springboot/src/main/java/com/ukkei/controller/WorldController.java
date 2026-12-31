@@ -61,7 +61,7 @@ public class WorldController {
     @GetMapping("/posts/{id}/comments")
     public ApiResponse<List<WorldCommentDto>> comments(@AuthenticationPrincipal AuthUser user,
                                                        @PathVariable Long id) {
-        return ApiResponse.ok(worldService.comments(user.id(), id));
+        return ApiResponse.ok(worldService.comments(user == null ? null : user.id(), id));
     }
 
     @PostMapping("/posts/{id}/comments")
